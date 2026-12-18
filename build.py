@@ -184,6 +184,12 @@ section.b{padding:65px 0}section.alt{background:#fff}.section-head{display:flex;
 .form .done a{color:var(--acc2);font-weight:650}
 @media(max-width:600px){.form .form-heading{font-size:1.2rem}.form .form-actions .btn{min-width:0;padding:12px 8px}.form .form-actions .back{padding:10px}.form .chips span{min-height:64px}.form .field-help{font-size:.82rem}}
 
+.form .urgent-choice{display:flex;align-items:flex-start;gap:12px;border:1px solid #E5C5B9;border-radius:10px;padding:12px 13px;background:#FFF6F0;margin:13px 0 0;cursor:pointer}
+.form .urgent-choice input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc);flex:none}
+.form .urgent-choice strong{display:block;color:var(--acc2);font-size:.92rem;line-height:1.35}
+.form .urgent-choice small{display:block;color:var(--muted);font-size:.79rem;line-height:1.4;margin-top:3px}
+.form .urgent-choice:has(input:checked){border-color:var(--acc);background:#FFEEE6}
+
 """
 
 JS = r"""
@@ -198,6 +204,9 @@ var st=f.querySelector(".fs"),sending=false,roll=f.querySelector("#f-roll"),tip=
 if(roll&&tip){roll.addEventListener("change",function(){tip.hidden=roll.value!=="Hyresgäst";});}
 var steps=Array.from(f.querySelectorAll(".form-step")),current=0,back=f.querySelector(".back"),next=f.querySelector(".next"),submit=f.querySelector(".submit"),wh=f.querySelector(".wizard-head");
 var names=["Ditt behov","Fastigheten","Omfattning och tid","Kontaktuppgifter"];
+var urgent=f.querySelector("#f-urgent"),timing=f.querySelector("#f-tid"),urgentContact=f.querySelector("#urgent-contact");
+function syncUrgency(){if(urgent&&timing)urgent.checked=timing.value==="Akut";if(urgentContact&&timing)urgentContact.hidden=timing.value!=="Akut";}
+if(urgent&&timing){urgent.addEventListener("change",function(){if(urgent.checked)timing.value="Akut";else if(timing.value==="Akut")timing.value="";syncUrgency();});timing.addEventListener("change",syncUrgency);}
 var context={
  mogelsanering:{label:"Var finns möglet eller fukten?",choices:["Vind eller tak","Krypgrund eller källare","Badrum eller våtrum","Väggar, tak eller golv","Flera utrymmen","Annat / vet ej"],hint:"Beskriv var problemet finns, hur länge det pågått och ungefär hur stor yta det gäller."},
  asbestsanering:{label:"Vilket material gäller det?",choices:["Eternit, fasad eller tak","Golvmatta, lim eller fix","Rör eller isolering","Annat byggmaterial","Vet ej – misstänkt asbest"],hint:"Beskriv materialet, ungefärlig omfattning och om det gäller en planerad renovering eller redan upptäckt asbest."},
@@ -224,7 +233,7 @@ function checkStep(i,d){var pnr=(d.postnummer||"").replace(/\s/g,""),tel=(d.tele
 function clearError(){st.className="fs";st.textContent="";f.querySelectorAll("[aria-invalid=true]").forEach(function(el){el.removeAttribute("aria-invalid");});}
 function error(issue){st.className="fs err";st.textContent=issue[0];var el=f.querySelector(issue[1]);if(el){el.setAttribute("aria-invalid","true");el.focus({preventScroll:true});}}
 function showStep(i,focus){current=i;wh.hidden=false;steps.forEach(function(el,j){el.hidden=j!==i;});wh.querySelector(".step-label").textContent="Steg "+(i+1)+" av "+steps.length+" · "+names[i];wh.querySelectorAll(".progress span").forEach(function(el,j){el.classList.toggle("active",j<=i);});back.hidden=i===0;next.hidden=i===steps.length-1;submit.hidden=i!==steps.length-1;submit.disabled=sending;next.textContent=["Fortsätt →","Fortsätt →","Till kontaktuppgifter →",""][i];clearError();
- var d=values();if(i===2)refreshContext(d);if(i===3&&summary){var picked=f.querySelector('input[name="skadedjur"]:checked');summary.textContent=[picked?picked.getAttribute("data-label"):"Sanering",d.fastighet,d.postnummer,d.tidsram].filter(Boolean).join(" · ");}
+ syncUrgency();var d=values();if(i===2)refreshContext(d);if(i===3&&summary){var picked=f.querySelector('input[name="skadedjur"]:checked');summary.textContent=[picked?picked.getAttribute("data-label"):"Sanering",d.fastighet,d.postnummer,d.tidsram].filter(Boolean).join(" · ");}
  if(focus){var h=steps[i].querySelector(".form-heading")||steps[i].querySelector("label.l");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}if(f.getBoundingClientRect().top<80||f.getBoundingClientRect().top>window.innerHeight-180)f.scrollIntoView({block:"start"});}}
 if(steps.length===4&&next&&back&&submit){showStep(0,false);next.addEventListener("click",function(){var err=checkStep(current,values());if(err){error(err);return;}showStep(current+1,true);});back.addEventListener("click",function(){showStep(current-1,true);});if(edit)edit.addEventListener("click",function(){showStep(0,true);});}
 f.addEventListener("input",function(){if(st.textContent)clearError();});
@@ -236,13 +245,13 @@ f.addEventListener("submit",function(ev){ev.preventDefault();if(sending)return;
  var c=f.querySelector('input[name="skadedjur"]:checked');
  var p={skadedjur:d.skadedjur,bransch:"Sanering – "+(c?c.getAttribute("data-label"):"Övrigt"),akut:d.tidsram,fastighet:d.fastighet,
   postnummer:pnr,ort:pnr,namn:d.namn,telefon:d.telefon,epost:d.epost,webbplats:d.webbplats||"",
-  meddelande:"Roll: "+d.roll+"\nFörsäkringsärende: "+(d.forsakring||"Vet ej")+"\nFår skickas till: "+(d.tva?"upp till två företag":"ett företag")+"\n"+(d.problemplats?"Typ av problem: "+d.problemplats+"\n":"")+"\n"+d.meddelande,
+  meddelande:(d.tidsram==="Akut"?"AKUT ÄRENDE – önskar kontakt med företag med jour.\n":"")+"Roll: "+d.roll+"\nFörsäkringsärende: "+(d.forsakring||"Vet ej")+"\nFår skickas till: "+(d.tva?"upp till två företag":"ett företag")+"\n"+(d.problemplats?"Typ av problem: "+d.problemplats+"\n":"")+"\n"+d.meddelande,
   domain:location.hostname||"saneranu.se",sida:location.pathname};
  try{p.kalla=sessionStorage.getItem("snk")||kalla();}catch(x){p.kalla=kalla();}
  sending=true;var b=f.querySelector("button[type=submit]");b.disabled=true;if(back)back.disabled=true;if(edit)edit.disabled=true;b.textContent="Skickar…";st.className="fs";st.textContent="";
  fetch(WEBHOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)})
  .then(function(r){if(!r.ok)throw 0;
-  f.innerHTML='<span id="forfragan" style="position:relative;top:-90px"></span><div class="done" tabindex="-1"><div class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Din förfrågan är mottagen</h2><p>Du behöver inte göra något mer just nu.</p><h3>Vad händer härnäst?</h3><ol><li>Vi går igenom förfrågan.</li><li>Vi försöker hitta ett saneringsföretag som arbetar med just detta i ditt område.</li><li>Om ett företag tar emot förfrågan kontaktar det dig och lämnar offert. Hittar vi inget passande företag hör vi av oss.</li></ol><p class="note">En förfrågan är inte en bokning. Pris och tid bestämmer du direkt med företaget.</p><p><a href="/kontakt/">Frågor om din förfrågan? Kontakta oss</a></p></div>';
+  f.innerHTML='<span id="forfragan" style="position:relative;top:-90px"></span><div class="done" tabindex="-1"><div class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Din förfrågan är mottagen</h2><p>'+(d.tidsram==="Akut"?"Ditt ärende är markerat som akut. Vi försöker hitta ett företag med jour. Vi kan inte garantera en viss svarstid.":"Du behöver inte göra något mer just nu.")+'</p><h3>Vad händer härnäst?</h3><ol><li>Vi går igenom förfrågan.</li><li>Vi försöker hitta ett saneringsföretag som arbetar med just detta i ditt område.</li><li>Om ett företag tar emot förfrågan kontaktar det dig och lämnar offert. Hittar vi inget passande företag hör vi av oss.</li></ol><p class="note">En förfrågan är inte en bokning. Pris och tid bestämmer du direkt med företaget.</p><p><a href="/kontakt/">Frågor om din förfrågan? Kontakta oss</a></p></div>';
   f.querySelector(".done").focus();})
  .catch(function(){sending=false;b.disabled=false;if(back)back.disabled=false;if(edit)edit.disabled=false;b.textContent="Skicka förfrågan";st.className="fs err";st.textContent="Något gick fel. Försök igen om en stund.";});
 });
@@ -255,7 +264,7 @@ if(m&&"IntersectionObserver" in window){m.querySelector("a").setAttribute("href"
 LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 4l12 11v12H4Z" fill="none" stroke="#C94C28" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m11 18 4 4 7-8" fill="none" stroke="#C94C28" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 FAV = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M4 15 16 4l12 11v12H4Z" fill="none" stroke="#C94C28" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m11 18 4 4 7-8" fill="none" stroke="#C94C28" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg>'
-JOUR = '<p class="jour"><strong>Pågående läcka, brand eller fara?</strong> SaneraNu är ingen jour. Ring 112 vid fara, och kontakta försäkringsbolagets skadejour eller fastighetens jour vid akuta skador.</p>'
+JOUR = '<p class="jour"><strong>Behöver du akut saneringshjälp?</strong> Markera förfrågan som akut så försöker vi hitta ett saneringsföretag med jour i ditt område. Vid omedelbar fara, ring 112. Vid pågående skada kan du även kontakta försäkringsbolagets eller fastighetens skadejour.</p>'
 
 def ikon(t):
     return f'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{t["ikon"]}"/></svg>'
@@ -268,7 +277,7 @@ def head(title, desc, path, ld=None, noindex=False):
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{path}">{rob}
 <meta name="theme-color" content="#F7F6F1"><meta property="og:type" content="website"><meta property="og:locale" content="sv_SE">
 <meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{path}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=5">{ldj}</head><body>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=6">{ldj}</head><body>
 <header class="top"><div class="w"><a class="logo" href="/" aria-label="SaneraNu – startsidan">{LOGO}<span>sanera<b>nu.</b></span></a>
 <nav class="nav" aria-label="Huvudmeny"><a href="/#tjanster">Tjänster</a><a href="/#sa-fungerar-det">Så fungerar det</a><a href="/for-foretag/">För företag</a><a class="btn s" href="{"/#forfragan" if path in ("/om/","/for-foretag/","/kontakt/","/villkor/","/integritet/","/404.html") else "#forfragan"}">Skicka förfrågan</a></nav></div></header><main id="main">'''
 
@@ -280,7 +289,7 @@ def foot():
 <p>SaneraNu förmedlar förfrågningar om sanering till saneringsföretag i Stockholms län. Vi utför inga saneringar själva, och en förfrågan är inte en bokning.</p>
 <ul><li><a href="/om/">Om förmedlingen</a></li><li><a href="/for-foretag/">För saneringsföretag</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/villkor/">Villkor</a></li><li><a href="/integritet/">Integritetspolicy</a></li></ul></div>
 <div><h3>Tjänster</h3><ul>{tj}</ul></div><div><h3>Stockholms län</h3><ul>{lok}</ul></div></div>
-<p style="margin-top:28px">© 2026 SaneraNu</p></div></footer><script src="/site.js?v=5" defer></script></body></html>'''
+<p style="margin-top:28px">© 2026 SaneraNu</p></div></footer><script src="/site.js?v=6" defer></script></body></html>'''
 
 LOKAL_NAMN = [(t["slug"], t["namn"]) for t in TJANSTER if t["slug"] in LOKALT]
 
@@ -289,8 +298,8 @@ def form(vald=None):
         f'<label><input type="radio" name="skadedjur" value="{t["slug"]}" data-label="{e(t["namn"])}"{" checked" if t["slug"]==vald else ""}><span>{ikon(t)}{e(t["chip"])}</span></label>'
         for t in TJANSTER) + '<label><input type="radio" name="skadedjur" value="ovrigt" data-label="Annan sanering"><span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="24" cy="24" r="15"/><path d="M18 24h12M24 18v12"/></svg>Annat</span></label>'
     return f'''<form class="form" id="lead" novalidate><span id="forfragan" style="position:relative;top:-90px"></span>
-<h2>Hitta rätt hjälp</h2><p class="sub">Kostnadsfri förfrågan · Stockholms län · Ingen bokning</p><noscript><p class="tip">Aktivera JavaScript för att göra en förfrågan eller <a href="/kontakt/">kontakta oss</a>.</p></noscript><div class="wizard-head" hidden><div class="step-label" aria-live="polite"></div><div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div><div class="form-step" data-step="0">
-<label class="l" id="l-typ">Vad gäller det?</label><div class="chips" role="radiogroup" aria-labelledby="l-typ">{chips}</div></div>
+<h2>Hitta rätt hjälp</h2><p class="sub">Kostnadsfri förfrågan · Akut eller planerad sanering</p><noscript><p class="tip">Aktivera JavaScript för att göra en förfrågan eller <a href="/kontakt/">kontakta oss</a>.</p></noscript><div class="wizard-head" hidden><div class="step-label" aria-live="polite"></div><div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div><div class="form-step" data-step="0">
+<label class="l" id="l-typ">Vad gäller det?</label><div class="chips" role="radiogroup" aria-labelledby="l-typ">{chips}</div><label class="urgent-choice"><input type="checkbox" id="f-urgent"><span><strong>Jag behöver akut hjälp</strong><small>Vi försöker hitta ett företag med jour. Svarstid kan variera.</small></span></label></div>
 <div class="form-step" data-step="1" hidden><h3 class="form-heading">Var behöver du hjälp?</h3><p class="field-help">Postnumret hjälper oss att hitta ett företag i rätt område.</p>
 <label class="l" for="f-pnr">Postnummer där arbetet ska göras</label><input type="text" id="f-pnr" name="postnummer" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="t.ex. 118 20">
 <div class="row2"><div><label class="l" for="f-fast">Typ av fastighet</label><select id="f-fast" name="fastighet"><option value="">Välj…</option><option>Lägenhet</option><option>Villa eller radhus</option><option>Fritidshus</option><option>Flerbostadshus (hela huset)</option><option>Lokal</option><option>Annat</option></select></div>
@@ -299,9 +308,9 @@ def form(vald=None):
 </div><div class="form-step" data-step="2" hidden><h3 class="form-heading">Berätta om problemet</h3>
 <label class="l" for="f-detail" id="detail-label">Typ av problem (valfritt)</label><select id="f-detail" name="problemplats"><option value="">Välj om du vet…</option></select>
 <label class="l" for="f-msg">Beskriv ärendet</label><p class="field-help" id="detail-hint">Beskriv problemet och ungefärlig omfattning. Skriv inga hälsouppgifter.</p><textarea id="f-msg" name="meddelande" maxlength="2000" aria-describedby="detail-hint" placeholder="Beskriv ärendet med egna ord…"></textarea>
-<div class="row2"><div><label class="l" for="f-tid">När behövs hjälpen?</label><select id="f-tid" name="tidsram"><option value="">Välj…</option><option>Inom två veckor</option><option>Inom en månad</option><option>Planerar längre fram</option></select></div>
+<div class="row2"><div><label class="l" for="f-tid">När behövs hjälpen?</label><select id="f-tid" name="tidsram"><option value="">Välj…</option><option value="Akut">Akut – så snart som möjligt</option><option>Inom två veckor</option><option>Inom en månad</option><option>Planerar längre fram</option></select></div>
 <div><label class="l" for="f-fors">Försäkringsärende? <span class="optional">(valfritt)</span></label><select id="f-fors" name="forsakring"><option>Vet ej</option><option>Nej</option><option>Ja</option></select></div></div>
-</div><div class="form-step" data-step="3" hidden><h3 class="form-heading">Hur når vi dig?</h3><p class="field-help">Ange minst ett sätt för företaget att kontakta dig.</p><div class="selection-summary"><strong>Ditt ärende</strong><span id="summary-data"></span><br><button class="summary-edit" type="button">Ändra uppgifter</button></div><label class="l" for="f-namn">Namn</label><input type="text" id="f-namn" name="namn" autocomplete="name" maxlength="120">
+</div><div class="form-step" data-step="3" hidden><h3 class="form-heading">Hur når vi dig?</h3><p class="field-help">Ange minst ett sätt för företaget att kontakta dig.</p><p class="tip" id="urgent-contact" hidden>För ett akut ärende rekommenderar vi telefonnummer så att företaget kan nå dig så snabbt som möjligt.</p><div class="selection-summary"><strong>Ditt ärende</strong><span id="summary-data"></span><br><button class="summary-edit" type="button">Ändra uppgifter</button></div><label class="l" for="f-namn">Namn</label><input type="text" id="f-namn" name="namn" autocomplete="name" maxlength="120">
 <div class="row2"><div><label class="l" for="f-tel">Telefon</label><input type="tel" id="f-tel" name="telefon" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="070 123 45 67"></div><div><label class="l" for="f-ep">E-post</label><input type="email" id="f-ep" name="epost" autocomplete="email" inputmode="email" maxlength="254" placeholder="namn@exempel.se"></div></div>
 <div class="hp" aria-hidden="true"><label for="f-web">Webbplats</label><input type="text" id="f-web" name="webbplats" tabindex="-1" autocomplete="off"></div>
 <p class="info"><strong>Vem får dina uppgifter?</strong> Vi skickar förfrågan till ett saneringsföretag som arbetar med just detta i ditt område. Företaget kontaktar dig och lämnar offert. Det är företaget som utför och ansvarar för arbetet.</p>
@@ -343,7 +352,7 @@ def start():
     return head("SaneraNu – mögel, asbest och lukt i Stockholm | Skicka en förfrågan", "Mögel, asbest eller lukt som sitter kvar? Beskriv ärendet så försöker vi matcha det med ett saneringsföretag i Stockholms län. Gratis och utan förpliktelser.", "/", ld) + f''' 
 <section class="hero home-hero"><div class="w"><div class="hero-intro"><span class="kicker"><i></i>Saneringshjälp i Stockholms län</span>
 <h1>Hitta rätt saneringsföretag.</h1>
-<p class="lead">Mögel, asbest, fukt eller luktproblem? Berätta vad du behöver hjälp med så försöker vi hitta en specialist i ditt område.</p></div>
+<p class="lead">Mögel, asbest, fukt eller luktproblem? Vi hjälper dig att hitta en specialist i ditt område – för både akuta och planerade arbeten.</p></div>
 <div class="hero-form-wrap">{form()}{JOUR}</div>
 <figure class="hero-media"><img class="hero-photo" src="/sanering.webp" alt="Illustrativ bild av fuktkontroll i en bostad" width="1050" height="700" fetchpriority="high"><figcaption>Illustrationsbild: fuktutredning i en bostad.</figcaption></figure></div></section>
 <div class="hero-note"><div class="w">{proofs}</div></div>
@@ -388,24 +397,24 @@ def textsida(path, title, desc, body, noindex=False):
 
 OM = '''<h1>Om förmedlingen</h1><p>SaneraNu hjälper privatpersoner, bostadsrättsföreningar och fastighetsägare i Stockholms län att hitta ett saneringsföretag för mögel och fukt, asbest och lukt.</p>
 <h2>Så arbetar vi</h2><ul><li>Du beskriver ärendet i formuläret.</li><li>Vi går igenom förfrågan och skickar den till ett saneringsföretag som arbetar med just detta i ditt område.</li><li>Om du har valt det, och det första företaget inte kan ta uppdraget, kan förfrågan gå till ett andra företag. Aldrig fler än två.</li><li>Om vi inte hittar ett passande företag meddelar vi dig.</li></ul>
-<h2>Vad vi inte gör</h2><p>Vi utför inga saneringar, lämnar inga offerter och är ingen jour. Avtal, pris och tidpunkt gör du direkt med företaget, och det är företaget som ansvarar för arbetet. Vi kan inte garantera att ett företag tar uppdraget eller när det kan komma.</p>
+<h2>Vad vi inte gör</h2><p>Vi förmedlar både akuta och planerade saneringsärenden. Vid akuta ärenden försöker vi hitta ett företag med jour. Själva saneringen och jourinsatsen utförs av företaget, inte SaneraNu. Avtal, pris och tidpunkt gör du direkt med företaget, och det är företaget som ansvarar för arbetet. Vi kan inte garantera att ett företag tar uppdraget eller när det kan komma.</p>
 <h2>Hur vi tjänar pengar</h2><p>Tjänsten är gratis för dig. Saneringsföretagen betalar för de förfrågningar de tar emot.</p>
 <h2>Skadedjur?</h2><p>Gäller det skadedjur som vägglöss, kackerlackor eller råttor? Använd vår systertjänst <a href="https://avlusa.se/">Avlusa.se</a>.</p>'''
 
 FORETAG = '''<h1>För saneringsföretag</h1><p>SaneraNu förmedlar förfrågningar om mögel och fukt, asbest och lukt från privatpersoner, bostadsrättsföreningar och fastighetsägare i Stockholms län.</p>
-<h2>Så fungerar samarbetet</h2><ul><li>Ni anger vilka tjänster och vilka postnummer ni tar uppdrag i.</li><li>Förfrågningar som passar skickas till er – i första hand exklusivt till ett företag.</li><li>Ni kontaktar kunden direkt och lämnar offert.</li><li>Ni betalar bara för förfrågningar som levererats enligt avtal. Dubbletter, felaktiga kontaktuppgifter och förfrågningar utanför ert område eller er tjänst krediteras.</li></ul>
+<h2>Så fungerar samarbetet</h2><ul><li>Ni anger vilka tjänster och vilka postnummer ni tar uppdrag i, samt om ni erbjuder jour och under vilka tider.</li><li>Förfrågningar som passar skickas till er – i första hand exklusivt till ett företag.</li><li>Ni kontaktar kunden direkt och lämnar offert.</li><li>Ni betalar bara för förfrågningar som levererats enligt avtal. Dubbletter, felaktiga kontaktuppgifter och förfrågningar utanför ert område eller er tjänst krediteras.</li></ul>
 <h2>Pilot</h2><p>Vi startar med ett fåtal företag. De första förfrågningarna är kostnadsfria så att ni kan bedöma kvaliteten innan ni bestämmer er. Ingen bindningstid.</p>
-<h2>Vad vi behöver från er</h2><p>Organisationsnummer och F-skatt, ansvarsförsäkring, tjänster och område, kontaktperson och faktureringsuppgifter. För asbestsanering behöver vi veta att ni har tillstånd för asbestrivning.</p>
-<h2>Ansök om att bli partner</h2><p><a class="btn" href="mailto:partner@avlusa.se?subject=Partneransökan%20SaneraNu&body=Företag%3A%20%0AOrganisationsnummer%3A%20%0ATjänster%20(mögel%2Ffukt%2C%20asbest%2C%20lukt)%3A%20%0AOmråde%20%2F%20postnummer%3A%20%0AKontaktperson%3A%20%0ATelefon%3A%20%0A">Mejla en partneransökan</a></p><p>Eller skriv till <a href="mailto:partner@avlusa.se">partner@avlusa.se</a>.</p>'''
+<h2>Vad vi behöver från er</h2><p>Organisationsnummer och F-skatt, ansvarsförsäkring, tjänster och område, kontaktperson, faktureringsuppgifter och eventuellt journummer med jourtider. För asbestsanering behöver vi veta att ni har tillstånd för asbestrivning.</p>
+<h2>Ansök om att bli partner</h2><p><a class="btn" href="mailto:partner@avlusa.se?subject=Partneransökan%20SaneraNu&body=Företag%3A%20%0AOrganisationsnummer%3A%20%0ATjänster%20(mögel%2Ffukt%2C%20asbest%2C%20lukt)%3A%20%0AOmråde%20%2F%20postnummer%3A%20%0AKontaktperson%3A%20%0ATelefon%3A%20%0AJournummer%20och%20jourtider%3A%20%0A">Mejla en partneransökan</a></p><p>Eller skriv till <a href="mailto:partner@avlusa.se">partner@avlusa.se</a>.</p>'''
 
 KONTAKT = '''<h1>Kontakt</h1><p>Vill du skicka en förfrågan om sanering? Använd <a href="/#forfragan">formuläret</a> – då får vi de uppgifter som behövs för att hitta rätt företag.</p>
 <h2>Frågor om tjänsten eller dina uppgifter</h2><p>Mejla <a href="mailto:info@avlusa.se?subject=SaneraNu">info@avlusa.se</a>. SaneraNu drivs av samma team som Avlusa.se.</p>
 <h2>Saneringsföretag</h2><p>Mejla <a href="mailto:partner@avlusa.se?subject=SaneraNu">partner@avlusa.se</a> eller läs mer på <a href="/for-foretag/">För företag</a>.</p>
-<h2>Akut skada eller fara?</h2><p>SaneraNu är ingen jour. Ring 112 vid fara. Vid akuta skador, kontakta ditt försäkringsbolags skadejour eller fastighetens jour.</p>'''
+<h2>Akut skada eller fara?</h2><p>Du kan markera din <a href="/#forfragan">förfrågan som akut</a> så försöker vi hitta ett företag med jour. Vid omedelbar fara, ring 112. Om skadan pågår kan du även kontakta ditt försäkringsbolags skadejour eller fastighetens jour.</p>'''
 
 VILLKOR = '''<h1>Villkor</h1><p>Dessa villkor gäller när du skickar en förfrågan via saneranu.se.</p>
 <h2>Tjänsten</h2><p>SaneraNu är en kostnadsfri förmedlingstjänst. Vi tar emot din förfrågan och försöker matcha den med ett saneringsföretag. Vi utför inga saneringar och lämnar inga offerter.</p>
-<h2>Ingen garanti</h2><p>Vi kan inte garantera att ett företag tar emot förfrågan, när det kontaktar dig eller vilket pris det erbjuder. Om vi inte hittar ett passande företag meddelar vi dig.</p>
+<h2>Ingen garanti</h2><p>Vi kan inte garantera att ett företag tar emot förfrågan, när det kontaktar dig eller vilket pris det erbjuder. För akuta ärenden beror tillgängligheten på företag med jour i området. Om vi inte hittar ett passande företag meddelar vi dig.</p>
 <h2>Avtal och ansvar</h2><p>Ett eventuellt avtal ingås direkt mellan dig och saneringsföretaget. Företaget ansvarar för offert, utförande, garantier och eventuella tillstånd. SaneraNu är inte part i avtalet och ansvarar inte för företagets arbete.</p>
 <h2>Antal företag</h2><p>Förfrågan skickas i första hand till ett företag. Endast om du har valt det i formuläret kan den skickas till ytterligare ett företag, högst två totalt.</p>
 <h2>Dina uppgifter</h2><p>Uppgifterna är dina och lämnas av dig frivilligt. Lämna inga hälsouppgifter eller andra känsliga uppgifter i fritextfältet. Hur vi behandlar personuppgifter framgår av <a href="/integritet/">integritetspolicyn</a>.</p>
