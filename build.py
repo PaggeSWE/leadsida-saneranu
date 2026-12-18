@@ -72,6 +72,48 @@ footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}@media(ma
 footer a{color:#D5DEE7;text-decoration:none}footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}footer h3{color:#fff;font-size:1rem}
 .mcta{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}@media(max-width:900px){.mcta.on{display:block}}.mcta .btn{width:100%;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* Warm, editorial visual system; all pages keep the existing content and URLs. */
+:root{--ink:#172D37;--bg:#F7F6F1;--card:#fff;--line:#DEDCD3;--muted:#51616A;--acc:#C94C28;--acc2:#A83B1C;--ok:#34705C;--r:16px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.6}
+.w{max-width:1210px;padding-inline:28px}
+h1,h2{letter-spacing:-.045em}h1{font-size:clamp(2.4rem,4.4vw,4.3rem);line-height:1.04;font-weight:760}h2{font-size:clamp(1.7rem,2.7vw,2.5rem);line-height:1.15}
+.top{background:#FDFCF8;color:var(--ink);border-bottom:1px solid var(--line);box-shadow:none}
+.top .w{height:74px}.logo{color:var(--ink);font-size:1.55rem;font-weight:820;letter-spacing:-.065em;gap:7px}.logo b{margin:0;padding:0;background:none;color:var(--acc);border-radius:0}.logo svg{width:29px;height:29px}.nav a{color:var(--ink);font-weight:550}.nav a:hover{color:var(--acc2)}
+.btn{border-radius:10px;padding:13px 22px;background:var(--acc);font-weight:700}.btn.s{padding:10px 17px}
+.hero{background:var(--bg);color:var(--ink);padding:56px 0 42px}.hero .w{grid-template-columns:1.12fr .88fr;gap:44px;align-items:start}
+.kicker{background:none;color:var(--ok);font-size:.82rem;text-transform:uppercase;letter-spacing:.07em;padding:0;margin-bottom:16px}.kicker i{background:var(--ok)}
+.hero p.lead{font-size:1.08rem;color:var(--muted);max-width:34em;margin:19px 0}
+.pts{gap:7px;margin:17px 0 0}.pts li{color:var(--ink);font-size:.94rem}.pts svg{color:var(--ok);width:20px;height:20px}
+.jour{color:var(--muted);border-left:2px solid #D2AE51;font-size:.84rem;margin-top:18px;padding:4px 11px}
+.hero-photo{display:block;width:100%;height:230px;object-fit:cover;object-position:58% 50%;border-radius:14px;margin-top:23px;background:#E6E4DB}
+.form{border:1px solid var(--line);box-shadow:0 12px 36px rgba(23,45,55,.07);border-radius:20px;padding:28px;min-width:0}
+.form h2{font-size:1.65rem;letter-spacing:-.035em;margin-bottom:9px}
+.form .sub{font-size:.9rem;margin-bottom:20px}.form label.l{font-size:.88rem;margin:14px 0 7px}
+.form input[type=text],.form input[type=tel],.form input[type=email],.form select,.form textarea{border:1px solid #CFCFC5;border-radius:8px;background:#FDFCF9}
+.form input:focus,.form textarea:focus,.form select:focus{border-color:var(--acc);outline:2px solid #C94C282B;outline-offset:1px}
+.chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chips span{min-height:77px;display:flex;align-items:center;gap:11px;padding:11px;text-align:left;border-radius:10px;font-size:.94rem;background:#F9F8F3;font-weight:650}
+.chips span svg{width:30px;height:30px;flex:none;color:var(--acc)}
+.chips input:checked+span{background:#FFF0E8;border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.form .btn{border-radius:9px;font-size:1rem;margin-top:16px}
+.form [hidden]{display:none!important}.form-step{margin:0}.progress{display:flex;align-items:center;gap:6px;margin:7px 0 18px}.progress span{height:4px;background:#E6E4DC;flex:1;border-radius:3px}.progress span.active{background:var(--acc)}
+.step-label{font-size:.79rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:650;margin-bottom:6px}
+.form-heading{font-size:1.18rem;letter-spacing:-.025em;line-height:1.25;margin:0 0 10px}.form-actions{display:flex;align-items:center;gap:10px}.form-actions .back{border:0;background:none;color:var(--muted);font:inherit;font-weight:650;cursor:pointer;padding:12px 4px;white-space:nowrap}.form-actions .btn{flex:1}
+.form .note{font-size:.8rem;margin:9px 0 0}.fs:empty{display:none}.fs{padding:8px 0;min-height:auto}.form-status{margin:12px 0 0}
+.trust-band{background:#E8EDE6;padding:23px 0;border-block:1px solid #DADFD6}.trust-band .w{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.trust-band strong{display:block;font-size:.97rem}.trust-band small{display:block;color:var(--muted);font-size:.86rem}
+section.b{padding:65px 0}section.alt{background:#fff}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:25px}.section-head h2{margin-bottom:0}.section-head p{max-width:390px;color:var(--muted);margin:0;font-size:.96rem}
+.grid{gap:15px}.card{padding:24px 20px;border-radius:12px;box-shadow:none}.card h3{margin-top:12px;letter-spacing:-.02em;font-size:1.12rem}.card svg{width:38px;height:38px;margin-bottom:14px;color:var(--acc)}
+.card-link{display:block;margin-top:16px;color:var(--acc2);font-size:.83rem;font-weight:700}.steps{gap:28px}.steps div{padding:0 25px 0 0;border:none;border-right:1px solid var(--line);border-radius:0;background:transparent}.steps div:last-child{border:0}.steps div:before{background:#E5EBE4;color:var(--ok);font-size:.9rem;width:39px;height:39px}.steps h3{font-size:1.14rem;margin-bottom:7px}
+.why{background:#E9EEE7}.why .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:start}.why h2{max-width:15ch}.why .copy p:first-child{margin-top:0}
+.crumb,.crumb a{color:var(--muted)}footer{background:var(--ink);color:#D4DEE0}footer .logo{color:white}footer .logo b{color:#FF9775}footer .logo svg{color:#FF9775}footer a{color:#DCE7E7}
+.prose a:not(.btn){text-underline-offset:3px}.mcta .btn{border-radius:9px}
+@media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:24px}.hero{padding:30px 0 34px}.hero-photo{height:205px}.hero h1{max-width:18ch}.why .w{grid-template-columns:1fr;gap:14px}}
+@media(max-width:760px){.top .w{height:62px}.w{padding-inline:19px}.top .logo{font-size:1.35rem}.hero h1{font-size:2.55rem}.hero p.lead{font-size:1rem}.form{padding:20px}.hero-photo{display:none}.home-hero .pts{display:none}.trust-band .w{grid-template-columns:1fr;gap:12px}.section-head{display:block}.section-head p{margin-top:8px}.steps div{border-right:0;border-bottom:1px solid var(--line);padding:0 0 20px}.steps div:last-child{padding-bottom:0}section.b{padding:43px 0}.why .w{gap:12px}.mcta{bottom:calc(10px + env(safe-area-inset-bottom))}}
+@media(max-width:480px){.chips span{min-height:65px;padding:9px;gap:7px;font-size:.87rem}.chips span svg{width:25px;height:25px}.form-actions{gap:7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
 """
 
 JS = r"""
@@ -84,7 +126,19 @@ try{if(!sessionStorage.getItem("snk"))sessionStorage.setItem("snk",kalla());}cat
 var f=document.getElementById("lead");if(!f)return;
 var st=f.querySelector(".fs"),sending=false,roll=f.querySelector("#f-roll"),tip=f.querySelector("#roll-tip");
 if(roll&&tip){roll.addEventListener("change",function(){tip.hidden=roll.value!=="Hyresgäst";});}
+var steps=Array.from(f.querySelectorAll(".form-step")),current=0,back=f.querySelector(".back"),next=f.querySelector(".next"),submit=f.querySelector(".submit"),wh=f.querySelector(".wizard-head");
+function error(message){st.className="fs err";st.textContent=message;}
+function values(){var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim();});return d;}
+function checkStep(i,d){var pnr=(d.postnummer||"").replace(/\s/g,"");
+ if(i===0&&!d.skadedjur)return"Välj vad det gäller.";
+ if(i===1){if(!d.roll)return"Välj din roll.";if(!/^\d{5}$/.test(pnr))return"Skriv ett giltigt postnummer (5 siffror).";if(!/^(1\d|76)/.test(pnr))return"Just nu tar vi bara emot förfrågningar från Stockholms län.";}
+ if(i===2&&(!d.meddelande||d.meddelande.length<10))return"Beskriv kort vad det gäller (minst 10 tecken).";
+ if(i===3){if(!d.namn)return"Skriv ditt namn.";if(!d.telefon&&!d.epost)return"Skriv telefon eller e-post så att företaget kan nå dig.";if(d.epost&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.epost))return"Kontrollera e-postadressen.";if(!d.samtycke)return"Du behöver godkänna att vi förmedlar förfrågan.";}return"";
+}
+function showStep(i,focus){current=i;wh.hidden=false;steps.forEach(function(el,j){el.hidden=j!==i;});wh.querySelector(".step-label").textContent="Steg "+(i+1)+" av "+steps.length;wh.querySelectorAll(".progress span").forEach(function(el,j){el.classList.toggle("active",j<=i);});back.hidden=i===0;next.hidden=i===steps.length-1;submit.hidden=i!==steps.length-1;st.className="fs";st.textContent="";if(focus){var h=steps[i].querySelector(".form-heading")||steps[i].querySelector("label.l");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}if(f.getBoundingClientRect().top<80||f.getBoundingClientRect().top>window.innerHeight-180)f.scrollIntoView({block:"start"});}}
+if(steps.length===4&&next&&back&&submit){showStep(0,false);next.addEventListener("click",function(){var err=checkStep(current,values());if(err){error(err);return;}showStep(current+1,true);});back.addEventListener("click",function(){showStep(current-1,true);});}
 f.addEventListener("submit",function(ev){ev.preventDefault();if(sending)return;
+ if(steps.length===4){if(current<3){next.click();return;}for(var i=0;i<4;i++){var stepErr=checkStep(i,values());if(stepErr){showStep(i,true);error(stepErr);return;}}}
  var fd=new FormData(f),d={};fd.forEach(function(v,k){d[k]=String(v).trim();});
  var pnr=(d.postnummer||"").replace(/\s/g,""),err="";
  if(!d.skadedjur)err="Välj vad det gäller.";
@@ -103,12 +157,12 @@ f.addEventListener("submit",function(ev){ev.preventDefault();if(sending)return;
   meddelande:"Roll: "+d.roll+"\nFörsäkringsärende: "+(d.forsakring||"Vet ej")+"\nFår skickas till: "+(d.tva?"upp till två företag":"ett företag")+"\n\n"+d.meddelande,
   domain:location.hostname||"saneranu.se",sida:location.pathname};
  try{p.kalla=sessionStorage.getItem("snk")||kalla();}catch(x){p.kalla=kalla();}
- sending=true;var b=f.querySelector("button");b.disabled=true;b.textContent="Skickar…";st.className="fs";st.textContent="";
+ sending=true;var b=f.querySelector("button[type=submit]");b.disabled=true;if(back)back.disabled=true;b.textContent="Skickar…";st.className="fs";st.textContent="";
  fetch(WEBHOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)})
  .then(function(r){if(!r.ok)throw 0;
   f.innerHTML='<div class="done" tabindex="-1"><div class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Tack, förfrågan är skickad</h2><ol><li>Vi går igenom förfrågan.</li><li>Vi försöker hitta ett saneringsföretag som arbetar med just detta i ditt område.</li><li>Om ett företag tar emot förfrågan kontaktar det dig och lämnar offert. Hittar vi inget passande företag hör vi av oss.</li></ol><p class="note">En förfrågan är inte en bokning. Pris och tid bestämmer du direkt med företaget.</p></div>';
   f.querySelector(".done").focus();})
- .catch(function(){sending=false;b.disabled=false;b.textContent="Skicka förfrågan";st.className="fs err";st.textContent="Något gick fel. Försök igen om en stund.";});
+ .catch(function(){sending=false;b.disabled=false;if(back)back.disabled=false;b.textContent="Skicka förfrågan";st.className="fs err";st.textContent="Något gick fel. Försök igen om en stund.";});
 });
 var m=document.querySelector(".mcta");
 if(m&&"IntersectionObserver" in window){new IntersectionObserver(function(es){m.classList.toggle("on",!es[0].isIntersecting&&window.scrollY>300);}).observe(f);
@@ -116,8 +170,8 @@ if(m&&"IntersectionObserver" in window){new IntersectionObserver(function(es){m.
 })();
 """
 
-LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#E8521F"/><path d="M10 17l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-FAV = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="8" fill="#E8521F"/><path d="M10 17l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 4l12 11v12H4Z" fill="none" stroke="#C94C28" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m11 18 4 4 7-8" fill="none" stroke="#C94C28" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+FAV = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M4 15 16 4l12 11v12H4Z" fill="none" stroke="#C94C28" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m11 18 4 4 7-8" fill="none" stroke="#C94C28" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg>'
 JOUR = '<p class="jour"><strong>Pågående läcka, brand eller fara?</strong> SaneraNu är ingen jour. Ring 112 vid fara, och kontakta försäkringsbolagets skadejour eller fastighetens jour vid akuta skador.</p>'
 
@@ -130,45 +184,45 @@ def head(title, desc, path, ld=None, noindex=False):
     return f'''<!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{path}">{rob}
-<meta name="theme-color" content="#0F1D2B"><meta property="og:type" content="website"><meta property="og:locale" content="sv_SE">
+<meta name="theme-color" content="#F7F6F1"><meta property="og:type" content="website"><meta property="og:locale" content="sv_SE">
 <meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{path}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=2">{ldj}</head><body>
-<header class="top"><div class="w"><a class="logo" href="/" aria-label="SaneraNu – startsidan">{LOGO}<span>Sanera<b>Nu</b></span></a>
-<nav class="nav" aria-label="Huvudmeny"><a href="/#tjanster">Tjänster</a><a href="/#sa-fungerar-det">Så fungerar det</a><a href="/for-foretag/">För företag</a><a class="btn s" href="#forfragan">Skicka förfrågan</a></nav></div></header><main id="main">'''
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=3">{ldj}</head><body>
+<header class="top"><div class="w"><a class="logo" href="/" aria-label="SaneraNu – startsidan">{LOGO}<span>sanera<b>nu.</b></span></a>
+<nav class="nav" aria-label="Huvudmeny"><a href="/#tjanster">Tjänster</a><a href="/#sa-fungerar-det">Så fungerar det</a><a href="/for-foretag/">För företag</a><a class="btn s" href="{"/#forfragan" if path in ("/om/","/for-foretag/","/kontakt/","/villkor/","/integritet/","/404.html") else "#forfragan"}">Skicka förfrågan</a></nav></div></header><main id="main">'''
 
 def foot():
     tj = "".join(f'<li><a href="/{t["slug"]}/">{e(t["namn"])}</a></li>' for t in TJANSTER)
     lok = '<li><a href="/sanering/stockholm/">Sanering i Stockholm</a></li>' + "".join(f'<li><a href="/{s}/stockholm/">{e(n)} i Stockholm</a></li>' for s, n in LOKAL_NAMN)
     return f'''</main><div class="mcta"><a class="btn" href="#forfragan">Skicka förfrågan</a></div>
-<footer><div class="w"><div class="cols"><div><a class="logo" href="/">{LOGO}<span>Sanera<b>Nu</b></span></a>
+<footer><div class="w"><div class="cols"><div><a class="logo" href="/">{LOGO}<span>sanera<b>nu.</b></span></a>
 <p>SaneraNu förmedlar förfrågningar om sanering till saneringsföretag i Stockholms län. Vi utför inga saneringar själva, och en förfrågan är inte en bokning.</p>
 <ul><li><a href="/om/">Om förmedlingen</a></li><li><a href="/for-foretag/">För saneringsföretag</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/villkor/">Villkor</a></li><li><a href="/integritet/">Integritetspolicy</a></li></ul></div>
 <div><h3>Tjänster</h3><ul>{tj}</ul></div><div><h3>Stockholms län</h3><ul>{lok}</ul></div></div>
-<p style="margin-top:28px">© 2026 SaneraNu</p></div></footer><script src="/site.js?v=2" defer></script></body></html>'''
+<p style="margin-top:28px">© 2026 SaneraNu</p></div></footer><script src="/site.js?v=3" defer></script></body></html>'''
 
 LOKAL_NAMN = [(t["slug"], t["namn"]) for t in TJANSTER if t["slug"] in LOKALT]
 
 def form(vald=None):
     chips = "".join(
-        f'<label><input type="radio" name="skadedjur" value="{t["slug"]}" data-label="{e(t["namn"])}"{" checked" if t["slug"]==vald else ""}><span>{e(t["chip"])}</span></label>'
-        for t in TJANSTER) + '<label><input type="radio" name="skadedjur" value="ovrigt" data-label="Annan sanering"><span>Annat</span></label>'
+        f'<label><input type="radio" name="skadedjur" value="{t["slug"]}" data-label="{e(t["namn"])}"{" checked" if t["slug"]==vald else ""}><span>{ikon(t)}{e(t["chip"])}</span></label>'
+        for t in TJANSTER) + '<label><input type="radio" name="skadedjur" value="ovrigt" data-label="Annan sanering"><span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="24" cy="24" r="15"/><path d="M18 24h12M24 18v12"/></svg>Annat</span></label>'
     return f'''<form class="form" id="lead" novalidate><span id="forfragan" style="position:relative;top:-90px"></span>
-<h2>Beskriv ärendet</h2><p class="sub">Gratis och utan förpliktelser. Vi tar just nu emot förfrågningar från Stockholms län.</p>
-<label class="l" id="l-typ">Vad gäller det?</label><div class="chips" role="radiogroup" aria-labelledby="l-typ">{chips}</div>
-<div class="row2"><div><label class="l" for="f-fast">Typ av fastighet</label><select id="f-fast" name="fastighet"><option>Lägenhet</option><option>Villa eller radhus</option><option>Fritidshus</option><option>Flerbostadshus (hela huset)</option><option>Lokal</option><option>Annat</option></select></div>
+<h2>Hitta rätt hjälp</h2><p class="sub">Kostnadsfritt och utan förpliktelser. Stockholms län.</p><div class="wizard-head" hidden><div class="step-label" aria-live="polite"></div><div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div><div class="form-step" data-step="0">
+<label class="l" id="l-typ">Vad gäller det?</label><div class="chips" role="radiogroup" aria-labelledby="l-typ">{chips}</div></div>
+<div class="form-step" data-step="1"><h3 class="form-heading">Om fastigheten</h3><div class="row2"><div><label class="l" for="f-fast">Typ av fastighet</label><select id="f-fast" name="fastighet"><option>Lägenhet</option><option>Villa eller radhus</option><option>Fritidshus</option><option>Flerbostadshus (hela huset)</option><option>Lokal</option><option>Annat</option></select></div>
 <div><label class="l" for="f-roll">Din roll</label><select id="f-roll" name="roll"><option value="">Välj…</option><option>Äger huset</option><option>Bostadsrättsinnehavare</option><option>Hyresgäst</option><option>Styrelse i BRF</option><option>Fastighetsägare eller förvaltare</option><option>Dödsbo</option><option>Annat</option></select></div></div>
 <p class="tip" id="roll-tip" hidden>Som hyresgäst är det oftast hyresvärden som ansvarar för och beställer sanering. Kontakta hyresvärden först – du kan ändå skicka en förfrågan om du vill få råd.</p>
 <div class="row2"><div><label class="l" for="f-tid">När behövs det?</label><select id="f-tid" name="tidsram"><option>Inom två veckor</option><option>Inom en månad</option><option>Planerar längre fram</option></select></div>
 <div><label class="l" for="f-fors">Försäkringsärende?</label><select id="f-fors" name="forsakring"><option>Nej</option><option>Ja</option><option>Vet ej</option></select></div></div>
 <label class="l" for="f-pnr">Postnummer där arbetet ska göras</label><input type="text" id="f-pnr" name="postnummer" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="t.ex. 118 20">
-<label class="l" for="f-msg">Beskriv omfattningen</label><textarea id="f-msg" name="meddelande" maxlength="2000" placeholder="Var finns problemet, ungefär hur stor yta och vad har du sett? Skriv inga hälsouppgifter."></textarea>
-<label class="l" for="f-namn">Namn</label><input type="text" id="f-namn" name="namn" autocomplete="name">
+</div><div class="form-step" data-step="2"><h3 class="form-heading">Berätta om problemet</h3><label class="l" for="f-msg">Beskriv omfattningen</label><textarea id="f-msg" name="meddelande" maxlength="2000" placeholder="Var finns problemet, ungefär hur stor yta och vad har du sett? Skriv inga hälsouppgifter."></textarea>
+</div><div class="form-step" data-step="3"><h3 class="form-heading">Dina kontaktuppgifter</h3><label class="l" for="f-namn">Namn</label><input type="text" id="f-namn" name="namn" autocomplete="name">
 <div class="row2"><div><label class="l" for="f-tel">Telefon</label><input type="tel" id="f-tel" name="telefon" autocomplete="tel"></div><div><label class="l" for="f-ep">E-post</label><input type="email" id="f-ep" name="epost" autocomplete="email"></div></div>
 <div class="hp" aria-hidden="true"><label for="f-web">Webbplats</label><input type="text" id="f-web" name="webbplats" tabindex="-1" autocomplete="off"></div>
 <p class="info"><strong>Vem får dina uppgifter?</strong> Vi skickar förfrågan till ett saneringsföretag som arbetar med just detta i ditt område. Företaget kontaktar dig och lämnar offert. Det är företaget som utför och ansvarar för arbetet.</p>
 <label class="check"><input type="checkbox" name="tva" value="ja"><span>Om det första företaget inte kan ta uppdraget får förfrågan skickas till ett andra företag (högst två totalt).</span></label>
 <label class="check"><input type="checkbox" name="samtycke" value="ja"><span>Jag godkänner att SaneraNu behandlar mina uppgifter och förmedlar förfrågan enligt <a href="/integritet/" target="_blank" rel="noopener">integritetspolicyn</a> och <a href="/villkor/" target="_blank" rel="noopener">villkoren</a>.</span></label>
-<button class="btn" type="submit">Skicka förfrågan</button><div class="fs" role="status" aria-live="polite"></div>
+</div><div class="form-actions"><button class="back" type="button" hidden>Tillbaka</button><button class="btn next" type="button" hidden>Fortsätt →</button><button class="btn submit" type="submit">Skicka förfrågan</button></div><div class="fs" role="status" aria-live="polite"></div>
 <p class="note">En förfrågan är inte en bokning. Pris och tid bestämmer du direkt med företaget.</p></form>'''
 
 STEPS = '''<section class="b" id="sa-fungerar-det"><div class="w"><h2>Så fungerar förmedlingen</h2><div class="steps">
@@ -189,20 +243,20 @@ def crumbs(*items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate((("SaneraNu", "/"),) + items)]}
 
 def kort(t, suffix=""):
-    return f'<a class="card" href="/{t["slug"]}/{suffix}">{ikon(t)}<h3>{e(t["namn"])}</h3><p>{e(t["kort"])}</p></a>'
+    return f'<a class="card" href="/{t["slug"]}/{suffix}">{ikon(t)}<h3>{e(t["namn"])}</h3><p>{e(t["kort"])}</p><span class="card-link">Läs mer →</span></a>'
 
 def start():
     korten = "".join(kort(t) for t in TJANSTER)
     pts = "".join(f'<li>{CHECK}<span>{x}</span></li>' for x in ["Mögel och fukt, asbest och lukt", "Ett utvalt företag – inte en lång lista", "Gratis för dig, utan förpliktelser"])
     ld = [{"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "url": SITE, "logo": SITE + "/favicon.svg"}, {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": SITE}]
     return head("SaneraNu – mögel, asbest och lukt i Stockholm | Skicka en förfrågan", "Mögel, asbest eller lukt som sitter kvar? Beskriv ärendet så försöker vi matcha det med ett saneringsföretag i Stockholms län. Gratis och utan förpliktelser.", "/", ld) + f'''
-<section class="hero"><div class="w"><div><span class="kicker"><i></i>Förmedling i Stockholms län</span>
-<h1>Mögel, asbest eller lukt? Hitta rätt saneringsföretag.</h1>
-<p class="lead">Beskriv ärendet så försöker vi matcha det med ett saneringsföretag i Stockholms län som arbetar med just det. Företaget kontaktar dig och lämnar offert.</p><ul class="pts">{pts}</ul>{JOUR}</div>
-{form()}</div></section>
-<section class="b" id="tjanster"><div class="w"><h2>Vad gäller det?</h2><p style="color:var(--muted);max-width:42em">Läs vad som brukar ingå, vad du bör tänka på innan och vad som påverkar priset.</p><div class="grid">{korten}</div></div></section>
+<section class="hero home-hero"><div class="w"><div><span class="kicker"><i></i>Saneringshjälp i Stockholms län</span>
+<h1>Hitta rätt hjälp med sanering.</h1>
+<p class="lead">Mögel, asbest, fukt eller luktproblem? Beskriv vad du behöver hjälp med så försöker vi matcha dig med ett saneringsföretag i ditt område.</p><ul class="pts">{pts}</ul><img class="hero-photo" src="/sanering.webp" alt="Illustrativ bild av en tekniker som undersöker fukt i en bostad" width="900" height="600" fetchpriority="high"></div>
+<div>{form()}{JOUR}</div></div></section><div class="trust-band"><div class="w"><div><strong>En förfrågan, ett företag</strong><small>Inte en lång lista av säljare.</small></div><div><strong>Gratis att fråga</strong><small>Du väljer själv om du vill gå vidare.</small></div><div><strong>Du bestämmer</strong><small>Pris och tid avtalas direkt med utföraren.</small></div></div></div>
+<section class="b" id="tjanster"><div class="w"><div class="section-head"><h2>Vad behöver du hjälp med?</h2><p>Läs mer om de olika typerna av sanering, vad som brukar ingå och vad som påverkar priset.</p></div><div class="grid">{korten}</div></div></section>
 {STEPS}
-<section class="b alt"><div class="w prose"><h2>Därför finns SaneraNu</h2><p>Det kan vara svårt att veta vilket företag som gör vad – särskilt när det gäller asbest, där det krävs tillstånd, eller fukt, där orsaken behöver hittas innan man sanerar. Vi frågar efter det som företagen behöver veta för att kunna bedöma uppdraget och skickar förfrågan vidare till ett företag i taget.</p><p>Vi är en förmedlingstjänst och utför inga saneringar själva. <a href="/om/">Läs mer om förmedlingen</a> eller se <a href="/sanering/stockholm/">sanering i Stockholms län</a>.</p></div></section>''' + foot()
+<section class="b why"><div class="w"><div><h2>Rätt specialist gör skillnad.</h2><p>Vi förmedlar, du väljer.</p></div><div class="copy"><p>Det kan vara svårt att veta vilket företag som gör vad – särskilt när det gäller asbest, där det krävs tillstånd, eller fukt, där orsaken behöver hittas innan man sanerar. Vi frågar efter det som företagen behöver veta för att kunna bedöma uppdraget och skickar förfrågan vidare till ett företag i taget.</p><p>Vi är en förmedlingstjänst och utför inga saneringar själva. <a href="/om/">Läs mer om förmedlingen</a> eller se <a href="/sanering/stockholm/">sanering i Stockholms län</a>.</p><p><a class="btn" href="#forfragan">Beskriv ditt ärende</a></p></div></div></section>''' + foot()
 
 def tjanst(t):
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}
@@ -278,6 +332,8 @@ def main():
     for name, body in (("site.css", CSS.strip()), ("site.js", JS.strip()), ("favicon.svg", FAV)):
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as fh:
             fh.write(body)
+    asset = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sanering.webp")
+    shutil.copyfile(asset, os.path.join(OUT, "sanering.webp"))
     page("/", start())
     urls = ["/"]
     for t in TJANSTER:
@@ -309,3 +365,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
