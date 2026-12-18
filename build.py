@@ -7,6 +7,7 @@ from national import NEW_SERVICES, NEW_DETAILS, NEW_CONTEXT, RELATED, PRIMARY, G
 import base64
 from local_seo import DATA as LOCAL_DATA, ALL as LOCAL_ALL
 from knowledge import GUIDES, BY_GUIDE, CATEGORIES
+import partner
 TJANSTER = TJANSTER + NEW_SERVICES
 BY_SLUG = {t["slug"]:t for t in TJANSTER}
 CITIES = [("stockholm","Stockholm","Stockholms län")] + REGIONS
@@ -387,7 +388,7 @@ def head(title, desc, path, ld=None, noindex=False):
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{path}">{rob}
 <meta name="theme-color" content="#F7F6F1"><meta property="og:type" content="website"><meta property="og:locale" content="sv_SE">
 <meta property="og:image" content="{og_image}"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{path}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=14">{ldj}</head><body>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=15">{ldj}</head><body>
 <header class="top"><div class="w"><a class="logo" href="/" aria-label="SaneraNu – startsidan">{LOGO}<span>sanera<b>nu.</b></span></a>
 <nav class="nav" aria-label="Huvudmeny"><a href="/#tjanster">Tjänster</a><a href="/#sa-fungerar-det">Så fungerar det</a><a href="/kunskapsbank/">Pris &amp; kunskap</a><a href="/sanering/">Områden</a><a href="/for-foretag/">För företag</a><a class="acute-nav" data-acute href="/?akut=1#forfragan">Akut hjälp</a><a class="btn s" href="{"/#forfragan" if path in ("/om/","/for-foretag/","/kontakt/","/villkor/","/integritet/","/404.html") else "#forfragan"}">Skicka förfrågan</a></nav></div></header><main id="main">'''
 
@@ -736,6 +737,8 @@ CSS += """
 @media(max-width:540px){.guide-grid,.guide-related .guide-grid,.guide-featured .guide-grid,.guide-side{grid-template-columns:1fr}.guide-card img{height:142px}.guide-intro h1{font-size:2.2rem}.guide-prose h2{font-size:1.35rem}.guide-body{padding:26px 0}.guide-banner{align-items:flex-start;flex-direction:column;gap:12px}.guide-hero-grid figure{display:none}.guide-form-section{padding:30px 0}.guide-card-content{padding:16px}}
 """
 
+CSS += partner.CSS
+
 def guide_path(g):
     return f'/kunskapsbank/{g["slug"]}/'
 
@@ -828,7 +831,7 @@ INTEGRITET = '''<h1>Integritetspolicy</h1><p>Här beskriver vi hur SaneraNu hant
 <h2>Varför och med vilket stöd</h2><p>För att hantera din förfrågan, matcha den med ett saneringsföretag och kontakta dig om det behövs. Den rättsliga grunden är ditt samtycke, som du lämnar när du skickar formuläret. Du kan när som helst återkalla det.</p>
 <h2>Mottagare</h2><p>Ett saneringsföretag som kan ta uppdraget, och om du har valt det ytterligare ett. Företaget blir själv ansvarigt för de uppgifter det tar emot. Vi använder även leverantörer för drift och e-post som behandlar uppgifterna för vår räkning. Vi säljer inte dina uppgifter och använder dem inte för annan marknadsföring.</p>
 <h2>Hur länge</h2><p>Förfrågningar sparas i högst 12 månader och raderas sedan.</p>
-<h2>Kakor och statistik</h2><p>Webbplatsen använder inga kakor för spårning och inga analysverktyg.</p>
+<h2>Intresseanmälan från saneringsföretag</h2><p>Partnerformuläret skapar ett mejlutkast lokalt i din webbläsare. Om du väljer att skicka mejlet behandlar vi företags- och kontaktuppgifter för att svara på intresseanmälan och bedöma ett möjligt samarbete. Lämna inte kunduppgifter eller känsliga personuppgifter. Kontakta oss vid frågor eller för att begära radering.</p><h2>Kakor och statistik</h2><p>Webbplatsen använder inga kakor för spårning och inga analysverktyg.</p>
 <h2>Dina rättigheter</h2><p>Du har rätt att begära tillgång, rättelse eller radering, att invända och att återkalla ditt samtycke. Mejla oss. Du kan också klaga hos Integritetsskyddsmyndigheten (IMY).</p>'''
 
 def main():
@@ -858,11 +861,14 @@ def main():
     for region in REGIONS:
         path=f"/sanering/{region[0]}/"; page(path, regional_page(*region)); urls.append(path)
     for p, ti, de, bo in (("/om/", "Om förmedlingen | SaneraNu", "Så fungerar SaneraNu och vad vi gör och inte gör.", OM),
-                          ("/for-foretag/", "För saneringsföretag | SaneraNu", "Ta emot relevanta saneringsförfrågningar från det område i Sverige där ni arbetar.", FORETAG),
+                          
                           ("/kontakt/", "Kontakt | SaneraNu", "Kontakta SaneraNu.", KONTAKT),
                           ("/villkor/", "Villkor | SaneraNu", "Villkor för att skicka en förfrågan via SaneraNu.", VILLKOR),
                           ("/integritet/", "Integritetspolicy | SaneraNu", "Så hanterar SaneraNu personuppgifter.", INTEGRITET)):
         page(p, textsida(p, ti, de, bo)); urls.append(p)
+    path="/for-foretag/"
+    page(path, head("Bli partner – för saneringsföretag | SaneraNu","Ta emot relevanta saneringsförfrågningar. Ange tjänster, område och jour. Kostnadsfri intresseanmälan för saneringsföretag i Sverige.",path,[crumbs(("För saneringsföretag",path))])+partner.page_body(TJANSTER,COUNTIES)+foot()); urls.append(path)
+    with open(os.path.join(OUT,"partner.js"),"w",encoding="utf-8") as fh: fh.write(partner.JS)
     page("/kunskapsbank/", knowledge_home()); urls.append("/kunskapsbank/")
     for guide in GUIDES:
         path=guide_path(guide); page(path,guide_page(guide)); urls.append(path)
