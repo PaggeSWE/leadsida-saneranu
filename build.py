@@ -245,6 +245,27 @@ section.b{padding:74px 0}.home-services{background:#f4f3ed}.section-head{margin-
 @media(max-width:600px){.w{padding-inline:18px}.top .w{height:63px;gap:8px}.top .logo{font-size:1.4rem;gap:4px}.top .logo svg{width:24px;height:24px}.nav{gap:10px}.nav .btn{font-size:.76rem;padding:9px 10px}.nav .acute-nav{font-size:.78rem;gap:5px}.acute-nav:before{width:6px;height:6px}.home-hero .w{gap:17px;padding-block:23px}.home-hero .kicker{margin-bottom:13px;font-size:.83rem}.home-hero h1{font-size:clamp(2.25rem,8.5vw,3rem);line-height:1.02;max-width:none}.home-hero p.lead{font-size:.95rem;margin:13px 0}.hero-actions{margin-top:16px;gap:15px}.hero-actions .acute-action{font-size:.9rem;padding:10px 12px}.hero-actions .quiet-link{font-size:.87rem}.home-hero .form{padding:19px 16px}.home-hero .form h2{font-size:1.55rem}.home-hero .form .chips span{font-size:.85rem;min-height:53px;padding:7px 8px}.home-hero .form .chips span svg{height:23px;width:23px}.home-hero .form .timing-options label{min-height:43px;padding:7px 8px}.home-hero .hero-media{height:195px}.hero-note{padding:19px 0}.hero-note .w{gap:14px}.hero-note .proof svg{width:24px;height:24px}.hero-note small{margin-top:3px}.hero-note strong{font-size:.91rem}section.b{padding:44px 0}.home-services .grid{grid-template-columns:1fr;gap:12px}.home-services .photo-card{grid-template-columns:37% 63%;min-height:145px}.home-services .photo-card .photo{min-height:145px}.home-services .card-body{padding:14px 13px}.home-services .photo-card h3{font-size:1.11rem}.home-services .photo-card p{font-size:.83rem;margin-bottom:10px}.home-services .card-link{font-size:.78rem}.service-extra{align-items:flex-start;flex-direction:column;gap:5px}.urgent-band{padding:23px 0}.urgent-band .w{grid-template-columns:1fr;gap:15px}.urgent-copy{align-items:flex-start;gap:13px}.urgent-symbol{width:41px;height:41px}.urgent-symbol svg{width:22px;height:22px}.urgent-copy h2{font-size:1.35rem}.urgent-copy p{font-size:.88rem}.urgent-band .btn{justify-content:center}.home-process .steps div{padding:19px;display:grid;grid-template-columns:39px 1fr;gap:0 13px}.home-process .steps div:before{grid-row:span 2;margin-bottom:0;width:36px;height:36px}.home-process .steps h3{font-size:1.09rem}.home-process .steps p{font-size:.88rem}.partner-criteria li{padding:16px}.knowledge .knowledge-row{gap:10px}.guide-link{padding:14px;min-height:117px}.guide-link strong{font-size:.97rem}.guide-link span{font-size:.79rem}.partner-recruit .w{display:block}.partner-recruit .btn{margin-top:17px}.final-cta{padding:34px 0}footer .cols{grid-template-columns:1fr;gap:20px}}
 @media(max-width:345px){.nav .btn{display:none}.home-hero .form .chips span{font-size:.8rem}.home-hero .form .chips span svg{width:20px;height:20px}}
 
+
+/* Warm Scandinavian daylight palette — no dark green surfaces. */
+:root{--ink:#243443;--bg:#f6f4f0;--muted:#52616c;--line:#dedfdb;--acc:#bd4729;--acc2:#963318;--ok:#426477}
+.top{background:#fff;box-shadow:0 2px 12px #2434430a}.logo{color:var(--ink)}.top .nav a{color:var(--ink)}.top .nav .acute-nav{color:var(--acc2)}.top .nav .btn{color:#fff!important}
+.home-hero{background:#f0ede7;color:var(--ink);border-bottom:1px solid #e4dfd6}
+.home-hero .kicker{color:#536370}.home-hero .kicker i{background:var(--acc)}
+.home-hero h1{color:#253644}.home-hero h1 em{color:#466078}
+.home-hero p.lead{color:#52616c}.hero-actions .quiet-link{color:#263b4b}
+.home-hero .hero-media{background:#ddd8ce}.home-hero .hero-media figcaption{background:linear-gradient(transparent,#24303eb8)}
+.home-hero .form{border:1px solid #e0ddd7;box-shadow:0 15px 40px #27394914}.home-hero .jour{color:#55616a;border-color:#bc8c71}.home-hero .jour strong{color:#293b4a}
+.hero-note{background:#fff}.hero-note .proof svg{color:#4b6a7c;background:#e8eef1}
+.home-services,.knowledge{background:#f6f4f0}
+.home-process .steps div{background:#eef1f2;border-color:#dbe2e6}.home-process .steps div:last-child{border-color:#dbe2e6}.home-process .steps div:before{background:#38576d;color:white}
+.partner-trust{background:#e8eef1;color:var(--ink);border-block:1px solid #dce4e8}.partner-trust .intro h2{color:var(--ink)}.partner-trust .intro p{color:#52616c}.partner-trust .intro a{color:#354f63}.partner-criteria{background:#fff;border-color:#d4dfe6;color:var(--ink);box-shadow:0 8px 26px #263e4d07}.partner-criteria li{border-color:#e0e6ea}.partner-criteria h3{color:var(--ink)}.partner-criteria svg{color:#426477}.partner-criteria p{color:var(--muted)}
+.partner-recruit{background:#ebe7de}.partner-recruit .btn{background:#354f63}.partner-recruit .btn:hover{background:#263c4b}
+.final-cta{background:#e6edf1;color:var(--ink)}.final-cta h2{color:var(--ink)}.final-cta p{color:#52616c}
+footer{background:#263746;color:#dce4e9;border-color:#425563}footer .logo{color:#fff}footer .logo b{color:#ff9775}footer a{color:#dee7ed}
+.form .timing-options label:has(input:checked){border-color:#496b81;background:#eaf1f5;box-shadow:inset 0 0 0 1px #496b81}
+.form .timing-options .is-urgent:has(input:checked){border-color:var(--acc);background:#ffeee6;box-shadow:inset 0 0 0 1px var(--acc)}
+.form .selection-summary{background:#edf1f3;border-color:#d7e1e6}.form .done .ck{background:#e8eef1}
+
 """
 
 JS = r"""
@@ -335,7 +356,7 @@ def head(title, desc, path, ld=None, noindex=False):
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{path}">{rob}
 <meta name="theme-color" content="#F7F6F1"><meta property="og:type" content="website"><meta property="og:locale" content="sv_SE">
 <meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{path}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=10">{ldj}</head><body>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=11">{ldj}</head><body>
 <header class="top"><div class="w"><a class="logo" href="/" aria-label="SaneraNu – startsidan">{LOGO}<span>sanera<b>nu.</b></span></a>
 <nav class="nav" aria-label="Huvudmeny"><a href="/#tjanster">Tjänster</a><a href="/#sa-fungerar-det">Så fungerar det</a><a href="/#kunskap">Pris &amp; kunskap</a><a href="/for-foretag/">För företag</a><a class="acute-nav" data-acute href="/?akut=1#forfragan">Akut hjälp</a><a class="btn s" href="{"/#forfragan" if path in ("/om/","/for-foretag/","/kontakt/","/villkor/","/integritet/","/404.html") else "#forfragan"}">Skicka förfrågan</a></nav></div></header><main id="main">'''
 
