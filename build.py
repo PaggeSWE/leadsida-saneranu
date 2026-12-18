@@ -5,8 +5,12 @@ import os, json, html, shutil
 from content import TJANSTER, OMR, LOKALT
 from national import NEW_SERVICES, NEW_DETAILS, NEW_CONTEXT, RELATED, PRIMARY, GROUPS, COUNTIES, REGIONS, ASSETS
 import base64
+from local_seo import DATA as LOCAL_DATA, ALL as LOCAL_ALL
 TJANSTER = TJANSTER + NEW_SERVICES
 BY_SLUG = {t["slug"]:t for t in TJANSTER}
+CITIES = [("stockholm","Stockholm","Stockholms län")] + REGIONS
+CITY_NAMES = {slug:name for slug,name,_ in CITIES}
+CITY_REGIONS = {slug:region for slug,_,region in CITIES}
 
 SITE = "https://saneranu.se"
 BRAND = "SaneraNu"
@@ -470,10 +474,11 @@ HOME_FAQ = [
     ("Vem utför själva saneringen?", "Det är saneringsföretaget som bedömer, lämnar offert och utför ett eventuellt uppdrag. SaneraNu förmedlar kontakten och utför inte saneringar själv.")
 ]
 
-def service_catalogue(local=False):
+def service_catalogue(local=False, city=None):
+    city = city or ("stockholm" if local else None)
     result=[]
     for label,slugs in GROUPS:
-        cards=''.join(kort(BY_SLUG[x], 'stockholm/' if local and x in LOKALT else '', photo=True) for x in slugs)
+        cards=''.join(kort(BY_SLUG[x], city+'/' if (x,city) in LOCAL_ALL else '', photo=True) for x in slugs)
         result.append(f'<div class="service-group"><h3 class="group-title">{e(label)}</h3><div class="grid">{cards}</div></div>')
     return ''.join(result)
 
@@ -493,7 +498,7 @@ def region_hero(place, lead):
 
 def regional_page(slug,name,region):
     path=f'/sanering/{slug}/'; title=f'Sanering i {name} – akut eller planerad hjälp | SaneraNu'; desc=f'Kostnadsfri förfrågan om sanering i {name} med omnejd. Ange ditt postnummer så försöker vi hitta en utförare som kan ta uppdraget.'
-    return head(title,desc,path,[crumbs(('Sanering i Sverige','/sanering/'),(name,path))])+region_hero(name, f'Behöver du hjälp med en skada, fuktproblem eller annan sanering i {name} med omnejd? Ange fastighetens postnummer så försöker vi hitta ett företag som arbetar i området.')+service_proof()+service_nav([('#tjanster',f'Tjänster i {name}'),('#omrade','Området'),('#sa-fungerar-det','Så fungerar det')])+f'''<section class="b region-services" id="tjanster"><div class="w"><div class="section-head"><h2>Saneringstjänster i {e(name)}</h2><p>Välj vilken typ av hjälp du behöver. Tillgängligheten beror på anslutna företag i området.</p></div>{service_catalogue()}</div></section><section class="b region-area" id="omrade"><div class="w area-grid"><div><h2>För fastigheter i {e(name)} med omnejd</h2><p>Vi tar emot ärenden från {e(region)} och från övriga delar av Sverige. Ange postnumret för platsen där arbetet ska göras, inte din folkbokföringsadress om de skiljer sig åt.</p><p>Om det gäller jour markeras det i formuläret. Vi försöker hitta ett företag som kan ta uppdraget. Vi kan inte garantera svarstid eller att det finns en tillgänglig partner.</p><a class="btn" href="#forfragan">Skicka förfrågan →</a></div><div class="areas"><h3>Andra områden</h3>{city_links()}<p><a href="/sanering/">Se alla områden i Sverige</a></p></div></div></section>'''+service_process()+service_end()+foot()
+    return head(title,desc,path,[crumbs(('Sanering i Sverige','/sanering/'),(name,path))])+region_hero(name, f'Behöver du hjälp med en skada, fuktproblem eller annan sanering i {name} med omnejd? Ange fastighetens postnummer så försöker vi hitta ett företag som arbetar i området.')+service_proof()+service_nav([('#tjanster',f'Tjänster i {name}'),('#omrade','Området'),('#sa-fungerar-det','Så fungerar det')])+f'''<section class="b region-services" id="tjanster"><div class="w"><div class="section-head"><h2>Saneringstjänster i {e(name)}</h2><p>Välj vilken typ av hjälp du behöver. Tillgängligheten beror på anslutna företag i området.</p></div>{service_catalogue(city=slug)}</div></section><section class="b region-area" id="omrade"><div class="w area-grid"><div><h2>För fastigheter i {e(name)} med omnejd</h2><p>Vi tar emot ärenden från {e(region)} och från övriga delar av Sverige. Ange postnumret för platsen där arbetet ska göras, inte din folkbokföringsadress om de skiljer sig åt.</p><p>Om det gäller jour markeras det i formuläret. Vi försöker hitta ett företag som kan ta uppdraget. Vi kan inte garantera svarstid eller att det finns en tillgänglig partner.</p><a class="btn" href="#forfragan">Skicka förfrågan →</a></div><div class="areas"><h3>Andra områden</h3>{city_links()}<p><a href="/sanering/">Se alla områden i Sverige</a></p></div></div></section>'''+city_service_links(slug)+service_process()+service_end()+foot()
 
 
 def start():
@@ -669,7 +674,7 @@ def tjanst(t):
     blocks.append(f'<div class="article-block"><h2>Hitta rätt nästa steg</h2><p>{d["next"]} {local_link}</p>{source_links(d)}</div>')
     nav=service_nav([("#arbete","Vad ingår?"),("#pris","Pris och offert"),("#sa-fungerar-det","Så fungerar det"),("#fragor","Vanliga frågor")])
     title=f'{t["namn"]} – kostnad, hjälp och förfrågan | SaneraNu'
-    return head(title,t["desc"],path,ld)+service_hero(t)+service_proof()+nav+f'<section class="b service-content"><div class="w"><article class="service-article">{"".join(blocks)}</article>{service_sidebar(t)}</div></section>'+service_price(t)+service_process()+faq_section(t,faq)+service_related(t)+service_end()+foot()
+    return head(title,t["desc"],path,ld)+service_hero(t)+service_proof()+nav+f'<section class="b service-content"><div class="w"><article class="service-article">{"".join(blocks)}</article>{service_sidebar(t)}</div></section>'+service_price(t)+service_process()+faq_section(t,faq)+service_city_links(slug)+service_related(t)+service_end()+foot()
 
 def lokal(t):
     slug=t["slug"];d=SERVICE_DETAILS[slug];name=t["namn"];path=f'/{slug}/stockholm/'
@@ -677,14 +682,50 @@ def lokal(t):
     title=f'{name} i Stockholm – akut eller planerad hjälp | SaneraNu'; desc=f'Behöver du {name.lower()} i Stockholms län? Kostnadsfri förfrågan, akut eller planerad. Ange postnummer så försöker vi hitta ett företag i ditt område.'
     nav=service_nav([("#lokalt","Hjälp i Stockholm"),("#omrade","Område"),(f'/{slug}/#pris',"Pris och offert"),("#sa-fungerar-det","Så fungerar det")])
     content=f'''<section class="b service-content" id="lokalt"><div class="w"><article class="service-article"><div class="article-block"><h2>{e(name)} i Stockholms län</h2>{LOKALT[slug]}<p>{e(d["local_detail"])}</p></div><div class="article-block" id="omrade"><h2>Vilka områden tar vi emot förfrågningar från?</h2><p>{e(OMR)}. Ange postnumret för fastigheten i formuläret. Vi kan inte garantera att ett företag kan ta varje uppdrag; om vi inte hittar ett passande företag meddelar vi dig.</p></div><div class="article-block"><h2>Vad kostar det och vad bör offerten innehålla?</h2><p>Priset beror på ärendet. Läs våra <a href="/{slug}/#pris">prisfaktorer och frågor att ställa inför en offert</a>. SaneraNu tar inte betalt av dig för förfrågan.</p><p>{d["next"]}</p>{source_links(d)}</div></article>{service_sidebar(t,True)}</div></section>'''
-    return head(title,desc,path,ld)+service_hero(t,True)+service_proof()+nav+content+service_process()+service_related(t,True)+service_end()+foot()
+    return head(title,desc,path,ld)+service_hero(t,True)+service_proof()+nav+content+service_process()+city_service_links("stockholm",slug)+service_city_links(slug,"stockholm")+service_related(t,True)+service_end()+foot()
 
 def stockholm():
     path="/sanering/stockholm/";korten=service_catalogue(local=True)
     title="Sanering i Stockholm – akut eller planerad saneringshjälp | SaneraNu"
-    desc="Behöver du sanering i Stockholms län? Skicka en förfrågan om mögel, asbest, lukt eller fuktutredning. Vi försöker hitta ett saneringsföretag i ditt område."
-    return head(title,desc,path,[crumbs(("Sanering i Stockholm",path))])+service_hero()+service_proof()+service_nav([("#tjanster","Tjänster i Stockholm"),("#omrade","Område"),("#sa-fungerar-det","Så fungerar det")])+f'''<section class="b region-services" id="tjanster"><div class="w"><div class="section-head"><h2>Saneringstjänster i Stockholm</h2><p>Välj tjänst för mer information och en förfrågan där tjänsten redan är vald.</p></div>{korten}</div></section><section class="b region-area" id="omrade"><div class="w area-grid"><div><h2>Saneringshjälp i Stockholms län.</h2><p>Oavsett om förfrågan gäller en villa, en lägenhet eller en kommersiell lokal försöker vi hitta ett företag som arbetar med rätt typ av ärende i området.</p><p>Ange fastighetens postnummer. Tillgänglighet och jourtider kan variera.</p><a class="btn" href="#forfragan">Skicka förfrågan →</a></div><div class="areas"><h3>Områden vi tar emot förfrågningar från</h3><p>{e(OMR)}.</p><p>Vi kan inte lova att ett företag kan ta varje uppdrag. Om vi inte hittar ett passande företag meddelar vi dig.</p></div></div></section>'''+service_process()+service_end()+foot()
+    desc="Behöver du sanering i Stockholms län? Skicka en förfrågan om någon av våra 14 saneringstjänster. Vi försöker hitta ett saneringsföretag i ditt område."
+    return head(title,desc,path,[crumbs(("Sanering i Stockholm",path))])+region_hero("Stockholm", "Behöver du hjälp med en vattenskada, mögel, asbest eller annan sanering i Stockholms län? Ange fastighetens postnummer så försöker vi hitta rätt företag.")+service_proof()+service_nav([("#tjanster","Tjänster i Stockholm"),("#omrade","Område"),("#sa-fungerar-det","Så fungerar det")])+f'''<section class="b region-services" id="tjanster"><div class="w"><div class="section-head"><h2>Saneringstjänster i Stockholm</h2><p>Välj tjänst för mer information och en förfrågan där tjänsten redan är vald.</p></div>{korten}</div></section><section class="b region-area" id="omrade"><div class="w area-grid"><div><h2>Saneringshjälp i Stockholms län.</h2><p>Oavsett om förfrågan gäller en villa, en lägenhet eller en kommersiell lokal försöker vi hitta ett företag som arbetar med rätt typ av ärende i området.</p><p>Ange fastighetens postnummer. Tillgänglighet och jourtider kan variera.</p><a class="btn" href="#forfragan">Skicka förfrågan →</a></div><div class="areas"><h3>Områden vi tar emot förfrågningar från</h3><p>{e(OMR)}.</p><p>Vi kan inte lova att ett företag kan ta varje uppdrag. Om vi inte hittar ett passande företag meddelar vi dig.</p></div></div></section>'''+city_service_links("stockholm")+service_process()+service_end()+foot()
 
+
+
+def city_service_links(city, exclude=None):
+    name=CITY_NAMES[city]
+    links=''.join(f'<a href="/{t["slug"]}/{city}/">{e(t["namn"])} i {e(name)} →</a>' for t in TJANSTER if (t["slug"],city) in LOCAL_ALL and t["slug"]!=exclude)
+    if not links: return ''
+    return f'<section class="b region-area"><div class="w"><div class="section-head"><h2>Lokala guider i {e(name)}</h2><p>Lokala råd och information inför din förfrågan.</p></div><div class="area-links">{links}</div><p><a href="/sanering/{city}/">Alla tjänster i {e(name)} →</a></p></div></section>'
+
+def service_city_links(slug, exclude=None):
+    name=BY_SLUG[slug]["namn"]
+    links=''.join(f'<a href="/{slug}/{city}/">{e(name)} i {e(n)} →</a>' for city,n,_ in CITIES if (slug,city) in LOCAL_ALL and city!=exclude)
+    if not links: return ''
+    return f'<section class="b region-area"><div class="w"><div class="section-head"><h2>Lokala guider om {e(name.lower())}</h2><p>Välj ort för lokala råd och information. Vi tar även emot förfrågningar från övriga Sverige.</p></div><div class="area-links">{links}</div><p><a href="/sanering/">Se alla områden →</a></p></div></section>'
+
+def local_seo_page(t, city):
+    slug=t["slug"]; name=t["namn"]; place=CITY_NAMES[city]; region=CITY_REGIONS[city]; d=SERVICE_DETAILS[slug]
+    heading, guidance, source_name, source_url, q, answer=LOCAL_DATA[slug,city]
+    path=f'/{slug}/{city}/'
+    title=f'{name} i {place} – hjälp och offert | SaneraNu'
+    desc=f'{name} i {place}: {heading[0].lower()+heading[1:]}. Kostnadsfri förfrågan, akut eller planerad.'
+    schema=service_structured(t,path)
+    schema["name"]=f'Förmedling av {name.lower()} i {place}'
+    schema["areaServed"]={"@type":"City","name":place,"containedInPlace":{"@type":"Country","name":"Sverige"}}
+    ld=[crumbs((name,f'/{slug}/'),(place,path)),schema]
+    hero=service_hero(t)
+    hero=hero.replace(f'<h1>{e(d["h1"])}<br><em>{e(d["sub"])}</em></h1>',f'<h1>{e(name)} <em>i {e(place)}.</em></h1>',1)
+    hero=hero.replace(f'<a href="/">Start</a> / {e(name)}',f'<a href="/">Start</a> / <a href="/sanering/{city}/">{e(place)}</a> / {e(name)}',1)
+    hero=hero.replace('Akuta och planerade ärenden i hela Sverige',f'Akuta och planerade ärenden i {e(place)}',1)
+    hero=hero.replace(f'<p class="lead">{e(d["lead"])}</p>',f'<p class="lead">{e(d["lead"])} Ange postnumret för fastigheten i {e(place)} med omnejd.</p>',1)
+    nav=service_nav([("#lokalt",f"Lokal vägledning"),("#pris","Pris och offert"),("#fragor","Vanliga frågor"),("#sa-fungerar-det","Så fungerar det")])
+    source=f'<p class="source-links">Lokal information: <a href="{e(source_url)}" target="_blank" rel="noopener">{e(source_name)} →</a>. SaneraNu är en fristående förmedling, inte en kommunal tjänst eller samarbetspartner till källan.</p>'
+    prep=''.join(f'<li>{e(x)}</li>' for x in d["prep"])
+    body=f"""<section class="b service-content" id="lokalt"><div class="w"><article class="service-article"><div class="article-block"><h2>{e(heading)}</h2><p>{e(guidance)}</p>{source}</div><div class="article-block"><h2>Förbered din förfrågan</h2><ul>{prep}</ul><p>Om du behöver hjälp snarast väljer du akut i formuläret. Vi försöker hitta rätt företag i {e(place)} eller omgivande område. Tillgång till utförare och jour beror på vilka företag som är anslutna och kan ta uppdraget.</p><p><a href="/{slug}/">Läs mer om {e(name.lower())} och vad arbetet innebär →</a></p>{source_links(d)}</div></article>{service_sidebar(t).replace('<h3>Hela Sverige</h3>',f'<h3>{e(place)} med omnejd</h3>').replace('<a href="/sanering/">Alla områden i Sverige →</a>',f'<a href="/sanering/{city}/">Alla tjänster i {e(place)} →</a>')}</div></section>"""
+    # Distinct local question + relevant general questions, no duplicate FAQ markup.
+    faq=[(q,answer)]+service_faq_data(t)[-2:]
+    return head(title,desc,path,ld)+hero+service_proof()+nav+body+service_price(t)+faq_section(t,faq)+service_process()+city_service_links(city,slug)+service_city_links(slug,city)+service_related(t)+service_end()+foot()
 
 def textsida(path, title, desc, body, noindex=False):
     return head(title, desc, path, noindex=noindex) + f'<section class="b"><div class="w prose">{body}</div></section>' + foot()
@@ -743,6 +784,8 @@ def main():
         page(f'/{t["slug"]}/', tjanst(t)); urls.append(f'/{t["slug"]}/')
         if t["slug"] in LOKALT:
             page(f'/{t["slug"]}/stockholm/', lokal(t)); urls.append(f'/{t["slug"]}/stockholm/')
+    for (service,city) in LOCAL_DATA:
+        path=f"/{service}/{city}/"; page(path, local_seo_page(BY_SLUG[service],city)); urls.append(path)
     page("/sanering/stockholm/", stockholm()); urls.append("/sanering/stockholm/")
     page("/sanering/", nationwide()); urls.append("/sanering/")
     for region in REGIONS:
