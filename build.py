@@ -184,11 +184,19 @@ section.b{padding:65px 0}section.alt{background:#fff}.section-head{display:flex;
 .form .done a{color:var(--acc2);font-weight:650}
 @media(max-width:600px){.form .form-heading{font-size:1.2rem}.form .form-actions .btn{min-width:0;padding:12px 8px}.form .form-actions .back{padding:10px}.form .chips span{min-height:64px}.form .field-help{font-size:.82rem}}
 
-.form .urgent-choice{display:flex;align-items:flex-start;gap:12px;border:1px solid #E5C5B9;border-radius:10px;padding:12px 13px;background:#FFF6F0;margin:13px 0 0;cursor:pointer}
-.form .urgent-choice input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc);flex:none}
-.form .urgent-choice strong{display:block;color:var(--acc2);font-size:.92rem;line-height:1.35}
-.form .urgent-choice small{display:block;color:var(--muted);font-size:.79rem;line-height:1.4;margin-top:3px}
-.form .urgent-choice:has(input:checked){border-color:var(--acc);background:#FFEEE6}
+/* One persistent urgency control, shared by every form step. */
+.form .timing-group{border:0;padding:0;margin:0 0 16px;min-width:0}
+.form .timing-group legend{font-weight:750;font-size:.88rem;margin-bottom:7px;padding:0}
+.form .timing-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.form .timing-options label{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#F9F8F3;font-size:.84rem;font-weight:650;line-height:1.3;cursor:pointer}
+.form .timing-options input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--ok)}
+.form .timing-options .is-urgent{background:#FFF4EE;color:var(--acc2);border-color:#E5C5B9}
+.form .timing-options .is-urgent input{accent-color:var(--acc)}
+.form .timing-options label:has(input:checked){border-color:var(--ok);background:#EAF1E9;box-shadow:inset 0 0 0 1px var(--ok)}
+.form .timing-options .is-urgent:has(input:checked){border-color:var(--acc);background:#FFEEE6;box-shadow:inset 0 0 0 1px var(--acc)}
+.form .timing-options label:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.form .timing-group .field-help{margin:5px 0 0}
+@media(max-width:600px){.form .timing-options label{font-size:.8rem;padding:8px;gap:6px;min-height:46px}.form .timing-group{margin-bottom:13px}}
 
 """
 
@@ -203,10 +211,9 @@ var f=document.getElementById("lead");if(!f)return;
 var st=f.querySelector(".fs"),sending=false,roll=f.querySelector("#f-roll"),tip=f.querySelector("#roll-tip");
 if(roll&&tip){roll.addEventListener("change",function(){tip.hidden=roll.value!=="Hyresgäst";});}
 var steps=Array.from(f.querySelectorAll(".form-step")),current=0,back=f.querySelector(".back"),next=f.querySelector(".next"),submit=f.querySelector(".submit"),wh=f.querySelector(".wizard-head");
-var names=["Ditt behov","Fastigheten","Omfattning och tid","Kontaktuppgifter"];
-var urgent=f.querySelector("#f-urgent"),timing=f.querySelector("#f-tid"),urgentContact=f.querySelector("#urgent-contact");
-function syncUrgency(){if(urgent&&timing)urgent.checked=timing.value==="Akut";if(urgentContact&&timing)urgentContact.hidden=timing.value!=="Akut";}
-if(urgent&&timing){urgent.addEventListener("change",function(){if(urgent.checked)timing.value="Akut";else if(timing.value==="Akut")timing.value="";syncUrgency();});timing.addEventListener("change",syncUrgency);}
+var names=["Ditt behov","Fastigheten","Omfattning","Kontaktuppgifter"];
+var urgentContact=f.querySelector("#urgent-contact");
+function renderUrgency(){var d=values();if(urgentContact)urgentContact.hidden=d.tidsram!=="Akut";if(current===3&&summary){var picked=f.querySelector('input[name="skadedjur"]:checked');summary.textContent=[picked?picked.getAttribute("data-label"):"Sanering",d.fastighet,d.postnummer,d.tidsram].filter(Boolean).join(" · ");}}
 var context={
  mogelsanering:{label:"Var finns möglet eller fukten?",choices:["Vind eller tak","Krypgrund eller källare","Badrum eller våtrum","Väggar, tak eller golv","Flera utrymmen","Annat / vet ej"],hint:"Beskriv var problemet finns, hur länge det pågått och ungefär hur stor yta det gäller."},
  asbestsanering:{label:"Vilket material gäller det?",choices:["Eternit, fasad eller tak","Golvmatta, lim eller fix","Rör eller isolering","Annat byggmaterial","Vet ej – misstänkt asbest"],hint:"Beskriv materialet, ungefärlig omfattning och om det gäller en planerad renovering eller redan upptäckt asbest."},
@@ -225,18 +232,19 @@ function refreshContext(d){
  if(msg)msg.placeholder="Beskriv ärendet med egna ord…";
 }
 function checkStep(i,d){var pnr=(d.postnummer||"").replace(/\s/g,""),tel=(d.telefon||"").replace(/[\s().-]/g,"");
- if(i===0&&!d.skadedjur)return["Välj vad det gäller.","input[name=skadedjur]"];
+ if(i===0){if(!d.tidsram)return["Välj när du behöver hjälp.","input[name=tidsram]"];if(!d.skadedjur)return["Välj vad det gäller.","input[name=skadedjur]"];}
  if(i===1){if(!/^\d{5}$/.test(pnr))return["Skriv ett giltigt postnummer (5 siffror).","#f-pnr"];if(!/^(1\d|76)/.test(pnr))return["Just nu tar vi bara emot förfrågningar från Stockholms län.","#f-pnr"];if(!d.fastighet)return["Välj typ av fastighet.","#f-fast"];if(!d.roll)return["Välj din roll.","#f-roll"];}
- if(i===2){if(!d.meddelande||d.meddelande.length<10)return["Beskriv kort vad det gäller (minst 10 tecken).","#f-msg"];if(!d.tidsram)return["Välj när du behöver hjälp.","#f-tid"];}
+ if(i===2){if(!d.meddelande||d.meddelande.length<10)return["Beskriv kort vad det gäller (minst 10 tecken).","#f-msg"];}
  if(i===3){if(!d.namn)return["Skriv ditt namn.","#f-namn"];if(!d.telefon&&!d.epost)return["Skriv telefon eller e-post så att företaget kan nå dig.","#f-tel"];if(d.telefon&&!/^\+?\d{7,15}$/.test(tel))return["Kontrollera telefonnumret (7–15 siffror).","#f-tel"];if(d.epost&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.epost))return["Kontrollera e-postadressen.","#f-ep"];if(!d.samtycke)return["Du behöver godkänna att vi förmedlar förfrågan.","input[name=samtycke]"];}return null;
 }
 function clearError(){st.className="fs";st.textContent="";f.querySelectorAll("[aria-invalid=true]").forEach(function(el){el.removeAttribute("aria-invalid");});}
 function error(issue){st.className="fs err";st.textContent=issue[0];var el=f.querySelector(issue[1]);if(el){el.setAttribute("aria-invalid","true");el.focus({preventScroll:true});}}
 function showStep(i,focus){current=i;wh.hidden=false;steps.forEach(function(el,j){el.hidden=j!==i;});wh.querySelector(".step-label").textContent="Steg "+(i+1)+" av "+steps.length+" · "+names[i];wh.querySelectorAll(".progress span").forEach(function(el,j){el.classList.toggle("active",j<=i);});back.hidden=i===0;next.hidden=i===steps.length-1;submit.hidden=i!==steps.length-1;submit.disabled=sending;next.textContent=["Fortsätt →","Fortsätt →","Till kontaktuppgifter →",""][i];clearError();
- syncUrgency();var d=values();if(i===2)refreshContext(d);if(i===3&&summary){var picked=f.querySelector('input[name="skadedjur"]:checked');summary.textContent=[picked?picked.getAttribute("data-label"):"Sanering",d.fastighet,d.postnummer,d.tidsram].filter(Boolean).join(" · ");}
+ renderUrgency();var d=values();if(i===2)refreshContext(d);
  if(focus){var h=steps[i].querySelector(".form-heading")||steps[i].querySelector("label.l");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}if(f.getBoundingClientRect().top<80||f.getBoundingClientRect().top>window.innerHeight-180)f.scrollIntoView({block:"start"});}}
 if(steps.length===4&&next&&back&&submit){showStep(0,false);next.addEventListener("click",function(){var err=checkStep(current,values());if(err){error(err);return;}showStep(current+1,true);});back.addEventListener("click",function(){showStep(current-1,true);});if(edit)edit.addEventListener("click",function(){showStep(0,true);});}
 f.addEventListener("input",function(){if(st.textContent)clearError();});
+f.addEventListener("change",function(){renderUrgency();});
 f.addEventListener("submit",function(ev){ev.preventDefault();if(sending)return;
  if(current<3){next.click();return;}var d=values();
  for(var i=0;i<4;i++){var stepErr=checkStep(i,d);if(stepErr){showStep(i,true);error(stepErr);return;}}
@@ -248,12 +256,12 @@ f.addEventListener("submit",function(ev){ev.preventDefault();if(sending)return;
   meddelande:(d.tidsram==="Akut"?"AKUT ÄRENDE – önskar kontakt med företag med jour.\n":"")+"Roll: "+d.roll+"\nFörsäkringsärende: "+(d.forsakring||"Vet ej")+"\nFår skickas till: "+(d.tva?"upp till två företag":"ett företag")+"\n"+(d.problemplats?"Typ av problem: "+d.problemplats+"\n":"")+"\n"+d.meddelande,
   domain:location.hostname||"saneranu.se",sida:location.pathname};
  try{p.kalla=sessionStorage.getItem("snk")||kalla();}catch(x){p.kalla=kalla();}
- sending=true;var b=f.querySelector("button[type=submit]");b.disabled=true;if(back)back.disabled=true;if(edit)edit.disabled=true;b.textContent="Skickar…";st.className="fs";st.textContent="";
+ sending=true;var b=f.querySelector("button[type=submit]");b.disabled=true;if(back)back.disabled=true;if(edit)edit.disabled=true;f.querySelectorAll("input[name=tidsram]").forEach(function(el){el.disabled=true;});b.textContent="Skickar…";st.className="fs";st.textContent="";
  fetch(WEBHOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)})
  .then(function(r){if(!r.ok)throw 0;
   f.innerHTML='<span id="forfragan" style="position:relative;top:-90px"></span><div class="done" tabindex="-1"><div class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Din förfrågan är mottagen</h2><p>'+(d.tidsram==="Akut"?"Ditt ärende är markerat som akut. Vi försöker hitta ett företag med jour. Vi kan inte garantera en viss svarstid.":"Du behöver inte göra något mer just nu.")+'</p><h3>Vad händer härnäst?</h3><ol><li>Vi går igenom förfrågan.</li><li>Vi försöker hitta ett saneringsföretag som arbetar med just detta i ditt område.</li><li>Om ett företag tar emot förfrågan kontaktar det dig och lämnar offert. Hittar vi inget passande företag hör vi av oss.</li></ol><p class="note">En förfrågan är inte en bokning. Pris och tid bestämmer du direkt med företaget.</p><p><a href="/kontakt/">Frågor om din förfrågan? Kontakta oss</a></p></div>';
   f.querySelector(".done").focus();})
- .catch(function(){sending=false;b.disabled=false;if(back)back.disabled=false;if(edit)edit.disabled=false;b.textContent="Skicka förfrågan";st.className="fs err";st.textContent="Något gick fel. Försök igen om en stund.";});
+ .catch(function(){sending=false;b.disabled=false;if(back)back.disabled=false;if(edit)edit.disabled=false;f.querySelectorAll("input[name=tidsram]").forEach(function(el){el.disabled=false;});b.textContent="Skicka förfrågan";st.className="fs err";st.textContent="Något gick fel. Försök igen om en stund.";});
 });
 var m=document.querySelector(".mcta");
 if(m&&"IntersectionObserver" in window){m.querySelector("a").setAttribute("href","#forfragan");new IntersectionObserver(function(es){m.classList.toggle("on",!es[0].isIntersecting&&window.scrollY>300);}).observe(f);
@@ -264,7 +272,7 @@ if(m&&"IntersectionObserver" in window){m.querySelector("a").setAttribute("href"
 LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 4l12 11v12H4Z" fill="none" stroke="#C94C28" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m11 18 4 4 7-8" fill="none" stroke="#C94C28" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 FAV = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M4 15 16 4l12 11v12H4Z" fill="none" stroke="#C94C28" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m11 18 4 4 7-8" fill="none" stroke="#C94C28" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg>'
-JOUR = '<p class="jour"><strong>Behöver du akut saneringshjälp?</strong> Markera förfrågan som akut så försöker vi hitta ett saneringsföretag med jour i ditt område. Vid omedelbar fara, ring 112. Vid pågående skada kan du även kontakta försäkringsbolagets eller fastighetens skadejour.</p>'
+JOUR = '<p class="jour"><strong>Behöver du akut saneringshjälp?</strong> Välj ”Akut – snarast” så försöker vi hitta ett saneringsföretag med jour i ditt område. Vid omedelbar fara, ring 112. Vid pågående skada kan du även kontakta försäkringsbolagets eller fastighetens skadejour.</p>'
 
 def ikon(t):
     return f'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{t["ikon"]}"/></svg>'
@@ -277,7 +285,7 @@ def head(title, desc, path, ld=None, noindex=False):
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{path}">{rob}
 <meta name="theme-color" content="#F7F6F1"><meta property="og:type" content="website"><meta property="og:locale" content="sv_SE">
 <meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{path}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=6">{ldj}</head><body>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=7">{ldj}</head><body>
 <header class="top"><div class="w"><a class="logo" href="/" aria-label="SaneraNu – startsidan">{LOGO}<span>sanera<b>nu.</b></span></a>
 <nav class="nav" aria-label="Huvudmeny"><a href="/#tjanster">Tjänster</a><a href="/#sa-fungerar-det">Så fungerar det</a><a href="/for-foretag/">För företag</a><a class="btn s" href="{"/#forfragan" if path in ("/om/","/for-foretag/","/kontakt/","/villkor/","/integritet/","/404.html") else "#forfragan"}">Skicka förfrågan</a></nav></div></header><main id="main">'''
 
@@ -289,7 +297,7 @@ def foot():
 <p>SaneraNu förmedlar förfrågningar om sanering till saneringsföretag i Stockholms län. Vi utför inga saneringar själva, och en förfrågan är inte en bokning.</p>
 <ul><li><a href="/om/">Om förmedlingen</a></li><li><a href="/for-foretag/">För saneringsföretag</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/villkor/">Villkor</a></li><li><a href="/integritet/">Integritetspolicy</a></li></ul></div>
 <div><h3>Tjänster</h3><ul>{tj}</ul></div><div><h3>Stockholms län</h3><ul>{lok}</ul></div></div>
-<p style="margin-top:28px">© 2026 SaneraNu</p></div></footer><script src="/site.js?v=6" defer></script></body></html>'''
+<p style="margin-top:28px">© 2026 SaneraNu</p></div></footer><script src="/site.js?v=7" defer></script></body></html>'''
 
 LOKAL_NAMN = [(t["slug"], t["namn"]) for t in TJANSTER if t["slug"] in LOKALT]
 
@@ -298,8 +306,13 @@ def form(vald=None):
         f'<label><input type="radio" name="skadedjur" value="{t["slug"]}" data-label="{e(t["namn"])}"{" checked" if t["slug"]==vald else ""}><span>{ikon(t)}{e(t["chip"])}</span></label>'
         for t in TJANSTER) + '<label><input type="radio" name="skadedjur" value="ovrigt" data-label="Annan sanering"><span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="24" cy="24" r="15"/><path d="M18 24h12M24 18v12"/></svg>Annat</span></label>'
     return f'''<form class="form" id="lead" novalidate><span id="forfragan" style="position:relative;top:-90px"></span>
-<h2>Hitta rätt hjälp</h2><p class="sub">Kostnadsfri förfrågan · Akut eller planerad sanering</p><noscript><p class="tip">Aktivera JavaScript för att göra en förfrågan eller <a href="/kontakt/">kontakta oss</a>.</p></noscript><div class="wizard-head" hidden><div class="step-label" aria-live="polite"></div><div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div><div class="form-step" data-step="0">
-<label class="l" id="l-typ">Vad gäller det?</label><div class="chips" role="radiogroup" aria-labelledby="l-typ">{chips}</div><label class="urgent-choice"><input type="checkbox" id="f-urgent"><span><strong>Jag behöver akut hjälp</strong><small>Vi försöker hitta ett företag med jour. Svarstid kan variera.</small></span></label></div>
+<h2>Hitta rätt hjälp</h2><p class="sub">Kostnadsfri förfrågan · Akut eller planerad sanering</p><noscript><p class="tip">Aktivera JavaScript för att göra en förfrågan eller <a href="/kontakt/">kontakta oss</a>.</p></noscript><div class="wizard-head" hidden><div class="step-label" aria-live="polite"></div><div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div><fieldset class="timing-group"><legend>När behöver du hjälp?</legend><div class="timing-options">
+<label class="is-urgent"><input type="radio" name="tidsram" value="Akut" id="f-tid-akut" aria-describedby="timing-help"><span>Akut – snarast</span></label>
+<label><input type="radio" name="tidsram" value="Inom två veckor"><span>Inom 2 veckor</span></label>
+<label><input type="radio" name="tidsram" value="Inom en månad"><span>Inom 1 månad</span></label>
+<label><input type="radio" name="tidsram" value="Planerar längre fram"><span>Längre fram</span></label>
+</div><p class="field-help" id="timing-help">Vid akuta ärenden försöker vi hitta ett företag med jour.</p></fieldset><div class="form-step" data-step="0">
+<label class="l" id="l-typ">Vad gäller det?</label><div class="chips" role="radiogroup" aria-labelledby="l-typ">{chips}</div></div>
 <div class="form-step" data-step="1" hidden><h3 class="form-heading">Var behöver du hjälp?</h3><p class="field-help">Postnumret hjälper oss att hitta ett företag i rätt område.</p>
 <label class="l" for="f-pnr">Postnummer där arbetet ska göras</label><input type="text" id="f-pnr" name="postnummer" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="t.ex. 118 20">
 <div class="row2"><div><label class="l" for="f-fast">Typ av fastighet</label><select id="f-fast" name="fastighet"><option value="">Välj…</option><option>Lägenhet</option><option>Villa eller radhus</option><option>Fritidshus</option><option>Flerbostadshus (hela huset)</option><option>Lokal</option><option>Annat</option></select></div>
@@ -308,8 +321,7 @@ def form(vald=None):
 </div><div class="form-step" data-step="2" hidden><h3 class="form-heading">Berätta om problemet</h3>
 <label class="l" for="f-detail" id="detail-label">Typ av problem (valfritt)</label><select id="f-detail" name="problemplats"><option value="">Välj om du vet…</option></select>
 <label class="l" for="f-msg">Beskriv ärendet</label><p class="field-help" id="detail-hint">Beskriv problemet och ungefärlig omfattning. Skriv inga hälsouppgifter.</p><textarea id="f-msg" name="meddelande" maxlength="2000" aria-describedby="detail-hint" placeholder="Beskriv ärendet med egna ord…"></textarea>
-<div class="row2"><div><label class="l" for="f-tid">När behövs hjälpen?</label><select id="f-tid" name="tidsram"><option value="">Välj…</option><option value="Akut">Akut – så snart som möjligt</option><option>Inom två veckor</option><option>Inom en månad</option><option>Planerar längre fram</option></select></div>
-<div><label class="l" for="f-fors">Försäkringsärende? <span class="optional">(valfritt)</span></label><select id="f-fors" name="forsakring"><option>Vet ej</option><option>Nej</option><option>Ja</option></select></div></div>
+<label class="l" for="f-fors">Försäkringsärende? <span class="optional">(valfritt)</span></label><select id="f-fors" name="forsakring"><option>Vet ej</option><option>Nej</option><option>Ja</option></select>
 </div><div class="form-step" data-step="3" hidden><h3 class="form-heading">Hur når vi dig?</h3><p class="field-help">Ange minst ett sätt för företaget att kontakta dig.</p><p class="tip" id="urgent-contact" hidden>För ett akut ärende rekommenderar vi telefonnummer så att företaget kan nå dig så snabbt som möjligt.</p><div class="selection-summary"><strong>Ditt ärende</strong><span id="summary-data"></span><br><button class="summary-edit" type="button">Ändra uppgifter</button></div><label class="l" for="f-namn">Namn</label><input type="text" id="f-namn" name="namn" autocomplete="name" maxlength="120">
 <div class="row2"><div><label class="l" for="f-tel">Telefon</label><input type="tel" id="f-tel" name="telefon" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="070 123 45 67"></div><div><label class="l" for="f-ep">E-post</label><input type="email" id="f-ep" name="epost" autocomplete="email" inputmode="email" maxlength="254" placeholder="namn@exempel.se"></div></div>
 <div class="hp" aria-hidden="true"><label for="f-web">Webbplats</label><input type="text" id="f-web" name="webbplats" tabindex="-1" autocomplete="off"></div>
