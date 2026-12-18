@@ -266,6 +266,17 @@ footer{background:#263746;color:#dce4e9;border-color:#425563}footer .logo{color:
 .form .timing-options .is-urgent:has(input:checked){border-color:var(--acc);background:#ffeee6;box-shadow:inset 0 0 0 1px var(--acc)}
 .form .selection-summary{background:#edf1f3;border-color:#d7e1e6}.form .done .ck{background:#e8eef1}
 
+
+/* Stage 5: focused, photo-led service and regional landing pages. */
+.service-hero{background:#f0ede7;padding:34px 0 30px;border-bottom:1px solid #e4dfd6}.service-hero .w{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-areas:"copy form" "photo form";grid-template-rows:auto 1fr;gap:18px 48px;align-items:start}.service-copy{grid-area:copy;min-width:0}.service-hero .crumb{margin:0 0 18px;font-size:.81rem}.service-hero .crumb a{text-underline-offset:3px}.service-hero .kicker{color:#536370;text-transform:none;font-size:.88rem;letter-spacing:0;margin:0 0 10px}.service-hero .kicker i{background:var(--acc)}.service-hero h1{font-size:clamp(2.5rem,4.2vw,3.8rem);line-height:1.04;letter-spacing:-.05em;max-width:16ch;margin:0}.service-hero h1 em{font-style:normal;color:#466078}.service-hero p.lead{font-size:1.04rem;line-height:1.6;margin:16px 0;max-width:39em}.service-hero .hero-actions{margin-top:19px}.service-hero .hero-actions .quiet-link{font-size:.92rem}.service-hero .hero-form-wrap{grid-area:form;min-width:0}.service-hero .form{padding:27px 28px;border:1px solid #e0ddd7;border-radius:15px;box-shadow:0 15px 40px #27394914}.service-hero .form h2{font-size:1.8rem;letter-spacing:-.045em}.service-hero .form .sub{margin-bottom:13px;font-size:.85rem}.service-hero .form .progress{margin-bottom:13px}.service-hero .form .timing-group{margin-bottom:12px}.service-hero .form .chips{gap:8px}.service-hero .form .chips span{min-height:55px;padding:8px 10px;background:white;border-radius:7px}.service-hero .form .chips span svg{width:26px;height:26px}.service-hero .form .chips input:checked+span{background:#fcece5}.service-hero .form .chips label:last-child{grid-column:span 2}.service-hero .form .note{font-size:.76rem}.service-hero .jour{font-size:.81rem;margin:14px 0 0;border-color:#bc8c71;color:#55616a;line-height:1.45;max-width:none}.service-hero .jour strong{color:var(--ink)}.service-photo{grid-area:photo;position:relative;overflow:hidden;border-radius:13px;margin:0;align-self:stretch;min-height:224px;height:100%;max-height:380px;background:#dcd8ce}.service-photo img{width:100%;height:100%;min-height:224px;max-height:380px;object-fit:cover;display:block}.service-photo figcaption{position:absolute;bottom:0;left:0;right:0;margin:0;padding:24px 12px 9px;background:linear-gradient(transparent,#24303eb8);color:#fff;font-size:.73rem}
+.service-nav{border-bottom:1px solid var(--line);background:#fff}.service-nav .w{display:flex;gap:25px;align-items:center;padding-block:15px;flex-wrap:wrap}.service-nav a{color:var(--ink);font-weight:680;font-size:.9rem;text-decoration:none}.service-nav a:hover{text-decoration:underline;color:var(--acc2)}.service-nav .nav-cta{margin-left:auto;color:var(--acc2)}
+.service-content{background:#fff}.service-content .w{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.8fr);gap:65px;align-items:start}.service-content h2,.service-price h2,.service-faq h2,.region-services h2{font-size:clamp(1.95rem,3.4vw,2.7rem);line-height:1.1;letter-spacing:-.045em}.service-article .article-block{padding:0 0 26px;margin:0 0 24px;border-bottom:1px solid var(--line)}.service-article .article-block:last-child{padding-bottom:0;margin:0;border-bottom:0}.service-article h2{margin-bottom:14px}.service-article p,.service-article li{color:var(--muted);max-width:69ch}.service-article ul{padding-left:1.3em}.service-article li{margin:8px 0}.service-article a{text-underline-offset:3px}.service-article .safety-panel{padding:22px;border-radius:10px;border:1px solid #ecd3c5;background:#fbefe7;margin-bottom:25px}.service-article .safety-panel h2{font-size:1.4rem;margin-bottom:8px;color:#8f361e}.service-article .safety-panel p{margin:0;color:#594b45}.service-side{position:sticky;top:106px;display:grid;gap:17px}.service-side .side-card{border:1px solid #dae1e4;background:#f1f5f6;border-radius:12px;padding:23px}.service-side .side-card h3{font-size:1.35rem;letter-spacing:-.03em}.service-side p{font-size:.92rem;color:var(--muted);margin:8px 0 16px}.service-side .btn{width:100%;justify-content:center}.service-side ul{list-style:none;padding:0;display:grid;gap:13px;margin:15px 0 22px}.service-side ul li{display:flex;align-items:flex-start;gap:9px;font-size:.92rem;color:var(--ink)}.service-side ul svg{width:20px;height:20px;flex:none;color:var(--ok);margin-top:2px}.service-side .area-card{padding:19px;border:1px solid var(--line);border-radius:11px;background:#fff}.service-side .area-card p{margin:5px 0 10px}.service-side .area-card a{font-size:.9rem;font-weight:700;color:var(--acc2);text-decoration:none}
+.service-price{background:#edf1f3;border-block:1px solid #dfe5e7}.service-price .price-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}.service-price .price-layout p{color:var(--muted);max-width:42em}.price-factors{display:grid;gap:11px;margin:22px 0 0}.price-factors .factor{display:grid;grid-template-columns:minmax(105px,.75fr) minmax(0,1.25fr);gap:15px;border-top:1px solid #d6dfe4;padding-top:12px}.factor strong{font-size:.98rem}.factor span{font-size:.92rem;color:var(--muted)}.quote-card{background:white;border:1px solid #d7dfe3;border-radius:13px;padding:27px}.quote-card h3{font-size:1.4rem;letter-spacing:-.03em;margin:0 0 12px}.quote-card ul{margin:0 0 17px;padding-left:1.25em;color:var(--muted)}.quote-card li{margin:8px 0}.quote-card p{font-size:.88rem;margin:8px 0 16px}.quote-card .btn{display:flex;justify-content:center;width:100%}.source-links{font-size:.83rem;color:var(--muted);margin-top:21px}.source-links a{color:#38576d;text-underline-offset:2px}
+.service-faq{background:#fff}.service-faq .w{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:55px}.service-faq h2{margin-bottom:12px}.service-faq .faq-intro p{color:var(--muted)}.service-faq details{border:0;border-radius:0;background:transparent;border-bottom:1px solid var(--line);margin:0;padding:17px 0}.service-faq details:first-child{border-top:1px solid var(--line)}.service-faq summary{display:flex;justify-content:space-between;align-items:center;gap:13px;list-style:none}.service-faq summary::-webkit-details-marker{display:none}.service-faq summary:after{content:"+";font-size:1.4rem;line-height:1;color:var(--acc2)}.service-faq details[open] summary:after{content:"−"}.service-faq details p{font-size:.95rem;margin:9px 18px 0 0}.service-related{background:#f6f4f0}.service-related .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.service-related .photo-card .photo{height:170px}.service-related .photo-card h3{font-size:1.21rem}.region-services{background:#f6f4f0}.region-services .grid{grid-template-columns:repeat(4,minmax(0,1fr))}.region-services .photo-card .photo{height:160px}.region-area .area-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}.region-area .areas{padding:23px;border:1px solid var(--line);background:#fff;border-radius:12px}.region-area h3{margin:0 0 11px}.region-area p{color:var(--muted)}
+@media(max-width:1020px){.service-hero .w{gap:18px 30px}.service-hero .form{padding:22px}.service-content .w{gap:32px}.service-price .price-layout{gap:25px}.region-services .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.service-hero .w{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "form" "photo";grid-template-rows:auto auto auto;gap:20px}.service-hero .hero-form-wrap{max-width:none}.service-photo{height:235px;max-height:235px;min-height:0}.service-photo img{height:100%;min-height:0;max-height:none}.service-content .w,.service-price .price-layout,.service-faq .w,.region-area .area-grid{grid-template-columns:minmax(0,1fr);gap:25px}.service-side{position:static;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.service-nav .w{gap:14px}.service-nav .nav-cta{margin-left:0}.service-related .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.service-hero{padding:23px 0}.service-hero h1{font-size:clamp(2.2rem,8.5vw,3rem);max-width:none}.service-hero p.lead{font-size:.95rem;margin:12px 0}.service-hero .crumb{font-size:.75rem;margin-bottom:12px}.service-hero .form{padding:19px 16px}.service-hero .form h2{font-size:1.55rem}.service-hero .form .chips span{min-height:53px;font-size:.85rem;padding:7px 8px}.service-hero .form .chips span svg{width:23px;height:23px}.service-photo{height:190px;max-height:190px}.service-nav .w{gap:10px 18px;padding-block:12px}.service-nav a{font-size:.83rem}.service-side{grid-template-columns:1fr}.service-side .side-card,.quote-card{padding:20px}.service-article .article-block{padding-bottom:19px;margin-bottom:19px}.service-price .price-factors .factor{grid-template-columns:minmax(0,1fr);gap:3px}.service-faq details p{margin-right:0}.service-related .grid,.region-services .grid{grid-template-columns:1fr;gap:12px}.service-related .photo-card,.region-services .photo-card{display:grid;grid-template-columns:37% 63%}.service-related .photo-card .photo,.region-services .photo-card .photo{height:100%;min-height:140px}.service-related .photo-card .card-body,.region-services .photo-card .card-body{padding:13px}.service-related .photo-card h3,.region-services .photo-card h3{font-size:1.05rem}.service-related .photo-card p,.region-services .photo-card p{font-size:.82rem}}
+
 """
 
 JS = r"""
@@ -349,14 +360,16 @@ def ikon(t):
     return f'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{t["ikon"]}"/></svg>'
 
 def head(title, desc, path, ld=None, noindex=False):
+    image_slug = path.strip("/").split("/")[0]
+    og_image = SITE + "/" + (image_slug if image_slug in {t["slug"] for t in TJANSTER} else "sanering") + ".webp"
     ldj = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     rob = '<meta name="robots" content="noindex">' if noindex else ''
     return f'''<!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{path}">{rob}
 <meta name="theme-color" content="#F7F6F1"><meta property="og:type" content="website"><meta property="og:locale" content="sv_SE">
-<meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{path}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=11">{ldj}</head><body>
+<meta property="og:image" content="{og_image}"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{path}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=12">{ldj}</head><body>
 <header class="top"><div class="w"><a class="logo" href="/" aria-label="SaneraNu – startsidan">{LOGO}<span>sanera<b>nu.</b></span></a>
 <nav class="nav" aria-label="Huvudmeny"><a href="/#tjanster">Tjänster</a><a href="/#sa-fungerar-det">Så fungerar det</a><a href="/#kunskap">Pris &amp; kunskap</a><a href="/for-foretag/">För företag</a><a class="acute-nav" data-acute href="/?akut=1#forfragan">Akut hjälp</a><a class="btn s" href="{"/#forfragan" if path in ("/om/","/for-foretag/","/kontakt/","/villkor/","/integritet/","/404.html") else "#forfragan"}">Skicka förfrågan</a></nav></div></header><main id="main">'''
 
@@ -370,6 +383,13 @@ def foot():
 <div><h3>Tjänster</h3><ul>{tj}</ul></div><div><h3>Stockholms län</h3><ul>{lok}</ul></div></div>
 <p style="margin-top:28px">© 2026 SaneraNu</p></div></footer><script src="/site.js?v=8" defer></script></body></html>'''
 
+# Local content is written for concrete request situations, without claiming verified local demand.
+LOKALT = {
+ "mogelsanering": "<p>Vill du ha hjälp med mögel i ett Stockholmshem eller en större fastighet? Beskriv om du ser missfärgningar, märker en avvikande lukt eller redan har en utredning. Företaget kan då avgöra om det behöver börja med ett undersökningsbesök.</p>",
+ "asbestsanering": "<p>Om en renovering eller rivning i Stockholms län måste planeras om på grund av misstänkt asbest är det viktigt att rätt företag får bedöma materialet. Ange vad som ska göras, när byggarbetet är tänkt att börja och om en analys redan finns. Bearbeta inte misstänkt asbest själv.</p>",
+ "luktsanering": "<p>Behöver du få en kvarvarande lukt utredd inför en inflyttning, utflyttning eller överlåtelse av en bostad i Stockholms län? Beskriv om du vet något om luktkällan, vilka rum som påverkas och om vanlig rengöring redan provats.</p>",
+ "fuktutredning": "<p>Vill du boka en fuktutredning i Stockholms län? Utgångspunkten är fastighetens problem – till exempel misstänkt läckage i en lägenhet, fukt i en villakällare eller en återkommande lukt i flera delar av ett flerbostadshus.</p><p>För en bostadsrättsförening eller fastighetsförvaltare är det relevant att beskriva vilka lägenheter eller gemensamma utrymmen som omfattas samt vem som kan ge utredaren tillträde.</p>"
+}
 LOKAL_NAMN = [(t["slug"], t["namn"]) for t in TJANSTER if t["slug"] in LOKALT]
 
 def form(vald=None):
@@ -466,35 +486,148 @@ def start():
 <section class="final-cta"><div class="w"><div><h2>Ta första steget mot en lösning.</h2><p>Beskriv ditt ärende kostnadsfritt. Du bestämmer själv om du vill gå vidare när du får kontakt med ett företag.</p></div><a class="btn" href="#forfragan">Beskriv ditt ärende →</a></div></section>''' + foot()
 
 
+# Service-specific material: practical questions and quote scope, not invented prices.
+AV_ASBEST = "https://www.av.se/halsa-och-sakerhet/kemiska-risker/tillstand/asbest/tillstand-for-rivning-av-asbest/"
+AV_ANMALAN = "https://www.av.se/halsa-och-sakerhet/kemiska-risker/tillstand/asbest/anmalan-om-rivning-och-sanering-av-asbest/"
+FHM = "https://www.folkhalsomyndigheten.se/regler-och-tillsyn/tillsynsvagledning-och-stod/halsoskydd-vagledning-och-tillsyn/tillsynsvagledning-om-fukt-och-mikroorganismer/"
+KOV = "https://www.konsumentverket.se/varor-och-tjanster/anlita-hantverkare"
+BOLT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg>'
+SERVICE_DETAILS = {
+ "mogelsanering": {
+  "h1": "Mögelsanering", "sub": "Utred och åtgärda mögel.", "lead": "Upptäckt mögel, fuktfläckar eller unken lukt i bostaden? Beskriv problemet så försöker vi hitta ett saneringsföretag i Stockholms län som kan bedöma och åtgärda skadan.",
+  "photo": "Illustrationsbild: inspektion av träkonstruktion på en vind.",
+  "prep": ["Var i byggnaden du märker problemet", "Hur stor yta som verkar påverkad", "Om du känner till en tidigare fuktskada"],
+  "factors": [("Omfattning", "Den angripna ytan och vilka utrymmen som berörs."),("Material och åtkomst", "Om material måste tas bort och hur lätt skadan kan nås."),("Fuktkällan", "Om utredning, uttorkning eller andra åtgärder ingår.")],
+  "quote": ["Vilka ytor, material och utrymmen ingår?", "Ingår fuktutredning, behandling och uppföljning?", "Vad kostar eventuell rivning och bortforsling?"],
+  "local": "För dig som har upptäckt mögel i en lägenhet, på en villavind eller i en annan fastighet i Stockholms län. Beskriv utrymme, ungefärlig omfattning och om du vet något om fuktkällan.",
+  "local_detail": "I en villa kan uppdraget exempelvis gälla vind eller krypgrund. I en bostadsrätt kan styrelsen behöva samordna bedömning, tillträde och ansvar. Redan i förfrågan kan du ange om det gäller en enskild bostad eller hela fastigheten.",
+  "next": "Behöver orsaken först undersökas? Läs om <a href='/fuktutredning/'>fuktutredning</a>.", "sources": [("Folkhälsomyndigheten – fukt och mikroorganismer", FHM)]},
+ "asbestsanering": {
+  "h1": "Asbestsanering", "sub": "Inför renovering eller rivning.", "lead": "Misstänker du asbest i golv, rörisolering, eternit eller annat äldre byggmaterial? Beskriv ärendet så försöker vi hitta ett företag med rätt kompetens och nödvändiga tillstånd i Stockholms län.",
+  "photo": "Illustrationsbild: saneringsarbete med skyddsutrustning.",
+  "prep": ["Vilket byggmaterial det gäller", "Ungefärlig mängd eller yta", "Om provtagning redan är gjord"],
+  "factors": [("Material och mängd", "Vilket material som ska hanteras och uppskattad omfattning."),("Skydd och åtkomst", "Arbetsplatsens förutsättningar och behovet av avskärmning."),("Prov och avfall", "Vad som ingår i provtagning, hantering och borttransport.")],
+  "quote": ["Har företaget giltigt tillstånd för just uppdraget?", "Ingår provtagning och hantering av farligt avfall?", "Hur dokumenteras arbetet och när kan det utföras?"],
+  "local": "Inför renovering av ett badrum, golvbyte, takarbete eller rivning i Stockholms län kan misstänkt asbest behöva undersökas. Vi hjälper dig att hitta rätt kontakt.",
+  "local_detail": "Om arbetet sker i ett flerbostadshus kan information om tillträde, gemensamma utrymmen och planerad byggstart vara särskilt viktig för företaget. Ange om materialet är provtaget och om arbetet redan har avbrutits.",
+  "next": "Läs om <a href='/asbestsanering/#arbete'>vilka material som kan innehålla asbest och vad företaget gör</a>.", "sources": [("Arbetsmiljöverket – tillstånd för rivning och sanering", AV_ASBEST),("Arbetsmiljöverket – anmälan av arbetet", AV_ANMALAN)]},
+ "luktsanering": {
+  "h1": "Luktsanering", "sub": "När lukten inte försvinner.", "lead": "Röklukt, nikotin, djurlukt eller annan kvarvarande lukt? Berätta om bostaden och problemet så försöker vi hitta ett saneringsföretag som kan bedöma källan och föreslå rätt åtgärd.",
+  "photo": "Illustrationsbild: utrustning för luktbehandling i en bostad.",
+  "prep": ["Vilken typ av lukt du märker", "Var den känns starkast och när den började", "Om bostaden är möblerad eller tom"],
+  "factors": [("Källa och varaktighet", "Luktens ursprung och hur länge problemet har funnits."),("Yta och material", "Vilka rum och material som är berörda."),("Metod och återställning", "Vilka behandlingar, rengöring eller materialbyten som ingår.")],
+  "quote": ["Hur ska källan till lukten undersökas?", "Vilka ytor behandlas, rengörs eller behöver bytas?", "Ingår uppföljning och vilka säkerhetsvillkor gäller?"],
+  "local": "För dig som behöver hjälp med röklukt, nikotin, djurlukt eller annan besvärande lukt i en bostad eller lokal i Stockholms län, exempelvis inför en överlåtelse eller uthyrning.",
+  "local_detail": "Ange om lägenheten eller lokalen är tom eller används, vilka rum som berörs och vilken tidplan du har. Det hjälper företaget att avgöra om ett besök och en bedömning behöver göras innan offert.",
+  "next": "Kommer lukten från ett okänt fuktproblem? Läs även om <a href='/fuktutredning/'>fuktutredning</a>.", "sources": []},
+ "fuktutredning": {
+  "h1": "Fuktutredning", "sub": "Hitta orsaken till fukten.", "lead": "Fuktfläckar, mögellukt eller misstänkt läckage? Vi försöker hitta ett företag som kan undersöka problemet, bedöma orsaken och ge underlag för nästa åtgärd.",
+  "photo": "Illustrationsbild: fuktmätning vid en vägg.",
+  "prep": ["Vilket rum eller byggnadsdel som berörs", "När fukten eller lukten först dök upp", "Eventuella tidigare läckage eller reparationer"],
+  "factors": [("Utredningens omfattning", "Antal rum och konstruktioner som behöver undersökas."),("Mätning och prov", "Typ av mätning, eventuell uppföljning och analys."),("Rapport", "Vilket underlag, dokumentation och åtgärdsförslag som ingår.")],
+  "quote": ["Vilka rum och konstruktioner ska undersökas?", "Ingår provtagning och eventuella återbesök?", "Ingår skriftlig rapport med slutsatser och rekommendationer?"],
+  "local": "Misstänker du fukt bakom en vägg, i ett våtrum, i källaren eller på vinden? Skicka en förfrågan för att få kontakt med en fuktutredare i Stockholms län.",
+  "local_detail": "För en förening eller fastighetsägare kan det vara värdefullt att ange om tidigare protokoll eller skadeutredningar finns. För ett enskilt hus räcker det att beskriva var problemet märks och vad som hänt när du skickar förfrågan.",
+  "next": "Har utredningen redan visat problem med mögel? Läs om <a href='/mogelsanering/'>mögelsanering</a>.", "sources": [("Folkhälsomyndigheten – fukt och mikroorganismer", FHM)]},
+}
+
+def service_hero(t=None, local=False):
+    if t:
+        d = SERVICE_DETAILS[t["slug"]]
+        label = "Stockholms län" if local else "Akuta och planerade ärenden i Stockholms län"
+        h1 = f'{e(t["namn"])} <em>i Stockholm.</em>' if local else f'{e(d["h1"])}<br><em>{e(d["sub"])}</em>'
+        lead = d["local"] if local else d["lead"]
+        path = f'/{t["slug"]}/'; bc = f'<a href="/">Start</a> / <a href="{path}">{e(t["namn"])}</a> / Stockholm' if local else f'<a href="/">Start</a> / {e(t["namn"])}'
+        img, caption, w, h = t["slug"] + ".webp", d["photo"], 600, 400
+        price_href = path + "#pris" if local else "#pris"
+        choice = t["slug"]
+    else:
+        label = "Sanering i Stockholms län"; h1 = 'Sanering <em>i Stockholm.</em>'; lead = "Mögel, asbest, fukt eller luktproblem i bostad eller lokal? Beskriv ärendet så försöker vi hitta ett saneringsföretag i ditt område, akut eller planerat.";bc='<a href="/">Start</a> / Stockholm';img,caption,w,h="sanering.webp","Illustrationsbild: fuktkontroll i en bostad.",1050,700;price_href="#tjanster";choice=None
+    link_txt = "Vad påverkar priset?" if t else "Se tjänsterna"
+    return f'''<section class="hero service-hero"><div class="w"><div class="service-copy"><div class="crumb">{bc}</div><span class="kicker"><i></i>{e(label)}</span><h1>{h1}</h1><p class="lead">{e(lead)}</p><div class="hero-actions"><a class="acute-action" data-acute href="/?akut=1#forfragan">{BOLT} Akut hjälp</a><a class="quiet-link" href="{price_href}">{link_txt} →</a></div></div><div class="hero-form-wrap">{form(choice)}{JOUR}</div><figure class="service-photo"><img src="/{img}" alt="{e(caption)}" width="{w}" height="{h}" fetchpriority="high"><figcaption>{e(caption)}</figcaption></figure></div></section>'''
+
+def service_proof():
+    pairs=[("Kostnadsfri förfrågan","Inga förpliktelser."),("Akut eller planerat","Ange när du behöver hjälp."),("Du väljer själv","Offert och tid avtalas med utföraren.")]
+    return '<div class="hero-note"><div class="w">'+''.join(f'<div class="proof">{CHECK}<div><strong>{e(h)}</strong><small>{e(d)}</small></div></div>' for h,d in pairs)+'</div></div>'
+
+def service_nav(items):
+    return '<nav class="service-nav" aria-label="På den här sidan"><div class="w">'+''.join(f'<a href="{e(href)}">{e(label)}</a>' for href,label in items)+'<a class="nav-cta" href="#forfragan">Skicka förfrågan →</a></div></nav>'
+
+def service_sidebar(t, local=False):
+    d=SERVICE_DETAILS[t["slug"]]
+    items=''.join(f'<li>{CHECK}<span>{e(item)}</span></li>' for item in d["prep"])
+    area_link = f'<a href="/{t["slug"]}/stockholm/">{e(t["namn"])} i Stockholm →</a>' if not local else '<a href="/sanering/stockholm/">Alla tjänster i Stockholms län →</a>'
+    return f'''<aside class="service-side" aria-label="Inför din förfrågan"><div class="side-card"><h3>Ha gärna detta redo</h3><p>Du behöver inte ha alla svar. Det här hjälper företaget att bedöma ärendet.</p><ul>{items}</ul><a href="#forfragan" class="btn">Beskriv ditt ärende →</a></div><div class="area-card"><h3>Stockholms län</h3><p>Vi utgår från fastighetens postnummer och försöker hitta ett företag i området.</p>{area_link}</div></aside>'''
+
+def source_links(d):
+    return '<p class="source-links">Läs mer: '+ ' · '.join(f'<a href="{e(url)}" target="_blank" rel="noopener">{e(label)}</a>' for label,url in d["sources"])+'</p>' if d["sources"] else ''
+
+def service_price(t):
+    d=SERVICE_DETAILS[t["slug"]]; factors=''.join(f'<div class="factor"><strong>{e(a)}</strong><span>{e(b)}</span></div>' for a,b in d["factors"]); quote=''.join(f'<li>{e(i)}</li>' for i in d["quote"])
+    return f'''<section class="b service-price" id="pris"><div class="w price-layout"><div><h2>Vad kostar {e(t["namn"].lower())}?</h2><p>Det beror på uppdragets omfattning och förutsättningar. SaneraNu tar inte betalt för förfrågan; företaget bedömer arbetet och lämnar pris.</p><div class="price-factors">{factors}</div></div><div class="quote-card"><h3>Be om en tydlig offert</h3><ul>{quote}</ul><p>Fråga även om moms, eventuella tillägg och när arbetet kan utföras. <a href="{KOV}" target="_blank" rel="noopener">Konsumentverkets råd inför att anlita hantverkare</a>.</p><a class="btn" href="#forfragan">Få kontakt med ett företag →</a></div></div></section>'''
+
+def service_faq_data(t):
+    faq=list(t["faq"])
+    if t["slug"] == "mogelsanering":
+        faq[1] = ("Räcker det att tvätta bort mögel?", "Det beror på hur djupt angreppet sitter och vad som orsakat fukten. För återkommande eller större problem är det klokt att få materialet och grundorsaken bedömda.")
+        faq[2] = ("Betalar försäkringen?", "Det beror på skadans orsak och dina försäkringsvillkor. Kontakta försäkringsbolaget och fråga vilken dokumentation som krävs innan du beställer åtgärder.")
+    if t["slug"] == "asbestsanering":
+        faq[0] = ("Får jag ta bort asbest själv?", "Vi rekommenderar att du inte bearbetar misstänkt asbest själv. Företag som river eller sanerar asbest ska ha tillstånd från Arbetsmiljöverket. Be företaget visa att de har rätt tillstånd för uppdraget.")
+    if t["slug"] == "luktsanering":
+        faq[0] = ("Är ozonbehandling alltid rätt metod?", "Nej, valet av behandling beror på luktkällan, materialet och bostadens förutsättningar. Låt företaget bedöma lämplig metod och ge skriftliga säkerhetsinstruktioner.")
+    faq.extend([("Kan jag markera ärendet som akut?", "Ja. Välj Akut – snarast så försöker vi hitta ett företag med jour. Tillgänglighet och svarstid kan inte garanteras."),("Kostar det att skicka en förfrågan?", "Nej, SaneraNu tar inte betalt av dig för förfrågan. Ett eventuellt uppdrag avtalar du direkt med företaget.")])
+    return faq
+
+def faq_section(t, faq):
+    items=''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in faq)
+    return f'''<section class="b service-faq" id="fragor"><div class="w"><div class="faq-intro"><h2>Frågor om {e(t["namn"].lower())}</h2><p>Undrar du hur förmedlingen fungerar? <a href="/#fragor">Läs vanliga frågor om SaneraNu</a>.</p>{source_links(SERVICE_DETAILS[t["slug"]])}</div><div>{items}</div></div></section>'''
+
+def service_process():
+    return STEPS.replace('class="b"','class="b home-process"',1)
+
+def service_related(t, local=False):
+    related=''.join(kort(other, "stockholm/" if local else "", photo=True) for other in TJANSTER if other["slug"]!=t["slug"])
+    return f'''<section class="b service-related"><div class="w"><div class="section-head"><h2>Andra tjänster</h2><p>Se även närliggande tjänster och vad som kan höra ihop med ditt ärende.</p></div><div class="grid">{related}</div></div></section>'''
+
+def service_end():
+    return '''<section class="final-cta"><div class="w"><div><h2>Beskriv problemet för oss.</h2><p>Kostnadsfri förfrågan, akut eller planerad. Du bestämmer själv om du vill gå vidare.</p></div><a class="btn" href="#forfragan">Till förfrågan →</a></div></section>'''
+
+def service_structured(t, path, local=False):
+    return {"@context":"https://schema.org","@type":"Service","name":f'Förmedling av {t["namn"].lower()}' + (" i Stockholm" if local else ""),"url":SITE+path,"serviceType":"Förmedling av saneringsförfrågningar","provider":{"@type":"Organization","name":BRAND,"url":SITE},"areaServed":{"@type":"AdministrativeArea","name":"Stockholms län"}}
+
 def tjanst(t):
-    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}
-    sek = "".join(f'<h2 id="pris">{e(h)}</h2>{b}' if h == "Vad påverkar priset?" else f"<h2>{e(h)}</h2>{b}" for h, b in t["sektioner"])
-    faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in t["faq"])
-    lok = f'<p>Gäller det Stockholms län? Läs mer om <a href="/{t["slug"]}/stockholm/">{e(t["namn"].lower())} i Stockholm</a>.</p>' if t["slug"] in LOKALT else '<p>Vi tar emot förfrågningar från hela <a href="/sanering/stockholm/">Stockholms län</a>.</p>'
-    andra = "".join(kort(x) for x in TJANSTER if x["slug"] != t["slug"])
-    return head(t["titel"] + " | SaneraNu", t["desc"], f'/{t["slug"]}/', [faq_ld, crumbs((t["namn"], f'/{t["slug"]}/'))]) + f'''
-<section class="hero"><div class="w"><div><div class="crumb"><a href="/">SaneraNu</a> / {e(t["namn"])}</div><span class="kicker"><i></i>{e(t["kort"])}</span>
-<h1>{e(t["h1"])}</h1><p class="lead">{e(t["ingress"])}</p>{JOUR}</div>{form(t["slug"])}</div></section>
-<section class="b"><div class="w prose">{sek}{lok}
-<h2>Vanliga frågor</h2>{faq}</div></section>
-{STEPS}
-<section class="b alt"><div class="w"><h2>Andra tjänster</h2><div class="grid">{andra}</div></div></section>''' + foot()
+    d=SERVICE_DETAILS[t["slug"]];slug=t["slug"];path=f'/{slug}/';faq=service_faq_data(t)
+    ld=[crumbs((t["namn"],path)),service_structured(t,path),{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]}]
+    blocks=[]
+    for i,(h,b) in enumerate(t["sektioner"]):
+        if h=="Vad påverkar priset?":continue
+        if slug=="asbestsanering" and i==0:
+            b=f'<p>Undvik att borra, slipa, riva eller på annat sätt bearbeta misstänkt asbest. Företag som river eller sanerar asbest måste ha nödvändigt tillstånd och anmäla arbetet till Arbetsmiljöverket. <a href="{AV_ASBEST}" target="_blank" rel="noopener">Läs aktuella krav hos Arbetsmiljöverket</a>.</p>'
+            blocks.append(f'<div class="safety-panel" id="arbete"><h2>{e(h)}</h2>{b}</div>');continue
+        if slug=="luktsanering" and "normalt gör" in h:
+            b="<p>Företaget undersöker luktkällan och bedömer vilka ytor och material som behöver rengöras, behandlas eller bytas. Metoden väljs efter bedömningen. Fråga om säkerhetskraven och hur resultatet följs upp.</p>"
+        b=b.replace("ett kastrullbrand","en kastrullbrand")
+        ident=' id="arbete"' if i==0 else ''
+        blocks.append(f'<div class="article-block"{ident}><h2>{e(h)}</h2>{b}</div>')
+    blocks.append(f'<div class="article-block"><h2>Hitta rätt nästa steg</h2><p>{d["next"]} <a href="/{slug}/stockholm/">Se hur vi förmedlar {e(t["namn"].lower())} i Stockholm.</a></p>{source_links(d)}</div>')
+    nav=service_nav([("#arbete","Vad ingår?"),("#pris","Pris och offert"),("#sa-fungerar-det","Så fungerar det"),("#fragor","Vanliga frågor")])
+    title=f'{t["namn"]} – kostnad, hjälp och förfrågan | SaneraNu'
+    return head(title,t["desc"],path,ld)+service_hero(t)+service_proof()+nav+f'<section class="b service-content"><div class="w"><article class="service-article">{"".join(blocks)}</article>{service_sidebar(t)}</div></section>'+service_price(t)+service_process()+faq_section(t,faq)+service_related(t)+service_end()+foot()
 
 def lokal(t):
-    return head(f'{t["namn"]} i Stockholm – skicka en förfrågan | SaneraNu', f'{t["namn"]} i Stockholms län? Beskriv ärendet så försöker vi matcha det med ett saneringsföretag i ditt område. Gratis och utan förpliktelser.', f'/{t["slug"]}/stockholm/', [crumbs((t["namn"], f'/{t["slug"]}/'), ("Stockholm", f'/{t["slug"]}/stockholm/'))]) + f'''
-<section class="hero"><div class="w"><div><div class="crumb"><a href="/">SaneraNu</a> / <a href="/{t["slug"]}/">{e(t["namn"])}</a> / Stockholm</div><span class="kicker"><i></i>Stockholms län</span>
-<h1>{e(t["namn"])} i Stockholm</h1><p class="lead">Beskriv ärendet så försöker vi matcha det med ett saneringsföretag som arbetar med {e(t["namn"].lower())} i ditt område.</p>{JOUR}</div>{form(t["slug"])}</div></section>
-<section class="b"><div class="w prose"><h2>{e(t["namn"])} i Stockholms län</h2>{LOKALT[t["slug"]]}
-<h2>Område</h2><p>Vi tar emot förfrågningar från {e(OMR)}.</p>
-<h2>Läs mer</h2><p>Vad som brukar ingå, vad du bör tänka på innan och vad som påverkar priset: <a href="/{t["slug"]}/">{e(t["namn"])}</a>.</p></div></section>{STEPS}''' + foot()
+    slug=t["slug"];d=SERVICE_DETAILS[slug];name=t["namn"];path=f'/{slug}/stockholm/'
+    ld=[crumbs((name,f'/{slug}/'),("Stockholm",path)),service_structured(t,path,True)]
+    title=f'{name} i Stockholm – akut eller planerad hjälp | SaneraNu'; desc=f'Behöver du {name.lower()} i Stockholms län? Kostnadsfri förfrågan, akut eller planerad. Ange postnummer så försöker vi hitta ett företag i ditt område.'
+    nav=service_nav([("#lokalt","Hjälp i Stockholm"),("#omrade","Område"),(f'/{slug}/#pris',"Pris och offert"),("#sa-fungerar-det","Så fungerar det")])
+    content=f'''<section class="b service-content" id="lokalt"><div class="w"><article class="service-article"><div class="article-block"><h2>{e(name)} i Stockholms län</h2>{LOKALT[slug]}<p>{e(d["local_detail"])}</p></div><div class="article-block" id="omrade"><h2>Vilka områden tar vi emot förfrågningar från?</h2><p>{e(OMR)}. Ange postnumret för fastigheten i formuläret. Vi kan inte garantera att ett företag kan ta varje uppdrag; om vi inte hittar ett passande företag meddelar vi dig.</p></div><div class="article-block"><h2>Vad kostar det och vad bör offerten innehålla?</h2><p>Priset beror på ärendet. Läs våra <a href="/{slug}/#pris">prisfaktorer och frågor att ställa inför en offert</a>. SaneraNu tar inte betalt av dig för förfrågan.</p><p>{d["next"]}</p>{source_links(d)}</div></article>{service_sidebar(t,True)}</div></section>'''
+    return head(title,desc,path,ld)+service_hero(t,True)+service_proof()+nav+content+service_process()+service_related(t,True)+service_end()+foot()
 
 def stockholm():
-    korten = "".join(kort(t, "stockholm/" if t["slug"] in LOKALT else "") for t in TJANSTER)
-    return head("Sanering i Stockholm – mögel, asbest och lukt | SaneraNu", "Behöver du sanering i Stockholms län? Skicka en förfrågan om mögel, asbest, lukt eller fuktutredning så försöker vi matcha den med ett lokalt företag.", "/sanering/stockholm/", [crumbs(("Sanering i Stockholm", "/sanering/stockholm/"))]) + f'''
-<section class="hero"><div class="w"><div><div class="crumb"><a href="/">SaneraNu</a> / Sanering i Stockholm</div><span class="kicker"><i></i>Stockholms län</span>
-<h1>Sanering i Stockholm</h1><p class="lead">Mögel, asbest, lukt eller fukt i Stockholms län? Beskriv ärendet så försöker vi matcha det med ett saneringsföretag i ditt område.</p>{JOUR}</div>{form()}</div></section>
-<section class="b"><div class="w"><h2>Vad gäller det?</h2><div class="grid">{korten}</div></div></section>
-<section class="b alt"><div class="w prose"><h2>Område</h2><p>Vi tar emot förfrågningar från {e(OMR)}.</p><p>Vi kan inte lova att ett företag kan ta varje uppdrag. Om vi inte hittar ett passande företag meddelar vi dig.</p></div></section>{STEPS}''' + foot()
+    path="/sanering/stockholm/";korten="".join(kort(t,"stockholm/",photo=True) for t in TJANSTER)
+    title="Sanering i Stockholm – akut eller planerad saneringshjälp | SaneraNu"
+    desc="Behöver du sanering i Stockholms län? Skicka en förfrågan om mögel, asbest, lukt eller fuktutredning. Vi försöker hitta ett saneringsföretag i ditt område."
+    return head(title,desc,path,[crumbs(("Sanering i Stockholm",path))])+service_hero()+service_proof()+service_nav([("#tjanster","Tjänster i Stockholm"),("#omrade","Område"),("#sa-fungerar-det","Så fungerar det")])+f'''<section class="b region-services" id="tjanster"><div class="w"><div class="section-head"><h2>Saneringstjänster i Stockholm</h2><p>Välj tjänst för mer information och en förfrågan där tjänsten redan är vald.</p></div><div class="grid">{korten}</div></div></section><section class="b region-area" id="omrade"><div class="w area-grid"><div><h2>Vi börjar i Stockholms län.</h2><p>Oavsett om förfrågan gäller en villa, en lägenhet eller en kommersiell lokal försöker vi hitta ett företag som arbetar med rätt typ av ärende i området.</p><p>Ange fastighetens postnummer. Tillgänglighet och jourtider kan variera.</p><a class="btn" href="#forfragan">Skicka förfrågan →</a></div><div class="areas"><h3>Områden vi tar emot förfrågningar från</h3><p>{e(OMR)}.</p><p>Vi kan inte lova att ett företag kan ta varje uppdrag. Om vi inte hittar ett passande företag meddelar vi dig.</p></div></div></section>'''+service_process()+service_end()+foot()
+
 
 def textsida(path, title, desc, body, noindex=False):
     return head(title, desc, path, noindex=noindex) + f'<section class="b"><div class="w prose">{body}</div></section>' + foot()
