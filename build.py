@@ -114,6 +114,49 @@ section.b{padding:65px 0}section.alt{background:#fff}.section-head{display:flex;
 @media(max-width:480px){.chips span{min-height:65px;padding:9px;gap:7px;font-size:.87rem}.chips span svg{width:25px;height:25px}.form-actions{gap:7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
+
+/* Stage 1: a more editorial homepage, with a coherent photo-led service grid. */
+.home-hero{padding:53px 0 42px;background:#F7F6F1}
+.home-hero .w{grid-template-columns:minmax(0,1fr) minmax(0,.88fr);grid-template-areas:"intro form" "media form";gap:24px 54px;align-items:start;grid-template-rows:auto 1fr}
+.hero-intro{grid-area:intro;min-width:0}.hero-form-wrap{grid-area:form;min-width:0}.hero-media{grid-area:media;margin:0;min-width:0;position:relative}
+.home-hero h1{max-width:15ch;font-size:clamp(2.6rem,4.6vw,4.25rem);line-height:1.04;margin-bottom:0}
+.home-hero .lead{max-width:37em;margin:19px 0 0}
+.home-hero .hero-photo{height:clamp(220px,23vw,300px);margin:0;border-radius:17px;object-position:58% 50%}
+.hero-media figcaption{font-size:.77rem;color:var(--muted);margin:8px 0 0}
+.home-hero .form{padding:29px;box-shadow:0 12px 35px rgba(23,45,55,.07)}
+.hero-form-wrap .jour{margin-top:19px;max-width:none;padding-left:13px}
+.home-hero .form .sub{margin-bottom:20px}
+.hero-note{background:#E7EDE5;border-block:1px solid #D9DED4;padding:22px 0}
+.hero-note .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
+.hero-note .proof{display:flex;gap:12px;align-items:flex-start}
+.hero-note .proof svg{color:var(--ok);flex:none;width:24px;height:24px;margin-top:3px}
+.hero-note strong{display:block;font-size:.95rem;line-height:1.3}
+.hero-note small{display:block;font-size:.85rem;line-height:1.4;color:var(--muted);margin-top:4px}
+.home-services{background:#FDFCF8}.home-services .section-head{margin-bottom:26px}
+.home-services .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}
+.photo-card{padding:0;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#FFF;display:flex;flex-direction:column}
+.photo-card .photo{width:100%;height:166px;display:block;object-fit:cover;background:#E6E4DC}
+.photo-card .card-body{padding:20px 19px 18px;display:flex;flex-direction:column;flex:1}
+.photo-card h3{margin:0 0 8px;font-size:1.13rem;line-height:1.25}
+.photo-card p{font-size:.91rem;line-height:1.5;margin:0 0 19px}
+.photo-card .card-link{display:flex;justify-content:space-between;align-items:center;margin-top:auto;border-top:1px solid var(--line);padding-top:13px}
+.photo-card .card-link span{font-size:1.1rem;line-height:1}
+.home-process{background:#F7F6F1}
+.home-process .steps{margin-top:28px;gap:26px}
+.home-process .steps div{padding:0 26px 0 0}
+.home-process .steps div:before{border:1px solid #D4DBD0}
+.home-process .steps h3{margin-bottom:8px}
+.why .w{align-items:center}.why h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;max-width:14ch}
+.why .copy a:not(.btn){color:var(--acc2)}
+.final-cta{background:var(--ink);color:#fff;padding:44px 0}
+.final-cta .w{display:flex;justify-content:space-between;align-items:center;gap:32px}
+.final-cta h2{font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:8px;color:#fff}
+.final-cta p{color:#D0DCDE;margin:0;max-width:39em}.final-cta .btn{flex:none}
+@media(max-width:1050px){.home-hero .w{gap:20px 30px}.home-services .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.home-hero{padding:30px 0 35px}.home-hero .w{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "form" "media";grid-template-rows:auto;gap:22px}.home-hero h1{max-width:18ch}.home-hero .hero-photo{display:block;height:230px}.hero-media figcaption{margin-top:6px}.home-hero .form{padding:25px}.hero-note .w{gap:17px}}
+@media(max-width:600px){.home-hero h1{font-size:2.55rem;max-width:16ch}.home-hero .lead{font-size:1rem;margin-top:14px}.home-hero .kicker{margin-bottom:12px}.home-hero .form{padding:19px}.home-hero .hero-photo{height:195px}.hero-note .w{grid-template-columns:1fr;gap:15px}.home-services .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.photo-card .photo{height:116px}.photo-card .card-body{padding:13px 12px}.photo-card h3{font-size:.99rem}.photo-card p{font-size:.83rem;margin-bottom:13px}.photo-card .card-link{font-size:.79rem;padding-top:10px}.home-process .steps div{padding:0 0 19px}.final-cta .w{display:block}.final-cta .btn{margin-top:22px;width:100%;justify-content:center}}
+@media(max-width:360px){.home-services .grid{grid-template-columns:1fr}}
+
 """
 
 JS = r"""
@@ -165,7 +208,7 @@ f.addEventListener("submit",function(ev){ev.preventDefault();if(sending)return;
  .catch(function(){sending=false;b.disabled=false;if(back)back.disabled=false;b.textContent="Skicka förfrågan";st.className="fs err";st.textContent="Något gick fel. Försök igen om en stund.";});
 });
 var m=document.querySelector(".mcta");
-if(m&&"IntersectionObserver" in window){new IntersectionObserver(function(es){m.classList.toggle("on",!es[0].isIntersecting&&window.scrollY>300);}).observe(f);
+if(m&&"IntersectionObserver" in window){m.querySelector("a").setAttribute("href","#forfragan");new IntersectionObserver(function(es){m.classList.toggle("on",!es[0].isIntersecting&&window.scrollY>300);}).observe(f);
  window.addEventListener("scroll",function(){if(window.scrollY<300)m.classList.remove("on");},{passive:true});}
 })();
 """
@@ -186,19 +229,19 @@ def head(title, desc, path, ld=None, noindex=False):
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{path}">{rob}
 <meta name="theme-color" content="#F7F6F1"><meta property="og:type" content="website"><meta property="og:locale" content="sv_SE">
 <meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{path}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=3">{ldj}</head><body>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=4">{ldj}</head><body>
 <header class="top"><div class="w"><a class="logo" href="/" aria-label="SaneraNu – startsidan">{LOGO}<span>sanera<b>nu.</b></span></a>
 <nav class="nav" aria-label="Huvudmeny"><a href="/#tjanster">Tjänster</a><a href="/#sa-fungerar-det">Så fungerar det</a><a href="/for-foretag/">För företag</a><a class="btn s" href="{"/#forfragan" if path in ("/om/","/for-foretag/","/kontakt/","/villkor/","/integritet/","/404.html") else "#forfragan"}">Skicka förfrågan</a></nav></div></header><main id="main">'''
 
 def foot():
     tj = "".join(f'<li><a href="/{t["slug"]}/">{e(t["namn"])}</a></li>' for t in TJANSTER)
     lok = '<li><a href="/sanering/stockholm/">Sanering i Stockholm</a></li>' + "".join(f'<li><a href="/{s}/stockholm/">{e(n)} i Stockholm</a></li>' for s, n in LOKAL_NAMN)
-    return f'''</main><div class="mcta"><a class="btn" href="#forfragan">Skicka förfrågan</a></div>
+    return f'''</main><div class="mcta"><a class="btn" href="/#forfragan">Skicka förfrågan</a></div>
 <footer><div class="w"><div class="cols"><div><a class="logo" href="/">{LOGO}<span>sanera<b>nu.</b></span></a>
 <p>SaneraNu förmedlar förfrågningar om sanering till saneringsföretag i Stockholms län. Vi utför inga saneringar själva, och en förfrågan är inte en bokning.</p>
 <ul><li><a href="/om/">Om förmedlingen</a></li><li><a href="/for-foretag/">För saneringsföretag</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/villkor/">Villkor</a></li><li><a href="/integritet/">Integritetspolicy</a></li></ul></div>
 <div><h3>Tjänster</h3><ul>{tj}</ul></div><div><h3>Stockholms län</h3><ul>{lok}</ul></div></div>
-<p style="margin-top:28px">© 2026 SaneraNu</p></div></footer><script src="/site.js?v=3" defer></script></body></html>'''
+<p style="margin-top:28px">© 2026 SaneraNu</p></div></footer><script src="/site.js?v=4" defer></script></body></html>'''
 
 LOKAL_NAMN = [(t["slug"], t["namn"]) for t in TJANSTER if t["slug"] in LOKALT]
 
@@ -242,21 +285,31 @@ def flytt(path, till):
 def crumbs(*items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate((("SaneraNu", "/"),) + items)]}
 
-def kort(t, suffix=""):
+def kort(t, suffix="", photo=False):
+    if photo:
+        return f'<a class="card photo-card" href="/{t["slug"]}/{suffix}"><img class="photo" src="/{t["slug"]}.webp" alt="" width="600" height="400" loading="lazy" decoding="async"><div class="card-body"><h3>{e(t["namn"])}</h3><p>{e(t["kort"])}</p><span class="card-link">Läs mer <span aria-hidden="true">→</span></span></div></a>'
     return f'<a class="card" href="/{t["slug"]}/{suffix}">{ikon(t)}<h3>{e(t["namn"])}</h3><p>{e(t["kort"])}</p><span class="card-link">Läs mer →</span></a>'
 
 def start():
-    korten = "".join(kort(t) for t in TJANSTER)
-    pts = "".join(f'<li>{CHECK}<span>{x}</span></li>' for x in ["Mögel och fukt, asbest och lukt", "Ett utvalt företag – inte en lång lista", "Gratis för dig, utan förpliktelser"])
+    korten = "".join(kort(t, photo=True) for t in TJANSTER)
     ld = [{"@context": "https://schema.org", "@type": "Organization", "name": BRAND, "url": SITE, "logo": SITE + "/favicon.svg"}, {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": SITE}]
-    return head("SaneraNu – mögel, asbest och lukt i Stockholm | Skicka en förfrågan", "Mögel, asbest eller lukt som sitter kvar? Beskriv ärendet så försöker vi matcha det med ett saneringsföretag i Stockholms län. Gratis och utan förpliktelser.", "/", ld) + f'''
-<section class="hero home-hero"><div class="w"><div><span class="kicker"><i></i>Saneringshjälp i Stockholms län</span>
-<h1>Hitta rätt hjälp med sanering.</h1>
-<p class="lead">Mögel, asbest, fukt eller luktproblem? Beskriv vad du behöver hjälp med så försöker vi matcha dig med ett saneringsföretag i ditt område.</p><ul class="pts">{pts}</ul><img class="hero-photo" src="/sanering.webp" alt="Illustrativ bild av en tekniker som undersöker fukt i en bostad" width="900" height="600" fetchpriority="high"></div>
-<div>{form()}{JOUR}</div></div></section><div class="trust-band"><div class="w"><div><strong>En förfrågan, ett företag</strong><small>Inte en lång lista av säljare.</small></div><div><strong>Gratis att fråga</strong><small>Du väljer själv om du vill gå vidare.</small></div><div><strong>Du bestämmer</strong><small>Pris och tid avtalas direkt med utföraren.</small></div></div></div>
-<section class="b" id="tjanster"><div class="w"><div class="section-head"><h2>Vad behöver du hjälp med?</h2><p>Läs mer om de olika typerna av sanering, vad som brukar ingå och vad som påverkar priset.</p></div><div class="grid">{korten}</div></div></section>
-{STEPS}
-<section class="b why"><div class="w"><div><h2>Rätt specialist gör skillnad.</h2><p>Vi förmedlar, du väljer.</p></div><div class="copy"><p>Det kan vara svårt att veta vilket företag som gör vad – särskilt när det gäller asbest, där det krävs tillstånd, eller fukt, där orsaken behöver hittas innan man sanerar. Vi frågar efter det som företagen behöver veta för att kunna bedöma uppdraget och skickar förfrågan vidare till ett företag i taget.</p><p>Vi är en förmedlingstjänst och utför inga saneringar själva. <a href="/om/">Läs mer om förmedlingen</a> eller se <a href="/sanering/stockholm/">sanering i Stockholms län</a>.</p><p><a class="btn" href="#forfragan">Beskriv ditt ärende</a></p></div></div></section>''' + foot()
+    proofs = "".join(f'<div class="proof">{CHECK}<div><strong>{h}</strong><small>{d}</small></div></div>' for h,d in [
+        ("Kostnadsfri förfrågan","Inga förpliktelser för dig."),
+        ("Ett företag i första hand","Vi försöker hitta rätt specialist, inte en lång lista."),
+        ("Du bestämmer","Offert och tid avtalas direkt med utföraren.")])
+    process = STEPS.replace('class="b"', 'class="b home-process"', 1)
+    return head("SaneraNu – mögel, asbest och lukt i Stockholm | Skicka en förfrågan", "Mögel, asbest eller lukt som sitter kvar? Beskriv ärendet så försöker vi matcha det med ett saneringsföretag i Stockholms län. Gratis och utan förpliktelser.", "/", ld) + f''' 
+<section class="hero home-hero"><div class="w"><div class="hero-intro"><span class="kicker"><i></i>Saneringshjälp i Stockholms län</span>
+<h1>Hitta rätt saneringsföretag.</h1>
+<p class="lead">Mögel, asbest, fukt eller luktproblem? Berätta vad du behöver hjälp med så försöker vi hitta en specialist i ditt område.</p></div>
+<div class="hero-form-wrap">{form()}{JOUR}</div>
+<figure class="hero-media"><img class="hero-photo" src="/sanering.webp" alt="Illustrativ bild av fuktkontroll i en bostad" width="1050" height="700" fetchpriority="high"><figcaption>Illustrationsbild: fuktutredning i en bostad.</figcaption></figure></div></section>
+<div class="hero-note"><div class="w">{proofs}</div></div>
+<section class="b home-services" id="tjanster"><div class="w"><div class="section-head"><h2>Vad behöver du hjälp med?</h2><p>Hitta information om sanering, vad som brukar ingå och vad som påverkar priset.</p></div><div class="grid">{korten}</div></div></section>
+{process}
+<section class="b why"><div class="w"><div><h2>Rätt specialist gör skillnad.</h2><p>Vi förmedlar. Du väljer.</p></div><div class="copy"><p>Det kan vara svårt att veta vilket företag som gör vad – särskilt när det gäller asbest, där det krävs tillstånd, eller fukt, där orsaken behöver hittas innan man sanerar. Vi frågar efter det som företagen behöver veta för att kunna bedöma uppdraget.</p><p>Vi utför inga saneringar själva och kan inte garantera att ett företag tar varje uppdrag. <a href="/om/">Läs mer om förmedlingen</a> eller se <a href="/sanering/stockholm/">sanering i Stockholms län</a>.</p></div></div></section>
+<section class="final-cta"><div class="w"><div><h2>Behöver du saneringshjälp?</h2><p>Beskriv ditt ärende kostnadsfritt. Du bestämmer själv om du vill gå vidare när du får kontakt med ett företag.</p></div><a class="btn" href="#forfragan">Beskriv ditt ärende</a></div></section>''' + foot()
+
 
 def tjanst(t):
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}
@@ -334,6 +387,9 @@ def main():
             fh.write(body)
     asset = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sanering.webp")
     shutil.copyfile(asset, os.path.join(OUT, "sanering.webp"))
+    for t in TJANSTER:
+        name = t["slug"] + ".webp"
+        shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), name), os.path.join(OUT, name))
     page("/", start())
     urls = ["/"]
     for t in TJANSTER:
