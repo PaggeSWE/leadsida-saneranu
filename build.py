@@ -198,6 +198,35 @@ section.b{padding:65px 0}section.alt{background:#fff}.section-head{display:flex;
 .form .timing-group .field-help{margin:5px 0 0}
 @media(max-width:600px){.form .timing-options label{font-size:.8rem;padding:8px;gap:6px;min-height:46px}.form .timing-group{margin-bottom:13px}}
 
+/* Trust section and practical FAQ, unique to SaneraNu. */
+.partner-trust{background:#E7EDE5;border-block:1px solid #D9DED4}
+.partner-trust .w{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:64px;align-items:start}
+.partner-trust h2{max-width:16ch;font-size:clamp(2rem,4vw,3.15rem);line-height:1.07}
+.partner-trust .intro p{color:var(--muted);max-width:32em}
+.partner-trust .intro a{color:var(--acc2);font-weight:700;text-decoration:none}
+.partner-trust .intro a:hover{text-decoration:underline}
+.partner-criteria{display:grid;gap:0;margin:0;padding:0;list-style:none;background:#FCFCF8;border:1px solid #D5DDD3;border-radius:16px;overflow:hidden}
+.partner-criteria li{display:flex;align-items:flex-start;gap:14px;padding:20px 23px;border-bottom:1px solid #DEE4DB}
+.partner-criteria li:last-child{border-bottom:0}
+.partner-criteria svg{color:var(--ok);flex:none;width:24px;height:24px;margin-top:3px}
+.partner-criteria h3{margin:0 0 4px;font-size:1.08rem;letter-spacing:-.02em}
+.partner-criteria p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.5}
+.home-faq{background:#FDFCF8}
+.home-faq .w{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:65px;align-items:start}
+.home-faq .faq-intro h2{max-width:14ch;line-height:1.1}
+.home-faq .faq-intro p{color:var(--muted);max-width:27em}
+.home-faq .faq-intro a{color:var(--acc2);font-weight:700}
+.home-faq details{border-radius:0;border:0;border-bottom:1px solid var(--line);background:transparent;padding:16px 0;margin:0}
+.home-faq details:first-child{border-top:1px solid var(--line)}
+.home-faq summary{display:flex;align-items:center;justify-content:space-between;gap:15px;font-weight:720;list-style:none;color:var(--ink);font-size:1rem}
+.home-faq summary::-webkit-details-marker{display:none}
+.home-faq summary:after{content:"+";font-size:1.5rem;color:var(--ok);line-height:1;flex:none}
+.home-faq details[open] summary:after{content:"−"}
+.home-faq details p{margin:10px 24px 0 0;max-width:55em;color:var(--muted)}
+.home-process .process-link{margin:26px 0 0;color:var(--acc2);font-weight:700}
+.home-process .process-link a{color:inherit;text-underline-offset:3px}
+@media(max-width:820px){.partner-trust .w,.home-faq .w{grid-template-columns:minmax(0,1fr);gap:23px}.partner-trust h2,.home-faq .faq-intro h2{max-width:none}.partner-criteria li{padding:16px}.home-faq details p{margin-right:0}}
+
 """
 
 JS = r"""
@@ -285,9 +314,9 @@ def head(title, desc, path, ld=None, noindex=False):
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{path}">{rob}
 <meta name="theme-color" content="#F7F6F1"><meta property="og:type" content="website"><meta property="og:locale" content="sv_SE">
 <meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{path}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=7">{ldj}</head><body>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=8">{ldj}</head><body>
 <header class="top"><div class="w"><a class="logo" href="/" aria-label="SaneraNu – startsidan">{LOGO}<span>sanera<b>nu.</b></span></a>
-<nav class="nav" aria-label="Huvudmeny"><a href="/#tjanster">Tjänster</a><a href="/#sa-fungerar-det">Så fungerar det</a><a href="/for-foretag/">För företag</a><a class="btn s" href="{"/#forfragan" if path in ("/om/","/for-foretag/","/kontakt/","/villkor/","/integritet/","/404.html") else "#forfragan"}">Skicka förfrågan</a></nav></div></header><main id="main">'''
+<nav class="nav" aria-label="Huvudmeny"><a href="/#tjanster">Tjänster</a><a href="/#sa-fungerar-det">Så fungerar det</a><a href="/#fragor">Frågor</a><a href="/for-foretag/">För företag</a><a class="btn s" href="{"/#forfragan" if path in ("/om/","/for-foretag/","/kontakt/","/villkor/","/integritet/","/404.html") else "#forfragan"}">Skicka förfrågan</a></nav></div></header><main id="main">'''
 
 def foot():
     tj = "".join(f'<li><a href="/{t["slug"]}/">{e(t["namn"])}</a></li>' for t in TJANSTER)
@@ -295,7 +324,7 @@ def foot():
     return f'''</main><div class="mcta"><a class="btn" href="/#forfragan">Skicka förfrågan</a></div>
 <footer><div class="w"><div class="cols"><div><a class="logo" href="/">{LOGO}<span>sanera<b>nu.</b></span></a>
 <p>SaneraNu förmedlar förfrågningar om sanering till saneringsföretag i Stockholms län. Vi utför inga saneringar själva, och en förfrågan är inte en bokning.</p>
-<ul><li><a href="/om/">Om förmedlingen</a></li><li><a href="/for-foretag/">För saneringsföretag</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/villkor/">Villkor</a></li><li><a href="/integritet/">Integritetspolicy</a></li></ul></div>
+<ul><li><a href="/om/">Om förmedlingen</a></li><li><a href="/#partnerkrav">Våra partnerkrav</a></li><li><a href="/#fragor">Vanliga frågor</a></li><li><a href="/for-foretag/">För saneringsföretag</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/villkor/">Villkor</a></li><li><a href="/integritet/">Integritetspolicy</a></li></ul></div>
 <div><h3>Tjänster</h3><ul>{tj}</ul></div><div><h3>Stockholms län</h3><ul>{lok}</ul></div></div>
 <p style="margin-top:28px">© 2026 SaneraNu</p></div></footer><script src="/site.js?v=7" defer></script></body></html>'''
 
@@ -350,8 +379,17 @@ def crumbs(*items):
 
 def kort(t, suffix="", photo=False):
     if photo:
-        return f'<a class="card photo-card" href="/{t["slug"]}/{suffix}"><img class="photo" src="/{t["slug"]}.webp" alt="" width="600" height="400" loading="lazy" decoding="async"><div class="card-body"><h3>{e(t["namn"])}</h3><p>{e(t["kort"])}</p><span class="card-link">Läs mer <span aria-hidden="true">→</span></span></div></a>'
+        return f'<a class="card photo-card" href="/{t["slug"]}/{suffix}"><img class="photo" src="/{t["slug"]}.webp" alt="" width="600" height="400" loading="lazy" decoding="async"><div class="card-body"><h3>{e(t["namn"])}</h3><p>{e(t["kort"])}</p><span class="card-link">Läs mer &amp; få hjälp <span aria-hidden="true">→</span></span></div></a>'
     return f'<a class="card" href="/{t["slug"]}/{suffix}">{ikon(t)}<h3>{e(t["namn"])}</h3><p>{e(t["kort"])}</p><span class="card-link">Läs mer →</span></a>'
+
+HOME_FAQ = [
+    ("Kostar det något att använda SaneraNu?", "Nej. Själva förfrågan är kostnadsfri och du har ingen skyldighet att beställa sanering. Om du går vidare avtalar du priset direkt med saneringsföretaget."),
+    ("Hur många företag får mina uppgifter?", "Vi försöker hitta ett passande företag i första hand. Om det inte kan ta uppdraget kan vi förmedla till ytterligare ett företag, men bara om du har valt det i formuläret."),
+    ("Kan jag få hjälp med ett akut ärende?", "Ja. Välj Akut – snarast i formuläret. Vi försöker då hitta ett företag med jour. Tillgänglighet och svarstid beror på företagets kapacitet; en förfrågan är inte en bokad jourinsats."),
+    ("Vad händer om jag inte vet vilken sanering jag behöver?", "Välj Fuktutredning om du misstänker fukt men behöver hitta orsaken, eller Annat om du är osäker. Beskriv vad du har upptäckt. Företaget bedömer sedan vilket arbete som kan behövas."),
+    ("Vilka områden täcker SaneraNu?", "Vi börjar i Stockholms län. Ange postnumret för fastigheten så försöker vi hitta en utförare som arbetar i området."),
+    ("Vem utför själva saneringen?", "Det är saneringsföretaget som bedömer, lämnar offert och utför ett eventuellt uppdrag. SaneraNu förmedlar kontakten och utför inte saneringar själv.")
+]
 
 def start():
     korten = "".join(kort(t, photo=True) for t in TJANSTER)
@@ -360,17 +398,23 @@ def start():
         ("Kostnadsfri förfrågan","Inga förpliktelser för dig."),
         ("Ett företag i första hand","Vi försöker hitta rätt specialist, inte en lång lista."),
         ("Du bestämmer","Offert och tid avtalas direkt med utföraren.")])
-    process = STEPS.replace('class="b"', 'class="b home-process"', 1)
+    process = STEPS.replace('class="b"', 'class="b home-process"', 1).replace('</div></div></section>', '</div><p class="process-link"><a href="#forfragan">Börja med en kostnadsfri förfrågan →</a></p></div></section>', 1)
+    criteria = "".join(f'<li>{CHECK}<div><h3>{e(h)}</h3><p>{e(d)}</p></div></li>' for h,d in [
+        ("Företagsuppgifter och försäkring", "Vid anslutning begär vi organisationsnummer, F-skatt och uppgifter om ansvarsförsäkring."),
+        ("Kompetens för rätt uppdrag", "Vi frågar vilka saneringstjänster företaget erbjuder och begär uppgifter om nödvändiga tillstånd för asbestarbeten."),
+        ("Lokalt område och jour", "Företaget anger vilka postnummer det arbetar i och om det har jour, samt tillgängliga jourtider.")])
+    faq_markup = "".join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in HOME_FAQ)
     return head("SaneraNu – mögel, asbest och lukt i Stockholm | Skicka en förfrågan", "Mögel, asbest eller lukt som sitter kvar? Beskriv ärendet så försöker vi matcha det med ett saneringsföretag i Stockholms län. Gratis och utan förpliktelser.", "/", ld) + f''' 
 <section class="hero home-hero"><div class="w"><div class="hero-intro"><span class="kicker"><i></i>Saneringshjälp i Stockholms län</span>
 <h1>Hitta rätt saneringsföretag.</h1>
-<p class="lead">Mögel, asbest, fukt eller luktproblem? Vi hjälper dig att hitta en specialist i ditt område – för både akuta och planerade arbeten.</p></div>
+<p class="lead">Mögel, asbest, fukt eller luktproblem? Beskriv vad du behöver hjälp med så försöker vi hitta ett företag i ditt område. En förfrågan, även när det brådskar.</p></div>
 <div class="hero-form-wrap">{form()}{JOUR}</div>
 <figure class="hero-media"><img class="hero-photo" src="/sanering.webp" alt="Illustrativ bild av fuktkontroll i en bostad" width="1050" height="700" fetchpriority="high"><figcaption>Illustrationsbild: fuktutredning i en bostad.</figcaption></figure></div></section>
 <div class="hero-note"><div class="w">{proofs}</div></div>
-<section class="b home-services" id="tjanster"><div class="w"><div class="section-head"><h2>Vad behöver du hjälp med?</h2><p>Hitta information om sanering, vad som brukar ingå och vad som påverkar priset.</p></div><div class="grid">{korten}</div></div></section>
+<section class="b home-services" id="tjanster"><div class="w"><div class="section-head"><h2>Vad behöver du hjälp med?</h2><p>Se vad respektive tjänst innebär, vad som påverkar kostnaden och skicka en förfrågan direkt.</p></div><div class="grid">{korten}</div></div></section>
 {process}
-<section class="b why"><div class="w"><div><h2>Rätt specialist gör skillnad.</h2><p>Vi förmedlar. Du väljer.</p></div><div class="copy"><p>Det kan vara svårt att veta vilket företag som gör vad – särskilt när det gäller asbest, där det krävs tillstånd, eller fukt, där orsaken behöver hittas innan man sanerar. Vi frågar efter det som företagen behöver veta för att kunna bedöma uppdraget.</p><p>Vi utför inga saneringar själva och kan inte garantera att ett företag tar varje uppdrag. <a href="/om/">Läs mer om förmedlingen</a> eller se <a href="/sanering/stockholm/">sanering i Stockholms län</a>.</p></div></div></section>
+<section class="b partner-trust" id="partnerkrav"><div class="w"><div class="intro"><h2>Rätt företag för rätt uppdrag.</h2><p>Det ska vara enkelt att veta vad man anlitar. När saneringsföretag ansluter till SaneraNu efterfrågar vi uppgifter som hjälper oss att matcha behov, kompetens och område.</p><a href="/om/">Läs mer om hur vi arbetar →</a></div><ul class="partner-criteria">{criteria}</ul></div></section>
+<section class="b home-faq" id="fragor"><div class="w"><div class="faq-intro"><h2>Frågor innan du börjar?</h2><p>Du kan skicka en förfrågan utan att binda dig till något.</p><a href="/kontakt/">Kontakta oss om du undrar något annat</a></div><div>{faq_markup}</div></div></section>
 <section class="final-cta"><div class="w"><div><h2>Behöver du saneringshjälp?</h2><p>Beskriv ditt ärende kostnadsfritt. Du bestämmer själv om du vill gå vidare när du får kontakt med ett företag.</p></div><a class="btn" href="#forfragan">Beskriv ditt ärende</a></div></section>''' + foot()
 
 
@@ -410,7 +454,7 @@ def textsida(path, title, desc, body, noindex=False):
 OM = '''<h1>Om förmedlingen</h1><p>SaneraNu hjälper privatpersoner, bostadsrättsföreningar och fastighetsägare i Stockholms län att hitta ett saneringsföretag för mögel och fukt, asbest och lukt.</p>
 <h2>Så arbetar vi</h2><ul><li>Du beskriver ärendet i formuläret.</li><li>Vi går igenom förfrågan och skickar den till ett saneringsföretag som arbetar med just detta i ditt område.</li><li>Om du har valt det, och det första företaget inte kan ta uppdraget, kan förfrågan gå till ett andra företag. Aldrig fler än två.</li><li>Om vi inte hittar ett passande företag meddelar vi dig.</li></ul>
 <h2>Vad vi inte gör</h2><p>Vi förmedlar både akuta och planerade saneringsärenden. Vid akuta ärenden försöker vi hitta ett företag med jour. Själva saneringen och jourinsatsen utförs av företaget, inte SaneraNu. Avtal, pris och tidpunkt gör du direkt med företaget, och det är företaget som ansvarar för arbetet. Vi kan inte garantera att ett företag tar uppdraget eller när det kan komma.</p>
-<h2>Hur vi tjänar pengar</h2><p>Tjänsten är gratis för dig. Saneringsföretagen betalar för de förfrågningar de tar emot.</p>
+<h2>Vad vi efterfrågar när företagen ansluter</h2><p>Organisationsnummer, F-skatt, ansvarsförsäkring, tjänsteområde och eventuella jourtider. För asbestarbeten efterfrågar vi uppgifter om nödvändiga tillstånd. <a href="/#partnerkrav">Läs mer om partnerkraven</a>.</p><h2>Hur vi tjänar pengar</h2><p>Tjänsten är gratis för dig. Saneringsföretagen betalar för de förfrågningar de tar emot.</p>
 <h2>Skadedjur?</h2><p>Gäller det skadedjur som vägglöss, kackerlackor eller råttor? Använd vår systertjänst <a href="https://avlusa.se/">Avlusa.se</a>.</p>'''
 
 FORETAG = '''<h1>För saneringsföretag</h1><p>SaneraNu förmedlar förfrågningar om mögel och fukt, asbest och lukt från privatpersoner, bostadsrättsföreningar och fastighetsägare i Stockholms län.</p>
