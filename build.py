@@ -6,6 +6,7 @@ from content import TJANSTER, OMR, LOKALT
 from national import NEW_SERVICES, NEW_DETAILS, NEW_CONTEXT, RELATED, PRIMARY, GROUPS, COUNTIES, REGIONS, ASSETS
 import base64
 from local_seo import DATA as LOCAL_DATA, ALL as LOCAL_ALL
+from knowledge import GUIDES, BY_GUIDE, CATEGORIES
 TJANSTER = TJANSTER + NEW_SERVICES
 BY_SLUG = {t["slug"]:t for t in TJANSTER}
 CITIES = [("stockholm","Stockholm","Stockholms län")] + REGIONS
@@ -386,9 +387,9 @@ def head(title, desc, path, ld=None, noindex=False):
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{path}">{rob}
 <meta name="theme-color" content="#F7F6F1"><meta property="og:type" content="website"><meta property="og:locale" content="sv_SE">
 <meta property="og:image" content="{og_image}"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{path}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=13">{ldj}</head><body>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=14">{ldj}</head><body>
 <header class="top"><div class="w"><a class="logo" href="/" aria-label="SaneraNu – startsidan">{LOGO}<span>sanera<b>nu.</b></span></a>
-<nav class="nav" aria-label="Huvudmeny"><a href="/#tjanster">Tjänster</a><a href="/#sa-fungerar-det">Så fungerar det</a><a href="/#kunskap">Pris &amp; kunskap</a><a href="/sanering/">Områden</a><a href="/for-foretag/">För företag</a><a class="acute-nav" data-acute href="/?akut=1#forfragan">Akut hjälp</a><a class="btn s" href="{"/#forfragan" if path in ("/om/","/for-foretag/","/kontakt/","/villkor/","/integritet/","/404.html") else "#forfragan"}">Skicka förfrågan</a></nav></div></header><main id="main">'''
+<nav class="nav" aria-label="Huvudmeny"><a href="/#tjanster">Tjänster</a><a href="/#sa-fungerar-det">Så fungerar det</a><a href="/kunskapsbank/">Pris &amp; kunskap</a><a href="/sanering/">Områden</a><a href="/for-foretag/">För företag</a><a class="acute-nav" data-acute href="/?akut=1#forfragan">Akut hjälp</a><a class="btn s" href="{"/#forfragan" if path in ("/om/","/for-foretag/","/kontakt/","/villkor/","/integritet/","/404.html") else "#forfragan"}">Skicka förfrågan</a></nav></div></header><main id="main">'''
 
 def foot():
     tj = "".join(f'<li><a href="/{t["slug"]}/">{e(t["namn"])}</a></li>' for t in TJANSTER)
@@ -396,7 +397,7 @@ def foot():
     return f'''</main><div class="mcta"><a class="btn" href="/#forfragan">Skicka förfrågan</a></div>
 <footer><div class="w"><div class="cols"><div><a class="logo" href="/">{LOGO}<span>sanera<b>nu.</b></span></a>
 <p>SaneraNu tar emot saneringsförfrågningar från hela Sverige och försöker hitta rätt företag i ditt område. Vi utför inga saneringar själva, och en förfrågan är inte en bokning.</p>
-<ul><li><a href="/om/">Om förmedlingen</a></li><li><a href="/#partnerkrav">Våra partnerkrav</a></li><li><a href="/#fragor">Vanliga frågor</a></li><li><a href="/for-foretag/">För saneringsföretag</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/villkor/">Villkor</a></li><li><a href="/integritet/">Integritetspolicy</a></li></ul></div>
+<ul><li><a href="/om/">Om förmedlingen</a></li><li><a href="/#partnerkrav">Våra partnerkrav</a></li><li><a href="/#fragor">Vanliga frågor</a></li><li><a href="/kunskapsbank/">Kunskapsbank</a></li><li><a href="/for-foretag/">För saneringsföretag</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/villkor/">Villkor</a></li><li><a href="/integritet/">Integritetspolicy</a></li></ul></div>
 <div><h3>Tjänster</h3><ul class="foot-services">{tj}</ul></div><div><h3>Områden</h3><ul>{lok}</ul></div></div>
 <p style="margin-top:28px">© 2026 SaneraNu</p></div></footer><script src="/site.js?v=9" defer></script></body></html>'''
 
@@ -529,7 +530,7 @@ def start():
 {process}
 <section class="b partner-trust" id="partnerkrav"><div class="w"><div class="intro"><h2>Rätt företag för rätt uppdrag.</h2><p>Det ska vara enkelt att veta vad man anlitar. När saneringsföretag ansluter till SaneraNu efterfrågar vi uppgifter som hjälper oss att matcha behov, kompetens och område.</p><a href="/om/">Läs mer om hur vi arbetar →</a></div><ul class="partner-criteria">{criteria}</ul></div></section>
 {area_section()}
-<section class="b knowledge" id="kunskap"><div class="w"><div class="section-head"><h2>Innan du begär en offert.</h2><p>Läs vad som brukar påverka priset och vad du kan fråga företaget om.</p></div><div class="knowledge-row">{guides}</div></div></section>
+<section class="b knowledge" id="kunskap"><div class="w"><div class="section-head"><h2>Kunskap och prisguider.</h2><p>Få koll på nästa steg, vad du behöver och vad som påverkar kostnaden.</p></div>{home_guide_links()}</div></section>
 <section class="b home-faq" id="fragor"><div class="w"><div class="faq-intro"><h2>Vanliga frågor om sanering.</h2><p>Du kan skicka en förfrågan utan att binda dig till något.</p><a href="/kontakt/">Kontakta oss om du undrar något annat</a></div><div>{faq_markup}</div></div></section>
 <section class="partner-recruit"><div class="w"><div><h2>Driver du ett saneringsföretag?</h2><p>Anslut ditt företag och ta emot relevanta förfrågningar i de delar av Sverige där ni arbetar. Ange vilka uppdrag och jourtider ni kan erbjuda.</p></div><a class="btn" href="/for-foretag/">Bli partner →</a></div></section>
 <section class="final-cta"><div class="w"><div><h2>Ta första steget mot en lösning.</h2><p>Beskriv ditt ärende kostnadsfritt. Du bestämmer själv om du vill gå vidare när du får kontakt med ett företag.</p></div><a class="btn" href="#forfragan">Beskriv ditt ärende →</a></div></section>''' + foot()
@@ -674,7 +675,7 @@ def tjanst(t):
     blocks.append(f'<div class="article-block"><h2>Hitta rätt nästa steg</h2><p>{d["next"]} {local_link}</p>{source_links(d)}</div>')
     nav=service_nav([("#arbete","Vad ingår?"),("#pris","Pris och offert"),("#sa-fungerar-det","Så fungerar det"),("#fragor","Vanliga frågor")])
     title=f'{t["namn"]} – kostnad, hjälp och förfrågan | SaneraNu'
-    return head(title,t["desc"],path,ld)+service_hero(t)+service_proof()+nav+f'<section class="b service-content"><div class="w"><article class="service-article">{"".join(blocks)}</article>{service_sidebar(t)}</div></section>'+service_price(t)+service_process()+faq_section(t,faq)+service_city_links(slug)+service_related(t)+service_end()+foot()
+    return head(title,t["desc"],path,ld)+service_hero(t)+service_proof()+nav+f'<section class="b service-content"><div class="w"><article class="service-article">{"".join(blocks)}</article>{service_sidebar(t)}</div></section>'+service_price(t)+service_process()+faq_section(t,faq)+service_city_links(slug)+service_guide_links(slug)+service_related(t)+service_end()+foot()
 
 def lokal(t):
     slug=t["slug"];d=SERVICE_DETAILS[slug];name=t["namn"];path=f'/{slug}/stockholm/'
@@ -682,7 +683,7 @@ def lokal(t):
     title=f'{name} i Stockholm – akut eller planerad hjälp | SaneraNu'; desc=f'Behöver du {name.lower()} i Stockholms län? Kostnadsfri förfrågan, akut eller planerad. Ange postnummer så försöker vi hitta ett företag i ditt område.'
     nav=service_nav([("#lokalt","Hjälp i Stockholm"),("#omrade","Område"),(f'/{slug}/#pris',"Pris och offert"),("#sa-fungerar-det","Så fungerar det")])
     content=f'''<section class="b service-content" id="lokalt"><div class="w"><article class="service-article"><div class="article-block"><h2>{e(name)} i Stockholms län</h2>{LOKALT[slug]}<p>{e(d["local_detail"])}</p></div><div class="article-block" id="omrade"><h2>Vilka områden tar vi emot förfrågningar från?</h2><p>{e(OMR)}. Ange postnumret för fastigheten i formuläret. Vi kan inte garantera att ett företag kan ta varje uppdrag; om vi inte hittar ett passande företag meddelar vi dig.</p></div><div class="article-block"><h2>Vad kostar det och vad bör offerten innehålla?</h2><p>Priset beror på ärendet. Läs våra <a href="/{slug}/#pris">prisfaktorer och frågor att ställa inför en offert</a>. SaneraNu tar inte betalt av dig för förfrågan.</p><p>{d["next"]}</p>{source_links(d)}</div></article>{service_sidebar(t,True)}</div></section>'''
-    return head(title,desc,path,ld)+service_hero(t,True)+service_proof()+nav+content+service_process()+city_service_links("stockholm",slug)+service_city_links(slug,"stockholm")+service_related(t,True)+service_end()+foot()
+    return head(title,desc,path,ld)+service_hero(t,True)+service_proof()+nav+content+service_process()+city_service_links("stockholm",slug)+service_city_links(slug,"stockholm")+service_guide_links(slug)+service_related(t,True)+service_end()+foot()
 
 def stockholm():
     path="/sanering/stockholm/";korten=service_catalogue(local=True)
@@ -718,14 +719,80 @@ def local_seo_page(t, city):
     hero=hero.replace(f'<h1>{e(d["h1"])}<br><em>{e(d["sub"])}</em></h1>',f'<h1>{e(name)} <em>i {e(place)}.</em></h1>',1)
     hero=hero.replace(f'<a href="/">Start</a> / {e(name)}',f'<a href="/">Start</a> / <a href="/sanering/{city}/">{e(place)}</a> / {e(name)}',1)
     hero=hero.replace('Akuta och planerade ärenden i hela Sverige',f'Akuta och planerade ärenden i {e(place)}',1)
-    hero=hero.replace(f'<p class="lead">{e(d["lead"])}</p>',f'<p class="lead">{e(d["lead"])} Ange postnumret för fastigheten i {e(place)} med omnejd.</p>',1)
+    local_lead=d["lead"].replace(" i hela Sverige","")
+    hero=hero.replace(f'<p class="lead">{e(d["lead"])}</p>',f'<p class="lead">{e(local_lead)} Ange postnumret för fastigheten i {e(place)} med omnejd.</p>',1)
     nav=service_nav([("#lokalt",f"Lokal vägledning"),("#pris","Pris och offert"),("#fragor","Vanliga frågor"),("#sa-fungerar-det","Så fungerar det")])
     source=f'<p class="source-links">Lokal information: <a href="{e(source_url)}" target="_blank" rel="noopener">{e(source_name)} →</a>. SaneraNu är en fristående förmedling, inte en kommunal tjänst eller samarbetspartner till källan.</p>'
     prep=''.join(f'<li>{e(x)}</li>' for x in d["prep"])
-    body=f"""<section class="b service-content" id="lokalt"><div class="w"><article class="service-article"><div class="article-block"><h2>{e(heading)}</h2><p>{e(guidance)}</p>{source}</div><div class="article-block"><h2>Förbered din förfrågan</h2><ul>{prep}</ul><p>Om du behöver hjälp snarast väljer du akut i formuläret. Vi försöker hitta rätt företag i {e(place)} eller omgivande område. Tillgång till utförare och jour beror på vilka företag som är anslutna och kan ta uppdraget.</p><p><a href="/{slug}/">Läs mer om {e(name.lower())} och vad arbetet innebär →</a></p>{source_links(d)}</div></article>{service_sidebar(t).replace('<h3>Hela Sverige</h3>',f'<h3>{e(place)} med omnejd</h3>').replace('<a href="/sanering/">Alla områden i Sverige →</a>',f'<a href="/sanering/{city}/">Alla tjänster i {e(place)} →</a>')}</div></section>"""
+    body=f"""<section class="b service-content" id="lokalt"><div class="w"><article class="service-article"><div class="article-block"><h2>{e(heading)}</h2><p>{e(guidance)}</p>{source}</div><div class="article-block"><h2>Om du behöver hjälp snarast</h2><p>Om du behöver hjälp snarast väljer du akut i formuläret. Vi försöker hitta rätt företag i {e(place)} eller omgivande område. Tillgång till utförare och jour beror på vilka företag som är anslutna och kan ta uppdraget.</p><p><a href="/{slug}/">Läs mer om {e(name.lower())} och vad arbetet innebär →</a></p>{source_links(d)}</div></article>{service_sidebar(t).replace('<h3>Hela Sverige</h3>',f'<h3>{e(place)} med omnejd</h3>').replace('<a href="/sanering/">Alla områden i Sverige →</a>',f'<a href="/sanering/{city}/">Alla tjänster i {e(place)} →</a>')}</div></section>"""
     # Distinct local question + relevant general questions, no duplicate FAQ markup.
     faq=[(q,answer)]+service_faq_data(t)[-2:]
-    return head(title,desc,path,ld)+hero+service_proof()+nav+body+service_price(t)+faq_section(t,faq)+service_process()+city_service_links(city,slug)+service_city_links(slug,city)+service_related(t)+service_end()+foot()
+    return head(title,desc,path,ld)+hero+service_proof()+nav+body+service_price(t)+faq_section(t,faq)+service_process()+city_service_links(city,slug)+service_city_links(slug,city)+service_guide_links(slug)+service_related(t)+service_end()+foot()
+
+# Knowledge bank: semantic category navigation, readable articles and relevant in-page forms.
+CSS += """
+.guide-intro{padding:53px 0 42px;background:#eeebe4;border-bottom:1px solid #dfded7}.guide-intro h1{max-width:22ch;font-size:clamp(2rem,4.2vw,3.8rem);line-height:1.04}.guide-intro p{max-width:63ch;color:var(--muted);font-size:1.1rem}.guide-intro .crumb{margin-bottom:20px}.guide-intro .guide-tag{color:var(--acc2);font-weight:750;font-size:.86rem;letter-spacing:.03em}.guide-cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.guide-cats a{border:1px solid #d5dad9;border-radius:8px;background:#fff;padding:7px 13px;font-size:.92rem;font-weight:650;text-decoration:none;color:var(--ink)}.guide-cats a:hover,.guide-cats a:focus-visible{border-color:var(--acc);color:var(--acc2)}.guide-index{padding:38px 0 55px}.guide-group{margin-bottom:39px;scroll-margin-top:94px}.guide-group h2{margin-bottom:17px}.guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.guide-card{display:flex;flex-direction:column;background:#fff;border:1px solid #dedfd9;border-radius:13px;overflow:hidden;text-decoration:none;color:var(--ink);height:100%;transition:border-color .15s,box-shadow .15s}.guide-card:hover{border-color:var(--acc);box-shadow:0 6px 22px #1220330c}.guide-card img{width:100%;height:160px;object-fit:cover;display:block}.guide-card-content{padding:19px;display:flex;flex-direction:column;flex:1;align-items:flex-start}.guide-card h3{font-size:1.2rem;line-height:1.25;margin:5px 0 10px}.guide-card p{color:var(--muted);line-height:1.5;font-size:.93rem;margin:0 0 15px}.guide-card .card-link{margin-top:auto;color:var(--acc2)}.guide-card small{color:var(--muted);font-size:.77rem;font-weight:650}.guide-featured .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.guide-featured .guide-card-content{padding:16px}.guide-featured .guide-card h3{font-size:1.08rem}.guide-featured .guide-card p{font-size:.87rem}.guide-featured .guide-card img{display:none}.guide-hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:35px;align-items:center}.guide-hero-grid figure{margin:0}.guide-hero-grid img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:13px}.guide-hero-grid figcaption{font-size:.72rem;color:var(--muted);padding:4px 0}.guide-body{padding:46px 0}.guide-layout{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:65px;align-items:start}.guide-prose{min-width:0;max-width:72ch}.guide-prose h2{font-size:1.54rem;margin:30px 0 10px;line-height:1.23;scroll-margin-top:100px}.guide-prose p{line-height:1.75;color:#354451;margin:0 0 15px}.guide-summary{background:#edf1f3;border-left:4px solid var(--acc);padding:19px 22px;border-radius:0 10px 10px 0;margin:0 0 25px}.guide-summary strong{display:block;margin-bottom:5px}.guide-summary p{margin:0!important}.guide-side{position:sticky;top:104px;display:grid;gap:15px}.guide-side section{background:#fff;border:1px solid #dedfd9;border-radius:13px;padding:20px}.guide-side h2{font-size:1.1rem}.guide-side p{font-size:.93rem;color:var(--muted)}.guide-side ul{list-style:none;padding:0;margin:12px 0;display:grid;gap:9px}.guide-side li{display:flex;gap:9px;font-size:.9rem;align-items:start}.guide-side li svg{width:19px;height:19px;color:var(--acc2);flex:none;margin-top:3px}.guide-side .btn{width:100%;justify-content:center;text-align:center}.guide-toc{display:grid;gap:7px;font-size:.92rem}.guide-toc a{color:var(--ink);text-underline-offset:3px}.guide-source-list{border-top:1px solid #ddd;padding-top:20px;margin-top:30px}.guide-source-list h2{margin-top:0;font-size:1.25rem}.guide-source-list ul{font-size:.9rem;padding-left:21px}.guide-source-list li{margin:7px 0}.guide-source-list a{overflow-wrap:anywhere}.guide-form-section{padding:42px 0;background:#eeebe4;border-block:1px solid #ddd}.guide-form-section .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}.guide-form-section .form{box-shadow:0 8px 26px #12203310}.guide-form-section p{color:var(--muted)}.guide-related{padding:38px 0}.guide-related .guide-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.guide-banner{display:flex;gap:25px;align-items:center;justify-content:space-between;margin:20px 0 0;background:#fff;border:1px solid #dedfd9;border-radius:13px;padding:20px}.guide-banner h2{font-size:1.25rem}.guide-banner p{margin:0;color:var(--muted);font-size:.94rem}.guide-banner .btn{flex:none}.guide-index .form{margin-top:0}
+@media(max-width:900px){.guide-grid,.guide-related .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.guide-layout{grid-template-columns:1fr;gap:25px}.guide-side{position:static;grid-template-columns:1fr 1fr}.guide-side section:last-child{order:-1}.guide-hero-grid,.guide-form-section .w{grid-template-columns:1fr;gap:22px}.guide-hero-grid img{max-height:300px}.guide-intro{padding:32px 0}.guide-prose{max-width:none}}
+@media(max-width:540px){.guide-grid,.guide-related .guide-grid,.guide-featured .guide-grid,.guide-side{grid-template-columns:1fr}.guide-card img{height:142px}.guide-intro h1{font-size:2.2rem}.guide-prose h2{font-size:1.35rem}.guide-body{padding:26px 0}.guide-banner{align-items:flex-start;flex-direction:column;gap:12px}.guide-hero-grid figure{display:none}.guide-form-section{padding:30px 0}.guide-card-content{padding:16px}}
+"""
+
+def guide_path(g):
+    return f'/kunskapsbank/{g["slug"]}/'
+
+def guide_img(g):
+    return (g["service"] or "sanering")+".webp"
+
+def guide_card(g,photo=True):
+    img=f'<img src="/{guide_img(g)}" alt="" width="600" height="400" loading="lazy" decoding="async">' if photo else ''
+    return f'<a class="guide-card" href="{guide_path(g)}">{img}<div class="guide-card-content"><small>{e(g["cat"])}</small><h3>{e(g["title"])}</h3><p>{e(g["desc"])}</p><span class="card-link">Läs guiden →</span></div></a>'
+
+def guide_form_section(g=None):
+    slug=g["service"] if g else None
+    h="Vill du få hjälp med ditt ärende?"
+    extra=f'<p><a href="/{slug}/">Läs mer om {e(BY_SLUG[slug]["namn"].lower())} →</a></p>' if slug else '<p>Osäker på vilken tjänst du behöver? Välj Annat i formuläret och beskriv problemet.</p>'
+    return f'<section class="guide-form-section"><div class="w"><div><h2>{h}</h2><p>Skicka en kostnadsfri förfrågan. Vi försöker hitta rätt specialist i ditt område. Du väljer själv om du vill gå vidare.</p>{extra}<p>Vid akuta ärenden försöker vi hitta ett företag med jour. Tillgänglighet kan variera.</p></div><div>{form(slug)}{JOUR}</div></div></section>'
+
+def guide_category_id(cat):
+    return "kategori-"+str(CATEGORIES.index(cat)+1)
+
+def knowledge_home():
+    cats=''.join(f'<a href="#{guide_category_id(c)}">{e(c)}</a>' for c in CATEGORIES)
+    groups=''.join(f'<section class="guide-group" id="{guide_category_id(c)}"><h2>{e(c)}</h2><div class="guide-grid">{"".join(guide_card(g) for g in GUIDES if g["cat"]==c)}</div></section>' for c in CATEGORIES)
+    path='/kunskapsbank/'
+    return head("Kunskapsbank – guider om sanering, skador och kostnader | SaneraNu","Praktiska guider om sanering, vattenskador, mögel, asbest, radon, ROT, försäkringar och offerter. Hitta rätt nästa steg.",path,[crumbs(("Kunskapsbank",path)),{"@context":"https://schema.org","@type":"CollectionPage","name":"SaneraNu kunskapsbank","url":SITE+path,"inLanguage":"sv-SE"}])+f'<section class="guide-intro"><div class="w"><div class="crumb"><a href="/">Start</a> / Kunskapsbank</div><h1>Kunskap när skadan är framme.</h1><p>Ta reda på vad du kan göra, när en specialist behövs och hur du jämför en offert. Här finns praktiska guider om skador, inomhusmiljö, byggnad och kostnader.</p><div class="guide-cats" aria-label="Kategorier">{cats}</div></div></section><section class="guide-index"><div class="w">{groups}</div></section>'+guide_form_section()+foot()
+
+def guide_page(g):
+    slug=g["service"]; path=guide_path(g)
+    image=guide_img(g); caption=SERVICE_DETAILS[slug]["photo"] if slug else "Illustrationsbild: fuktkontroll i en bostad."
+    schema={"@context":"https://schema.org","@type":"Article","headline":g["title"],"description":g["desc"],"url":SITE+path,"mainEntityOfPage":SITE+path,"image":SITE+"/"+image,"inLanguage":"sv-SE","datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@type":"Organization","name":BRAND,"url":SITE},"publisher":{"@type":"Organization","name":BRAND,"url":SITE}}
+    lead= f'<a class="acute-action" data-acute href="?akut=1#forfragan">{BOLT} Akut hjälp</a>' if g["urgent"] else '<a class="btn" href="#forfragan">Skicka förfrågan →</a>'
+    toc=''.join(f'<a href="#guide-del-{i}">{e(h)}</a>' for i,(h,p) in enumerate(g["sections"],1))
+    paragraphs=''.join(f'<section><h2 id="guide-del-{i}">{e(h)}</h2><p>{e(p)}</p></section>' for i,(h,p) in enumerate(g["sections"],1))
+    check=''.join(f'<li>{CHECK}<span>{e(v)}</span></li>' for v in g["check"])
+    links=''.join(f'<li><a href="{e(url)}" target="_blank" rel="noopener">{e(n)} →</a></li>' for n,url in g["sources"])
+    related=[BY_GUIDE[x] for x in g["related"]]
+    if len(related)<3:
+        for other in GUIDES:
+            if other["slug"]!=g["slug"] and other not in related and (other["cat"]==g["cat"] or other["service"]==slug): related.append(other)
+            if len(related)>=3: break
+    header=f'''<section class="guide-intro"><div class="w"><div class="crumb"><a href="/">Start</a> / <a href="/kunskapsbank/">Kunskapsbank</a> / {e(g["cat"])}</div><div class="guide-hero-grid"><div><span class="guide-tag">{e(g["cat"])}</span><h1>{e(g["title"])}</h1><p>{e(g["desc"])}</p><div class="hero-actions">{lead}<a class="quiet-link" href="#guide-del-1">Läs vidare ↓</a></div></div><figure><img src="/{image}" alt="{e(caption)}" width="600" height="400" fetchpriority="high"><figcaption>{e(caption)}</figcaption></figure></div></div></section>'''
+    body=f'''<section class="guide-body"><div class="w guide-layout"><article class="guide-prose"><div class="guide-summary"><strong>Kort svar</strong><p>{e(g["summary"])}</p></div>{paragraphs}<section class="guide-source-list"><h2>Källor och vidare läsning</h2><p>Publicerad 18 december 2026 av SaneraNu. Allmän vägledning, inte en individuell bedömning.</p><ul>{links}</ul></section></article><aside class="guide-side" aria-label="Snabbguide"><section><h2>På den här sidan</h2><nav class="guide-toc" aria-label="Artikelinnehåll">{toc}</nav></section><section><h2>Inför kontakt med ett företag</h2><ul>{check}</ul><a href="#forfragan" class="btn">Beskriv ditt ärende →</a><p>Kostnadsfri förfrågan. Ingen bokning.</p></section></aside></div></section>'''
+    more=f'<section class="guide-related"><div class="w"><div class="section-head"><h2>Läs också</h2><p><a href="/kunskapsbank/">Alla guider →</a></p></div><div class="guide-grid">{"".join(guide_card(x) for x in related[:3])}</div></div></section>'
+    result=head(g["title"]+" | SaneraNu",g["desc"],path,[crumbs(("Kunskapsbank","/kunskapsbank/"),(g["title"],path)),schema])
+    result=result.replace('property="og:type" content="website"','property="og:type" content="article"',1).replace(f'property="og:image" content="{SITE}/sanering.webp"',f'property="og:image" content="{SITE}/{image}"',1)
+    return result+header+body+guide_form_section(g)+more+foot()
+
+def service_guide_links(slug):
+    gs=[g for g in GUIDES if g["service"]==slug]
+    if not gs:
+        gs=[BY_GUIDE["jamfor-saneringsofferter"],BY_GUIDE["sanering-brf"]]
+    links=''.join(guide_card(g,False) for g in gs[:3])
+    return f'<section class="b guide-featured"><div class="w"><div class="section-head"><h2>Guider inför ditt uppdrag</h2><p><a href="/kunskapsbank/">Se hela kunskapsbanken →</a></p></div><div class="guide-grid">{links}</div></div></section>'
+
+def home_guide_links():
+    slugs=["vattenskada-vad-gor-jag","kostnad-mogelsanering","misstankt-asbest-renovering","jamfor-saneringsofferter"]
+    return '<div class="guide-featured"><div class="guide-grid">'+''.join(guide_card(BY_GUIDE[x],False) for x in slugs)+'</div></div><div class="guide-banner"><div><h2>Alla guider i kunskapsbanken</h2><p>Skador, fukt, byggmaterial, priser och försäkringar.</p></div><a class="btn" href="/kunskapsbank/">Till kunskapsbanken →</a></div>'
+
 
 def textsida(path, title, desc, body, noindex=False):
     return head(title, desc, path, noindex=noindex) + f'<section class="b"><div class="w prose">{body}</div></section>' + foot()
@@ -796,6 +863,9 @@ def main():
                           ("/villkor/", "Villkor | SaneraNu", "Villkor för att skicka en förfrågan via SaneraNu.", VILLKOR),
                           ("/integritet/", "Integritetspolicy | SaneraNu", "Så hanterar SaneraNu personuppgifter.", INTEGRITET)):
         page(p, textsida(p, ti, de, bo)); urls.append(p)
+    page("/kunskapsbank/", knowledge_home()); urls.append("/kunskapsbank/")
+    for guide in GUIDES:
+        path=guide_path(guide); page(path,guide_page(guide)); urls.append(path)
     # Gamla adresser från första versionen
     flytt("/skadedjur/", "https://avlusa.se/")
     for slug,name,län in REGIONS:
