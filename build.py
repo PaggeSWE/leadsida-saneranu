@@ -338,6 +338,10 @@ footer{background:#263746;color:#dce4e9;border-color:#425563}footer .logo{color:
 
 """
 
+CSS += '\n/* Optional statistics consent; compact and does not obstruct the form. */\n.sn-consent[hidden]{display:none!important}.sn-consent{position:fixed;z-index:1100;bottom:18px;left:18px;width:min(470px,calc(100% - 36px));padding:18px;background:#fff;color:#253746;border:1px solid #d6dfe4;border-radius:12px;box-shadow:0 12px 40px #25374629}.sn-consent h2{font-size:1.13rem;margin:0 0 7px}.sn-consent p{font-size:.87rem;line-height:1.45;margin:0 0 12px}.sn-consent a{color:inherit;text-decoration:underline}.sn-consent-actions{display:flex;gap:8px;flex-wrap:wrap}.sn-consent-actions button{flex:1;min-width:130px;border:1px solid #37546a;border-radius:7px;background:#fff;color:#253746;font:inherit;font-weight:650;padding:10px;cursor:pointer}.sn-consent-actions button:hover,.sn-consent-actions button:focus-visible{background:#edf1f3}.sn-cookie-settings{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0;text-align:left}.sn-consent-actions button:focus-visible,.sn-cookie-settings:focus-visible{outline:2px solid #C94C28;outline-offset:3px}@media(max-width:600px){.sn-consent{bottom:76px;left:10px;width:calc(100% - 20px);padding:13px}.sn-consent p{font-size:.8rem}}\n'
+
+ANALYTICS_JS = '\n(function(){"use strict";\n var ID="G-9JCTLZPDXS",KEY="sn_statistics_v1",MAX_AGE=180*864e5,loaded=false,allowed=false,layer=window.snAnalyticsLayer||(window.snAnalyticsLayer=[]);\n var panel=document.getElementById("sn-consent");if(!panel)return;\n var deny=panel.querySelector("[data-sn-deny]"),accept=panel.querySelector("[data-sn-accept]"),settings=document.querySelectorAll("[data-sn-settings]");\n function read(){try{var v=JSON.parse(localStorage.getItem(KEY)||"null");return v&&Date.now()-v.time<MAX_AGE&&(v.choice==="yes"||v.choice==="no")?v.choice:null;}catch(e){return null;}}\n function remember(choice){try{localStorage.setItem(KEY,JSON.stringify({choice:choice,time:Date.now()}));}catch(e){}}\n function tag(){layer.push(arguments);}\n function cleanLocation(){return "https://saneranu.se"+location.pathname;}\n function cleanReferrer(){try{return document.referrer?new URL(document.referrer).origin:"";}catch(e){return "";}}\n function start(){\n  allowed=true;window["ga-disable-"+ID]=false;if(loaded)return;loaded=true;\n  tag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});\n  tag("consent","update",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});\n  tag("js",new Date());\n  tag("config",ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,allow_enhanced_conversions:false,page_location:cleanLocation(),page_referrer:cleanReferrer(),page_title:document.title,cookie_expires:15552000,cookie_update:false});\n  tag("event","page_view",{send_to:ID,page_location:cleanLocation(),page_referrer:cleanReferrer(),page_title:document.title});\n  var script=document.createElement("script");script.async=true;script.src="https://www.googletagmanager.com/gtag/js?id="+ID+"&l=snAnalyticsLayer";document.head.appendChild(script);\n }\n function clearCookies(){document.cookie.split(";").forEach(function(c){var name=c.split("=")[0].trim();if(/^_ga(?:_|$)/.test(name)){["","; domain="+location.hostname,"; domain=.saneranu.se"].forEach(function(domain){document.cookie=name+"=; path=/; max-age=0"+domain;});}});}\n window.snStatisticsAllowed=function(){return allowed;};\n window.snAnalyticsEvent=function(name,step){\n  if(!allowed||!loaded)return;\n  if(!/^(saneranu_form_start|saneranu_form_step_completed|saneranu_lead_success|saneranu_lead_error)$/.test(name))return;\n  var params={send_to:ID,page_location:cleanLocation(),page_referrer:cleanReferrer()};if(Number.isInteger(step)&&step>=1&&step<=4)params.form_step=step;\n  tag("event",name==="saneranu_lead_success"?"generate_lead":name,params);\n };\n function choose(choice){remember(choice);panel.hidden=true;\n  if(choice==="yes"){start();return;}\n  allowed=false;window["ga-disable-"+ID]=true;try{sessionStorage.removeItem("snk");}catch(e){}clearCookies();\n  if(loaded){location.reload();}\n }\n accept.addEventListener("click",function(){choose("yes");});\n deny.addEventListener("click",function(){choose("no");});\n settings.forEach(function(el){el.addEventListener("click",function(){panel.hidden=false;accept.focus();});});\n var choice=read();if(choice==="yes")start();else if(choice!=="no")panel.hidden=false;\n})();\n'
+
 JS = r"""
 (function(){"use strict";
 var WEBHOOK="https://vapelarm.app.n8n.cloud/webhook/leadsidor";
@@ -346,14 +350,14 @@ function kalla(){var r=document.referrer||"",q=new URLSearchParams(location.sear
  if(/^(email|newsletter|referral|partner|social|organic[-_ ]?social)$/.test(medium))return"hanvisning";
  if(!r)return"direkt";
  try{var h=new URL(r).hostname.toLowerCase();if(h===location.hostname||h==="www.saneranu.se"||h==="saneranu.se")return"intern";if(/(^|\.)google\.(se|com|co\.uk|no|dk|fi)$/.test(h))return"google-organisk";if(/(^|\.)bing\.com$/.test(h))return"bing-organisk";if(/(^|\.)(duckduckgo\.com|yahoo\.com|ecosia\.org|yandex\.com|yandex\.ru)$/.test(h))return"annan-sokmotor";return"hanvisning";}catch(x){return"okand";}}
-try{if(!sessionStorage.getItem("snk"))sessionStorage.setItem("snk",kalla());}catch(x){}
+try{if(window.snStatisticsAllowed&&window.snStatisticsAllowed()&&!sessionStorage.getItem("snk"))sessionStorage.setItem("snk",kalla());}catch(x){}
 var f=document.getElementById("lead");if(!f)return;
-// Local event contract only: no tag, pixel, analytics request or visitor ID.
+// Local event contract; optional analytics forwards only approved event names and step numbers.
 // Events contain no contact information, postcodes, descriptions or query strings.
 var measuredSteps={};
 function measurement(event,step){
  try{var item={event:event};if(typeof step==="number")item.form_step=step;
-  var layer=window.dataLayer||(window.dataLayer=[]);if(typeof layer.push==="function")layer.push(item);
+  var layer=window.dataLayer||(window.dataLayer=[]);if(typeof layer.push==="function")layer.push(item);if(typeof window.snAnalyticsEvent==="function")window.snAnalyticsEvent(event,step);
  }catch(ignore){}
 }
 var st=f.querySelector(".fs"),sending=false,roll=f.querySelector("#f-roll"),tip=f.querySelector("#roll-tip");
@@ -403,7 +407,7 @@ f.addEventListener("submit",function(ev){ev.preventDefault();if(sending)return;
   postnummer:pnr,ort:pnr,namn:d.namn,telefon:d.telefon,epost:d.epost,webbplats:d.webbplats||"",
   meddelande:(d.tidsram==="Akut"?"AKUT ÄRENDE – önskar kontakt med företag med jour.\n":"")+"Roll: "+d.roll+"\nFörsäkringsärende: "+(d.forsakring||"Vet ej")+"\nFår skickas till: "+(d.tva?"upp till två företag":"ett företag")+"\n"+(d.problemplats?"Typ av problem: "+d.problemplats+"\n":"")+"\n"+d.meddelande,
   domain:location.hostname||"saneranu.se",sida:location.pathname};
- try{p.kalla=sessionStorage.getItem("snk")||kalla();}catch(x){p.kalla=kalla();}
+ try{p.kalla=(window.snStatisticsAllowed&&window.snStatisticsAllowed()&&sessionStorage.getItem("snk"))||kalla();}catch(x){p.kalla=kalla();}
  sending=true;var b=f.querySelector("button[type=submit]");b.disabled=true;if(back)back.disabled=true;if(edit)edit.disabled=true;f.querySelectorAll("input[name=tidsram]").forEach(function(el){el.disabled=true;});b.textContent="Skickar…";st.className="fs";st.textContent="";
  fetch(WEBHOOK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)})
  .then(function(r){if(!r.ok)throw 0;measurement("saneranu_lead_success");
@@ -440,7 +444,7 @@ def head(title, desc, path, ld=None, noindex=False):
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{path}">{rob}
 <meta name="theme-color" content="#F7F6F1"><meta property="og:type" content="website"><meta property="og:locale" content="sv_SE">
 <meta property="og:image" content="{og_image}"><meta property="og:site_name" content="{BRAND}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{SITE}{path}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=15">{ldj}</head><body>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css?v=16">{ldj}</head><body>
 <header class="top"><div class="w"><a class="logo" href="/" aria-label="SaneraNu – startsidan">{LOGO}<span>sanera<b>nu.</b></span></a>
 <nav class="nav" aria-label="Huvudmeny"><a href="/#tjanster">Tjänster</a><a href="/#sa-fungerar-det">Så fungerar det</a><a href="/kunskapsbank/">Pris &amp; kunskap</a><a href="/sanering/">Områden</a><a href="/for-foretag/">För företag</a><a class="acute-nav" data-acute href="/?akut=1#forfragan">Akut hjälp</a><a class="btn s" href="{"/#forfragan" if path in ("/om/","/for-foretag/","/kontakt/","/villkor/","/integritet/","/404.html") else "#forfragan"}">Skicka förfrågan</a></nav></div></header><main id="main">'''
 
@@ -450,9 +454,9 @@ def foot():
     return f'''</main><div class="mcta"><a class="btn" href="/#forfragan">Skicka förfrågan</a></div>
 <footer><div class="w"><div class="cols"><div><a class="logo" href="/">{LOGO}<span>sanera<b>nu.</b></span></a>
 <p>SaneraNu tar emot saneringsförfrågningar från hela Sverige och försöker hitta rätt företag i ditt område. Vi utför inga saneringar själva, och en förfrågan är inte en bokning.</p>
-<ul><li><a href="/om/">Om förmedlingen</a></li><li><a href="/#partnerkrav">Våra partnerkrav</a></li><li><a href="/#fragor">Vanliga frågor</a></li><li><a href="/kunskapsbank/">Kunskapsbank</a></li><li><a href="/for-foretag/">För saneringsföretag</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/villkor/">Villkor</a></li><li><a href="/integritet/">Integritetspolicy</a></li></ul></div>
+<ul><li><a href="/om/">Om förmedlingen</a></li><li><a href="/#partnerkrav">Våra partnerkrav</a></li><li><a href="/#fragor">Vanliga frågor</a></li><li><a href="/kunskapsbank/">Kunskapsbank</a></li><li><a href="/for-foretag/">För saneringsföretag</a></li><li><a href="/kontakt/">Kontakt</a></li><li><a href="/villkor/">Villkor</a></li><li><a href="/integritet/">Integritetspolicy</a></li><li><button type="button" class="sn-cookie-settings" data-sn-settings>Statistikinställningar</button></li></ul></div>
 <div><h3>Tjänster</h3><ul class="foot-services">{tj}</ul></div><div><h3>Områden</h3><ul>{lok}</ul></div></div>
-<p style="margin-top:28px">© 2026 SaneraNu</p></div></footer><script src="/site.js?v=9" defer></script></body></html>'''
+<p style="margin-top:28px">© 2026 SaneraNu</p></div></footer><section id="sn-consent" class="sn-consent" hidden aria-labelledby="sn-consent-title"><h2 id="sn-consent-title">Vill du tillåta besöksstatistik?</h2><p>Vi använder valfri Google Analytics-statistik för att förbättra webbplatsen och formuläret. Du kan använda alla funktioner utan att godkänna. <a href="/integritet/">Läs mer</a>.</p><div class="sn-consent-actions"><button type="button" data-sn-deny>Nej tack</button><button type="button" data-sn-accept>Tillåt statistik</button></div></section><script src="/analytics.js?v=1" defer></script><script src="/site.js?v=10" defer></script></body></html>'''
 
 # Local content is written for concrete request situations, without claiming verified local demand.
 LOKALT = {
@@ -903,14 +907,14 @@ INTEGRITET = '''<h1>Integritetspolicy</h1><p>Här beskriver vi hur SaneraNu hant
 <h2>Varför och med vilket stöd</h2><p>För att hantera din förfrågan, matcha den med ett saneringsföretag och kontakta dig om det behövs. Den rättsliga grunden är ditt samtycke, som du lämnar när du skickar formuläret. Du kan när som helst återkalla det.</p>
 <h2>Mottagare</h2><p>Ett saneringsföretag som kan ta uppdraget, och om du har valt det ytterligare ett. Företaget blir själv ansvarigt för de uppgifter det tar emot. Vi använder även leverantörer för drift och e-post som behandlar uppgifterna för vår räkning. Vi säljer inte dina uppgifter och använder dem inte för annan marknadsföring.</p>
 <h2>Hur länge</h2><p>Förfrågningar sparas i högst 12 månader och raderas sedan.</p>
-<h2>Intresseanmälan från saneringsföretag</h2><p>Partnerformuläret skapar ett mejlutkast lokalt i din webbläsare. Om du väljer att skicka mejlet behandlar vi företags- och kontaktuppgifter för att svara på intresseanmälan och bedöma ett möjligt samarbete. Lämna inte kunduppgifter eller känsliga personuppgifter. Kontakta oss vid frågor eller för att begära radering.</p><h2>Kakor och statistik</h2><p>Webbplatsen använder inga spårningskakor eller externa analysverktyg. En grov kategori för hur du hittade sidan (till exempel organisk sökning, annons eller hänvisning) kan sparas i webbläsarens sessionslagring och följer med om du skickar en förfrågan, tillsammans med sidans adress utan sökparametrar. Formuläret skapar också lokala tekniska händelser för formulärsteg och resultat; dessa skickas inte till någon analystjänst.</p>
+<h2>Intresseanmälan från saneringsföretag</h2><p>Partnerformuläret skapar ett mejlutkast lokalt i din webbläsare. Om du väljer att skicka mejlet behandlar vi företags- och kontaktuppgifter för att svara på intresseanmälan och bedöma ett möjligt samarbete. Lämna inte kunduppgifter eller känsliga personuppgifter. Kontakta oss vid frågor eller för att begära radering.</p><h2>Kakor och statistik</h2><p>Med ditt frivilliga godkännande använder vi Google Analytics 4 för att mäta besök och formulärsteg. Google kan då behandla kakidentifierare, tekniska uppgifter om webbläsare och besök, sidans adress och hänvisande webbplats samt om formulärsteg slutförts. Våra anpassade statistikhändelser innehåller inga kontaktuppgifter eller fritext. Google Analytics laddas inte om du avstår. Annonsanpassning och Google Signals är avstängda i webbplatsens mätkod. Statistikvalet sparas lokalt i upp till 180 dagar; du kan när som helst ändra det via Statistikinställningar i sidfoten. En grov källa (till exempel organisk sökning) kan följa med din förfrågan; med statistikgodkännande sparas källan även under besöket. Förfrågningar fungerar oberoende av statistikvalet. Läs mer om <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Googles databehandling</a>.</p>
 <h2>Dina rättigheter</h2><p>Du har rätt att begära tillgång, rättelse eller radering, att invända och att återkalla ditt samtycke. Mejla oss. Du kan också klaga hos Integritetsskyddsmyndigheten (IMY).</p>'''
 
 def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
-    for name, body in (("site.css", CSS.strip()), ("site.js", JS.strip()), ("favicon.svg", FAV)):
+    for name, body in (("site.css", CSS.strip()), ("site.js", JS.strip()), ("analytics.js", ANALYTICS_JS.strip()), ("favicon.svg", FAV)):
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as fh:
             fh.write(body)
     asset = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sanering.webp")
