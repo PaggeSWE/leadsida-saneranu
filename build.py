@@ -6,10 +6,52 @@ from content import TJANSTER, OMR, LOKALT
 from national import NEW_SERVICES, NEW_DETAILS, NEW_CONTEXT, RELATED, PRIMARY, GROUPS, COUNTIES, REGIONS, ASSETS
 import base64
 from local_seo import DATA as LOCAL_DATA, ALL as LOCAL_ALL
-from knowledge import GUIDES, BY_GUIDE, CATEGORIES
+from knowledge import GUIDES, BY_GUIDE, CATEGORIES, guide, FHM as FHM_SOURCE, RAD2, OVK2, PCB as PCB_SOURCE, KOV as KOV_SOURCE
 import partner
 TJANSTER = TJANSTER + NEW_SERVICES
 BY_SLUG = {t["slug"]:t for t in TJANSTER}
+
+# Demand-led editorial content: Keyword Planner Sweden, December 2026.
+# New guides retain the existing service codes and lead intake.
+KRYPG = ("Boverket – fuktrisker med krypgrund","https://www.boverket.se/sv/byggande/forebygg-fel-brister-skador/risker-byggande/risker-fuktskador/fuktrisker-for-grund/krypgrund/")
+DEMAND_GUIDES = [
+ guide("avfuktning-krypgrund","Avfuktning av krypgrund – utredning, installation och kostnad","Fukt och inomhusmiljö","fuktutredning",
+ "Fukt i krypgrunden? Läs vad en fuktutredning och en offert på avfuktning bör innehålla. Skicka en förfrågan om hjälp med krypgrunden.",
+ "Börja med att få fuktkällan och befintliga skador bedömda. Be en specialist jämföra åtgärdsalternativ och ta reda på om installation och uppföljning kan ingå.",
+ [("Varför kan krypgrunden bli fuktig?","En uteluftsventilerad krypgrund kan få förhöjd fukt när varm uteluft kyls av i det svalare utrymmet. Fukt från marken eller vatten utifrån kan också behöva undersökas. Be utredaren skilja mellan möjliga fuktkällor."),
+ ("När räcker inte en avfuktare?","Om material redan är påverkat eller vatten kommer in behöver en fackperson bedöma om andra åtgärder också behövs. Ett köp av en avfuktare är inte samma sak som en färdig utredning eller sanering."),
+ ("Vad kostar avfuktning av krypgrund?","Be om separata poster för inspektion, eventuell behandling av material, utrustning, installation, elarbete, uppföljning och återkommande drift. Grundens storlek och åtkomst påverkar kalkylen. Jämför samma omfattning i olika offerter."),
+ ("Så beskriver du ditt uppdrag","Ange att det gäller krypgrund och om du vill ha en fuktutredning, en bedömning av befintlig avfuktare eller förslag på installation. SaneraNu försöker hitta rätt företag; vi kan inte lova att installation erbjuds i ditt område.")],
+ ["Grundens ungefärliga storlek och åtkomst","Lukt, synliga förändringar eller tidigare fuktrapport","Eventuell befintlig avfuktare","Om du vill ha utredning eller offert på åtgärd"],[KRYPG,KOV_SOURCE],["fuktutredning-eller-sanering","kostnad-mogelsanering"]),
+ guide("svartmogel-sanering","Svartmögel – när behövs professionell sanering?","Fukt och inomhusmiljö","mogelsanering",
+ "Svarta fläckar i badrum, på vind eller trä? Så skiljer du en ytlig missfärgning från ett problem som behöver undersökas och jämför en saneringsoffert.",
+ "Utseendet räcker inte för att avgöra vad en missfärgning är eller vilken åtgärd som behövs. Beskriv fuktförhållanden, plats och omfattning för företaget.",
+ [("På vilka ytor har det uppstått?","Ange om du sett fläckarna på fog, vägg, trä, tak eller bakom inredning. En specialist kan behöva bedöma både materialet och den bakomliggande orsaken."),
+ ("När bör jag begära en bedömning?","Återkommande missfärgningar, problem efter en läcka eller förändringar på svårtillgängliga byggnadsdelar är skäl att efterfråga en utredning. Undvik att bearbeta material innan du vet vad som orsakat problemet."),
+ ("Frågor för en offert på svartmögelsanering","Be utföraren förklara vad som ska undersökas, vilka material som berörs, om sanering eller materialbyte föreslås och hur resultatet kan följas upp. Begär ett pris för den definierade arbetsomfattningen."),
+ ("Vad behöver företaget veta?","Beskriv var problemet finns, om det återkommer och om en fuktskada tidigare konstaterats. Du kan ange om det gäller snabb hjälp eller en planerad bedömning. Lämna inte medicinska uppgifter i formuläret.")],
+ ["Utrymme och material","Hur länge fläckarna funnits","Om problemet återkommit","Tidigare fuktutredning eller reparation"],[FHM_SOURCE,KOV_SOURCE],["tecken-pa-mogel","kostnad-mogelsanering","avfuktning-krypgrund"]),
+ guide("kostnad-radonsanering","Vad kostar radonsanering? Så jämför du offerter","Pris och offert","radonsanering",
+ "Jämför radonsaneringens kostnad utifrån mätning, radonkälla, åtgärd, installation och efterkontroll. Skicka en kostnadsfri förfrågan.",
+ "Priset kan inte bedömas enbart utifrån ett radonvärde. Be om ett förslag som förklarar källan, åtgärdens omfattning och hur resultatet ska följas upp.",
+ [("Vad ska föregå en offert?","Samla mätprotokoll, byggnadstyp och tidigare åtgärder. Låt specialisten bedöma om ytterligare mätning eller undersökning behövs innan priset fastställs."),
+ ("Jämför föreslagna åtgärder","En åtgärd mot markradon behöver inte vara lämplig om källan i stället är ett byggmaterial. Be om motivering för vilken metod som föreslås och vilka ingrepp den kräver."),
+ ("Kostnader utöver själva installationen","Fråga om projektering, installation, eventuella bygg- och elarbeten, service och löpande drift. Be att tillägg och vad som inte ingår anges skriftligt."),
+ ("Vad ska dokumenteras efteråt?","Fråga hur utföraren följer upp resultatet, om ny mätning ingår och vad som händer om åtgärden inte uppnår det resultat som avtalats.")],
+ ["Mätprotokoll och mätperiod","Villa, BRF eller annan fastighet","Eventuell tidigare radonåtgärd","Önskad tidplan"],[RAD2,KOV_SOURCE],["hog-radonhalt","jamfor-saneringsofferter"]),
+ guide("ventilationsrengoring-villa","Ventilationsrengöring i villa – tjänst och pris","Fukt och inomhusmiljö","ventilationssanering",
+ "Behöver ventilationskanalerna rengöras? Läs skillnaden mellan rengöring, service och sanering och vad en offert bör omfatta.",
+ "Beskriv om du önskar vanligt underhåll, felsökning av lukt och luftflöden eller sanering efter en skada. Företaget behöver bedöma vilket uppdrag som är relevant.",
+ [("Vilket ventilationssystem gäller det?","Ange om du vet vilken typ av system huset har och om det finns servicehandlingar. Det underlättar bedömningen av vilka kanaler och komponenter som kan behöva kontrolleras."),
+ ("Rengöring är inte alltid sanering","Vid normalt underhåll efterfrågas rengöring och service. Vid förorening efter exempelvis brand eller fuktskada kan en annan kompetens och arbetsomfattning behövas. Lukt kan också ha andra orsaker än smuts i kanalerna."),
+ ("Vad kostar ventilationsrengöring?","Be om en specificerad offert för de kanaler, don och komponenter som ingår, eventuell kontroll av luftflöden samt tillägg för svår åtkomst. Fråga om återställning, injustering eller rapport ingår."),
+ ("Skicka rätt förfrågan","Välj ventilation och skriv om det gäller rengöring i villa, service eller skadesanering. SaneraNu försöker matcha förfrågan till en lämplig utförare; vanlig rengöring och service erbjuds bara om en relevant partner finns.")],
+ ["Systemtyp om den är känd","Antal rum och fastighetstyp","Underhåll, luktproblem eller skada","Tidigare serviceprotokoll"],[OVK2,KOV_SOURCE],["ventilation-ovk","lukt-i-bostaden"])
+]
+for g in DEMAND_GUIDES:
+    g["published"]="2026-12-21"
+    GUIDES.append(g)
+    BY_GUIDE[g["slug"]]=g
 CITIES = [("stockholm","Stockholm","Stockholms län")] + REGIONS
 CITY_NAMES = {slug:name for slug,name,_ in CITIES}
 CITY_REGIONS = {slug:region for slug,_,region in CITIES}
@@ -589,6 +631,19 @@ for service in TJANSTER:
 for slug, detail in SERVICE_DETAILS.items():
     detail["lead"] = detail["lead"].replace("Stockholms län", "hela Sverige")
 
+SEO_SERVICE = {
+ "fuktutredning": ("Fuktutredning & avfuktning av krypgrund | SaneraNu","Fukt i krypgrund, källare eller vind? Begär hjälp med fuktutredning och bedömning av avfuktning. Kostnadsfri förfrågan i hela Sverige.","Fukt i krypgrund eller källare?","Fuktfläckar, lukt eller fukt i krypgrunden? Beskriv om du behöver en utredning, bedömning av avfuktning eller åtgärdsförslag. Vi försöker hitta rätt företag.","Avfuktning av krypgrund: vad behöver du hjälp med?","En fuktutredning kan ge underlag för val av åtgärd. Ange om du söker hjälp med en befintlig avfuktare eller en installation, så kan vi försöka matcha uppdraget med en utförare som erbjuder rätt tjänst. <a href='/kunskapsbank/avfuktning-krypgrund/'>Läs vår guide om avfuktning av krypgrund och kostnad</a>."),
+ "mogelsanering": ("Mögelsanering & svartmögel – pris och hjälp | SaneraNu","Svartmögel, mögellukt eller mögel på vind och i källare? Jämför vad en mögelsanering kan omfatta och skicka en gratis förfrågan.","Mögel och svartmögel.","Har du upptäckt fläckar, svartmögel eller mögellukt i bostad, vind eller krypgrund? Vi försöker hitta ett företag som bedömer skadan och föreslår lämpliga åtgärder.","När svartmögel behöver bedömas","Färgen på en fläck avgör inte vad den består av eller hur den ska åtgärdas. Beskriv utrymme, material och om problemet återkommer. <a href='/kunskapsbank/svartmogel-sanering/'>Läs mer om svartmögel och när professionell sanering kan behövas</a>."),
+ "radonsanering": ("Radonsanering – kostnad, utredning och åtgärder | SaneraNu","Behöver du radonsanering i villa eller flerbostadshus? Se vad som påverkar kostnaden och skicka en förfrågan om hjälp med radon.","Åtgärder mot radon.","Har en radonmätning visat förhöjda värden? Beskriv fastighet och mätresultat så försöker vi hitta en specialist som kan bedöma rätt åtgärd.","Vad ingår i en radonsaneringsoffert?","Be om en specificering av utredning, åtgärd, installation och eventuell uppföljande mätning. <a href='/kunskapsbank/kostnad-radonsanering/'>Se vår guide om radonsaneringens kostnad</a>."),
+ "ventilationssanering": ("Ventilationssanering & ventilationsrengöring | SaneraNu","Rengöring av ventilationskanaler, lukt eller förorening efter skada? Beskriv behovet och skicka en förfrågan om hjälp i din villa eller fastighet.","Rengöring eller sanering?","Behöver du rengöring av ventilationskanaler i villa, eller sanering efter en skada? Beskriv behovet så försöker vi hitta ett företag som kan bedöma rätt åtgärd.","Ventilationsrengöring i villa eller fastighet","Rengöring, service och skadesanering är olika uppdrag. Ange systemtyp om du känner till den och om det gäller underhåll eller en förorening. Vi matchar rutinunderhåll endast om en relevant utförare finns. <a href='/kunskapsbank/ventilationsrengoring-villa/'>Läs om ventilationsrengöring i villa och vad priset påverkas av</a>."),
+ "pcbsanering": ("PCB-sanering – fogmassor, inventering och offert | SaneraNu","PCB i fog- eller golvmassa? Beskriv inventeringsresultat, byggnad och omfattning. Skicka en förfrågan om PCB-sanering för fastigheten.","PCB i byggnad och fogmassa.","Behöver ni bedöma eller sanera PCB i en fastighet? Ange om det finns en inventering, vilka byggnadsdelar som berörs och vilken tidplan ni har.","PCB-sanering för fastighetsägare och BRF","Ange byggnadens adressområde, vilket underlag som finns, ungefärlig omfattning och tillträdesförutsättningar. Be företaget förklara hur arbetet, eventuella skyddsåtgärder, dokumentation och avfallshantering avgränsas. <a href='/kunskapsbank/pcb-fogmassa/'>Läs guiden om PCB i fogmassa</a>."),
+ "oljesanering": ("Oljesanering – oljespill i mark eller fastighet | SaneraNu","Behöver du hjälp med oljespill, oljeläckage eller förorenad mark? Beskriv plats och omfattning så försöker vi hitta en miljösaneringsspecialist.","Oljespill och förorenade ytor.","Gäller det oljespill på mark, i en lokal eller i en fastighet? Beskriv ärendet och om det är akut så försöker vi hitta en lämplig specialist.","Underlag för oljesanering","Beskriv om spillet är nytt eller gammalt, vilken yta eller mark som berörs och om ansvariga redan har kontaktats. En utförare behöver bedöma omfattning, provtagning och vilka åtgärder som kan ingå innan pris lämnas.")
+}
+for slug,(title,desc,sub,lead,heading,body) in SEO_SERVICE.items():
+    BY_SLUG[slug]["desc"]=desc
+    SERVICE_DETAILS[slug]["sub"]=sub
+    SERVICE_DETAILS[slug]["lead"]=lead
+
 
 def service_hero(t=None, local=False):
     if t:
@@ -673,9 +728,12 @@ def tjanst(t):
         ident=' id="arbete"' if i==0 else ''
         blocks.append(f'<div class="article-block"{ident}><h2>{e(h)}</h2>{b}</div>')
     local_link = f'<a href="/{slug}/stockholm/">Se hur vi förmedlar {e(t["namn"].lower())} i Stockholm.</a>' if slug in LOKALT else '<a href="/sanering/">Se vilka områden vi tar emot förfrågningar från.</a>'
+    if slug in SEO_SERVICE:
+        _,_,_,_,heading,body=SEO_SERVICE[slug]
+        blocks.insert(1, f'<div class="article-block"><h2>{e(heading)}</h2><p>{body}</p></div>')
     blocks.append(f'<div class="article-block"><h2>Hitta rätt nästa steg</h2><p>{d["next"]} {local_link}</p>{source_links(d)}</div>')
     nav=service_nav([("#arbete","Vad ingår?"),("#pris","Pris och offert"),("#sa-fungerar-det","Så fungerar det"),("#fragor","Vanliga frågor")])
-    title=f'{t["namn"]} – kostnad, hjälp och förfrågan | SaneraNu'
+    title=SEO_SERVICE[slug][0] if slug in SEO_SERVICE else f'{t["namn"]} – kostnad, hjälp och förfrågan | SaneraNu'
     return head(title,t["desc"],path,ld)+service_hero(t)+service_proof()+nav+f'<section class="b service-content"><div class="w"><article class="service-article">{"".join(blocks)}</article>{service_sidebar(t)}</div></section>'+service_price(t)+service_process()+faq_section(t,faq)+service_city_links(slug)+service_guide_links(slug)+service_related(t)+service_end()+foot()
 
 def lokal(t):
@@ -767,7 +825,9 @@ def knowledge_home():
 def guide_page(g):
     slug=g["service"]; path=guide_path(g)
     image=guide_img(g); caption=SERVICE_DETAILS[slug]["photo"] if slug else "Illustrationsbild: fuktkontroll i en bostad."
-    schema={"@context":"https://schema.org","@type":"Article","headline":g["title"],"description":g["desc"],"url":SITE+path,"mainEntityOfPage":SITE+path,"image":SITE+"/"+image,"inLanguage":"sv-SE","datePublished":"2026-12-18","dateModified":"2026-12-18","author":{"@type":"Organization","name":BRAND,"url":SITE},"publisher":{"@type":"Organization","name":BRAND,"url":SITE}}
+    published=g.get("published","2026-12-18")
+    pub_label="21 december 2026" if published=="2026-12-21" else "18 december 2026"
+    schema={"@context":"https://schema.org","@type":"Article","headline":g["title"],"description":g["desc"],"url":SITE+path,"mainEntityOfPage":SITE+path,"image":SITE+"/"+image,"inLanguage":"sv-SE","datePublished":published,"dateModified":published,"author":{"@type":"Organization","name":BRAND,"url":SITE},"publisher":{"@type":"Organization","name":BRAND,"url":SITE}}
     lead= f'<a class="acute-action" data-acute href="?akut=1#forfragan">{BOLT} Akut hjälp</a>' if g["urgent"] else '<a class="btn" href="#forfragan">Skicka förfrågan →</a>'
     toc=''.join(f'<a href="#guide-del-{i}">{e(h)}</a>' for i,(h,p) in enumerate(g["sections"],1))
     paragraphs=''.join(f'<section><h2 id="guide-del-{i}">{e(h)}</h2><p>{e(p)}</p></section>' for i,(h,p) in enumerate(g["sections"],1))
@@ -780,6 +840,7 @@ def guide_page(g):
             if len(related)>=3: break
     header=f'''<section class="guide-intro"><div class="w"><div class="crumb"><a href="/">Start</a> / <a href="/kunskapsbank/">Kunskapsbank</a> / {e(g["cat"])}</div><div class="guide-hero-grid"><div><span class="guide-tag">{e(g["cat"])}</span><h1>{e(g["title"])}</h1><p>{e(g["desc"])}</p><div class="hero-actions">{lead}<a class="quiet-link" href="#guide-del-1">Läs vidare ↓</a></div></div><figure><img src="/{image}" alt="{e(caption)}" width="600" height="400" fetchpriority="high"><figcaption>{e(caption)}</figcaption></figure></div></div></section>'''
     body=f'''<section class="guide-body"><div class="w guide-layout"><article class="guide-prose"><div class="guide-summary"><strong>Kort svar</strong><p>{e(g["summary"])}</p></div>{paragraphs}<section class="guide-source-list"><h2>Källor och vidare läsning</h2><p>Publicerad 18 december 2026 av SaneraNu. Allmän vägledning, inte en individuell bedömning.</p><ul>{links}</ul></section></article><aside class="guide-side" aria-label="Snabbguide"><section><h2>På den här sidan</h2><nav class="guide-toc" aria-label="Artikelinnehåll">{toc}</nav></section><section><h2>Inför kontakt med ett företag</h2><ul>{check}</ul><a href="#forfragan" class="btn">Beskriv ditt ärende →</a><p>Kostnadsfri förfrågan. Ingen bokning.</p></section></aside></div></section>'''
+    body=body.replace("18 december 2026",pub_label)
     more=f'<section class="guide-related"><div class="w"><div class="section-head"><h2>Läs också</h2><p><a href="/kunskapsbank/">Alla guider →</a></p></div><div class="guide-grid">{"".join(guide_card(x) for x in related[:3])}</div></div></section>'
     result=head(g["title"]+" | SaneraNu",g["desc"],path,[crumbs(("Kunskapsbank","/kunskapsbank/"),(g["title"],path)),schema])
     result=result.replace('property="og:type" content="website"','property="og:type" content="article"',1).replace(f'property="og:image" content="{SITE}/sanering.webp"',f'property="og:image" content="{SITE}/{image}"',1)
@@ -787,13 +848,14 @@ def guide_page(g):
 
 def service_guide_links(slug):
     gs=[g for g in GUIDES if g["service"]==slug]
+    gs.sort(key=lambda g: g.get("published","2026-12-18"), reverse=True)
     if not gs:
         gs=[BY_GUIDE["jamfor-saneringsofferter"],BY_GUIDE["sanering-brf"]]
     links=''.join(guide_card(g,False) for g in gs[:3])
     return f'<section class="b guide-featured"><div class="w"><div class="section-head"><h2>Guider inför ditt uppdrag</h2><p><a href="/kunskapsbank/">Se hela kunskapsbanken →</a></p></div><div class="guide-grid">{links}</div></div></section>'
 
 def home_guide_links():
-    slugs=["vattenskada-vad-gor-jag","kostnad-mogelsanering","misstankt-asbest-renovering","jamfor-saneringsofferter"]
+    slugs=["avfuktning-krypgrund","svartmogel-sanering","kostnad-radonsanering","ventilationsrengoring-villa"]
     return '<div class="guide-featured"><div class="guide-grid">'+''.join(guide_card(BY_GUIDE[x],False) for x in slugs)+'</div></div><div class="guide-banner"><div><h2>Alla guider i kunskapsbanken</h2><p>Skador, fukt, byggmaterial, priser och försäkringar.</p></div><a class="btn" href="/kunskapsbank/">Till kunskapsbanken →</a></div>'
 
 
